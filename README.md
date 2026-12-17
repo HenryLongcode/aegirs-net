@@ -2,7 +2,9 @@
 
 [Live website](https://henrylongcode.github.io/aegirs-net/) · [Deployment history](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml)
 
-Eight informational pages and a custom 404. Node 24 generates static HTML in dist using built-in modules. Production needs no application server, database, external fonts, tracking scripts or paid services. The working tree had no prototype, commits or remote. This implementation follows the brief. The AI-generated river scene and engraving serve as illustrations only.
+Eleven informational pages and a custom 404. Node 24 generates static HTML in dist using built-in modules. Production needs no application server, database, external fonts, tracking scripts or paid services. The working tree had no prototype, commits or remote. This implementation follows the brief. The AI-generated river scene and engraving serve as illustrations only.
+
+[Species guide review and screenshots](docs/phase3/README.md) · [Research and photo credits](docs/phase3/SOURCES.md) · [Field records and timeline](docs/phase3/DATA.md)
 
 ## Preview and test
 
@@ -33,4 +35,3 @@ Once authorized and owned, [verify the domain](https://docs.github.com/en/pages/
 1. **After launch** — Confirm the public inbox and business wording, review the proposed methods and regulatory notes with qualified advisers, reconcile any recovered prototype and test on physical phones with screen readers.
 2. **Field evidence** — Replace illustrations with authorized local photographs. Add dated sources for agency decisions, reviewed observations with effort and uncertainty, and a consistent survey protocol. Add individual report URLs and filters as the collection grows.
 3. **Before commerce** — Keep Pages informational under [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Obtain and verify activity-specific permits and approvals. Review business registration, food safety, bait rules and movement restrictions separately. Choose a static host whose terms allow commerce and confirm pricing before activation. Build with SITE_URL set to its HTTPS origin, publish dist on a staging site, test all paths and redirects, then move DNS and retire Pages. Only after approval and migration, extend the product component with a reviewed allowlist of external checkout links for authorized items. Enforce product eligibility, geographic restrictions and inventory at the provider or backend. Keep all secrets off the site. Test denials and refunds before any launch. No checkout integration is active.
-
