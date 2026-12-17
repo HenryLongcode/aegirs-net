@@ -1,0 +1,20 @@
+[
+  {
+    "category": "Live crayfish",
+    "status": "Under review",
+    "description": "We’re exploring whole, live virile crayfish for restaurant kitchens and seafood distributors. This would require specific authorization for live handling and movement.",
+    "price": null
+  },
+  {
+    "category": "Fishing bait",
+    "status": "In development",
+    "description": "Frozen tails and cured tails are two formats we’re considering for anglers. We want to understand how pack size and freezer space affect bait shops.",
+    "price": null
+  },
+  {
+    "category": "Attractants",
+    "status": "Concept",
+    "description": "Could the parts left after tail processing become a crayfish-based scent for fishing lures? We’re exploring that question with bait retailers.",
+    "price": null
+  }
+]
