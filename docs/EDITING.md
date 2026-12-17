@@ -12,13 +12,32 @@ Duplicate one object in products.json. Set category, description, status and pri
 
 ## Photos
 
-Only add public assets with permission. Remove GPS and other private metadata, resize to about 1200 pixels wide, and export a compressed WebP. All files in assets are deployed. Add a photo property to a product or replace null in a report with an object like this.
+Use only authentic photographs you have permission to publish. Remove GPS and other private metadata. Check for visible names, documents and sensitive locations. Export compressed WebP files around 1200 pixels wide with simple filenames. Everything in assets gets published.
+
+Save the file under assets. In data/photos.json replace the appropriate null with a photo object. Each slot can stay empty. Products and individual reports accept the same object in their photo field.
 
 ```json
-{"file":"shore.webp","alt":"Rocky shoreline with a marked sampling transect"}
+{
+  "file": "shore.webp",
+  "alt": "Basalt rocks along the edge of Lake Wallula",
+  "caption": "Lake Wallula shoreline",
+  "credit": "Approved public credit"
+}
 ```
 
-Use a simple filename and describe the actual scene. Replace river.webp with a wide landscape and crayfish.webp with a 3:2 subject on white. Recheck cropping at each width and update the footer disclosure when the illustrations change. Keep the bundled font licenses.
+The file and alt fields are required. Use an accurate caption and an optional credit cleared for publication. The site labels these images as photographs. Never put illustrations or simulated catches in these slots. Confirm species identifications before labeling a specimen. A catch image should include context and permission and should never stand in for survey data.
+
+| Slot | Where the photograph appears |
+| --- | --- |
+| river | Lake Wallula or Columbia River in Our Story |
+| virile | Homepage in place of the engraving |
+| signal | Conservation & Science |
+| traps | The Fishery, above At the trap |
+| fieldwork | The Fishery, above identification guidance |
+| catch | Field Reports introduction |
+| processing | Wholesale, above the bait retailer section |
+
+The shared river banner and the fallback engraving are labeled as AI illustrations. Keep their files separate from the photo slots. Keep the bundled font licenses.
 
 ## Field reports
 
