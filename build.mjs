@@ -9,6 +9,7 @@ const read = (key) => JSON.parse(readFileSync("data/" + key + ".json", "utf8"));
 const biz = read("business"),
   products = read("products"),
   reports = read("reports");
+const photos = read("photos");
 const url = new URL(process.env.SITE_URL || biz.url);
 if (!url.pathname.endsWith("/")) url.pathname += "/";
 const base = url.pathname;
@@ -41,7 +42,7 @@ function photo(p) {
     !p.alt
   )
     throw Error("Check photo file and alt text");
-  return `<img loading="lazy" src="${base}assets/${p.file}" alt="${esc(p.alt)}">`;
+  return `<figure class="photo"><img loading="lazy" src="${base}assets/${p.file}" alt="${esc(p.alt)}"><figcaption>Photograph · ${esc(p.caption || p.alt)}${p.credit ? " — " + esc(p.credit) : ""}</figcaption></figure>`;
 }
 const cards = products
   .map((p) => {
@@ -71,15 +72,26 @@ const wdfw =
   '<a href="https://wdfw.wa.gov/fishing/basics/crayfish">Washington Department of Fish &amp; Wildlife crayfish guide</a>';
 const warning =
   "All products are proposed and subject to regulatory approval. We can’t accept orders, reservations or live transport requests.";
-const art = `<img class="art" src="${base}assets/crayfish.webp" alt="Engraving-style crayfish illustration" width="960" height="640">`;
-const home = `<section class="hero"><div class="wrap"><small>Columbia River Basin</small><h1>${name}</h1>
-<p>Developing a responsible fishery for invasive crayfish in southeastern Washington.</p>
-<div class="buttons">${link("fishery", "Explore the Fishery", "btn arrow")}${link("products", "Our Products", "btn outline")}</div>
-<span class="location"><svg width="18" height="21" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 22S2 13 2 9a8 8 0 1 1 16 0c0 4-8 13-8 13Z"/><circle cx="10" cy="9" r="3"/></svg>Lake Wallula, WA</span></div></section>
-<section class="mission"><div class="wrap split"><div><small>Our mission</small><h2>Protect native crayfish.<br>Put invasives to use.</h2>
-<p>At Lake Wallula, we’re exploring whether a targeted harvest of invasive virile crayfish (<i>Faxonius virilis</i>) can support local livelihoods while protecting native signal crayfish.</p>${link("story", "Our story")}</div>${art}</div></section>
-<section class="dark"><div class="wrap block"><small>In development</small><h2>From the river</h2><p>${warning}</p><div class="grid">${products.map((p) => `<h3>${link("products", p.category)}</h3>`).join("")}</div></div></section>
-<section class="wrap block"><small>Field reports</small><h2>${esc(reports[0].title)}</h2>${link("reports", "Read the latest")}</section>`;
+const art = `<figure class="plate"><img class="art" src="${base}assets/crayfish.webp" alt="Engraving-style illustration of a crayfish" width="960" height="640"><figcaption>Crayfish · AI illustration</figcaption></figure>`;
+const riverCredit =
+  '<span class="location">Lake Wallula · AI illustration</span>';
+const home = `<section class="hero"><div class="wrap">
+<small>Columbia River Basin &nbsp; / &nbsp; Washington</small>
+<h1>Harvest the invasive. <span>Protect the native.</span></h1>
+<p>Aegir’s Net is developing a targeted crayfish fishery in the Columbia River basin, with the goal of turning invasive virile crayfish into useful commercial products while reducing pressure on native crayfish populations.</p>
+<div class="buttons">${link("fishery", "Explore the Fishery", "btn arrow")}${link("story", "Our Story", "btn outline")}</div>
+${riverCredit}</div></section>
+<section class="mission"><div class="wrap split"><div>
+<small>Lake Wallula</small><h2>What came up in the traps</h2>
+<p>In parts of the Lake Wallula basin, our founder saw catches dominated by invasive virile crayfish (<i>Faxonius virilis</i>). In some catches, native signal crayfish were hard to find.</p>
+<p>The two species can compete for food and shelter. To understand how native crayfish are faring, we need to look beyond individual catches.</p>
+${link("science", "Conservation & science")}</div>${photo(photos.virile) || art}</div></section>
+<section class="dark"><div class="wrap split"><div><small>The proposed fishery</small>
+<h2>Can the catch pay for removal?</h2>
+<p>We’re exploring two ways to cover the cost of targeting invasive crayfish. Restaurants could use whole live crayfish. Bait shops could offer frozen or cured tails and attractants made from the catch.</p>
+${link("products", "Explore proposed products")}</div>
+<div class="partners"><h3>Work with us</h3><p>We’d like to hear what matters to chefs, seafood distributors and bait retailers. ${warning}</p>${link("wholesale", "Wholesale partnerships")}</div></div></section>
+<section class="wrap block"><small>Latest field report</small><h2>${esc(reports[0].title)}</h2>${link("reports", "Read field reports")}</section>`;
 const pages = {
   "": [
     "Columbia River Crayfish",
@@ -88,18 +100,28 @@ const pages = {
   ],
   story: [
     "Our Story",
-    "Aegir’s Net began with a question about the Columbia River. Could a market for invasive crayfish help pay for their removal?",
+    "In southeastern Washington, our founder kept seeing the same species come up in the traps.",
     `
- <h2>A local problem</h2><p>In southeastern Washington, the river connects people who fish for a living with people who fish for a few hours after work. Both have a stake in what happens to native species.</p>
- <p>Virile crayfish can compete with native crayfish for food and shelter. A trap can catch both. That makes accurate identification the first test of our idea.</p>
- <h2>Making the catch useful</h2><p>We’re exploring two markets, seafood for restaurants and bait for anglers. The business only makes sense if we can avoid spreading invasive animals and measure what happens to native crayfish along the way.</p>${link("science", "Our scientific approach")}`,
+<h2>Two crayfish, one river</h2>
+<p>In parts of the Lake Wallula basin, invasive virile crayfish dominated the catches our founder observed. Native signal crayfish were comparatively uncommon in some of those catches.</p>
+${photo(photos.river)}
+<p>What could a trap tell us about the rest of the river? A catch depends on where the trap sits, how long it fishes and which animals enter it. Those observations raised a question about native crayfish that a few catches alone couldn’t answer.</p>
+<h2>From the lab to Lake Wallula</h2>
+<p>Our founder’s professional background spans biochemistry, chemistry and biological research. That training shapes how we plan to study the fishery. We want to record the effort behind every catch, including the traps that come up empty, and track each species separately.</p>
+<p>If fewer virile crayfish turn up in a trap, we still need to ask what happened to the native signals. That’s why our proposed monitoring includes both species.</p>
+<h2>An incentive to keep pulling traps</h2>
+<p>Pulling, sorting and checking traps takes time. Aegir’s Net began with the idea that a market for the invasive catch could help pay for that work. Restaurants might buy live virile crayfish, and anglers could use processed tails as bait.</p>
+<p>Regulatory barriers currently prevent us from putting the full business model into practice. Before we can pursue those markets, we need the applicable approvals for harvest, handling, processing and sales. We’ll share verified developments in our field reports.</p>
+${link("reports", "Follow our progress")}`,
   ],
   fishery: [
     "The Fishery",
     "Lake Wallula, the Columbia River reservoir behind McNary Dam, is the focus of our proposed fishery.",
     `
  <h2>Working the shoreline</h2><p>Rocky banks, open water and sheltered margins offer different places to look for crayfish. We propose comparing sites by habitat and season, keeping trap type and time in the water consistent.</p>
+ ${photo(photos.traps)}
  <h2>At the trap</h2><p>If authorized, we plan to use marked, retrievable baited pots. Each lift would get its own record, including empty traps, unintended catches and damaged gear. We would check species before counting any animal toward the target catch.</p>
+ ${photo(photos.fieldwork)}
  <h2>When identification is uncertain</h2><p>Keep uncertain sightings separate in the log and seek expert review of photographs. Never move live crayfish between waters. Consult the ${wdfw} for identification resources and current rules. Recreational guidance does not authorize commercial activity.</p>${link("reports", "See field reports")}`,
   ],
   products: [
@@ -112,6 +134,7 @@ const pages = {
     "Our target is the invasive virile crayfish. Our conservation priority is the native signal crayfish.",
     `
  <h2>Two species in focus</h2><p>Washington’s native signal crayfish (<i>Pacifastacus leniusculus</i>) often has a pale patch at the claw joint. Virile crayfish (<i>Faxonius virilis</i>) can have rows of raised bumps on the claws. Color alone is unreliable. Use a regional identification key and check several features together.</p>
+ ${photo(photos.signal)}
  <h2>What would count as progress?</h2><p>Introduced crayfish can change aquatic vegetation and compete for cover. Removing a large catch tells us little about those effects. We propose tracking catch per trap-hour for each species and comparing similar sites with and without removal across seasons.</p>
  <p>Water temperature, gear and habitat can change catch rates. We would need repeated observations and independent review before drawing conclusions about recovery.</p>
  <h2>Identification and ecology</h2><p>${wdfw}</p><p><a href="https://nas.er.usgs.gov/Queries/FactSheet.aspx?SpeciesID=215">USGS virile crayfish species profile</a></p>${link("fishery", "Explore the fishery")}`,
@@ -119,13 +142,14 @@ const pages = {
   reports: [
     "Field Reports",
     "Project notes, monitoring plans and regulatory updates from the Columbia River basin.",
-    log,
+    photo(photos.catch) + log,
   ],
   wholesale: [
     "Wholesale",
     "We’re looking for input from restaurants, seafood distributors and bait retailers as we evaluate potential products.",
     `
  <h2>Restaurants and distributors</h2><p>Which size grades work in your kitchen? What documentation would your purchasing team need from a regional supplier? These questions will help us evaluate a prospective live crayfish market.</p>
+ ${photo(photos.processing)}
  <h2>Bait shops and tackle dealers</h2><p>We’d like to hear about freezer capacity, preferred package sizes and seasonal demand for tails and attractants.</p><p>${warning}</p>${link("contact", "Prepare a partnership inquiry")}`,
   ],
   contact: [
@@ -165,8 +189,8 @@ ${key === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonic
           `<a href="${path(k)}" ${k === key ? 'aria-current="page"' : ""}>${esc(n)}</a>`,
       )
       .join("")}</nav></div></header>
-<main id="main">${key ? `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p></div></section><div class="wrap block ${key === "products" ? "" : "reading"}">${body}</div>` : body}</main>
-<footer><div class="wrap">${logo}<p>${esc(biz.region)} · Commercial activity subject to regulatory approval.</p><p>River scene and crayfish artwork are AI illustrations. See agency guides for identification.</p>${link("contact")}</div></footer></body></html>`,
+<main id="main">${key ? `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p>${riverCredit}</div></section><div class="wrap block ${key === "products" ? "" : "reading"}">${body}</div>` : body}</main>
+<footer><div class="wrap">${logo}<p>${esc(biz.region)} · Commercial activity subject to regulatory approval.</p><p>The river banner and crayfish engraving are AI illustrations. See agency guides for identification.</p>${link("contact")}</div></footer></body></html>`,
   );
 }
 writeFileSync(

@@ -30,9 +30,41 @@ try {
     ]) {
       await page.goto(root + route);
       await page.evaluate(() => document.fonts.ready);
-      if (!route)
+      assert.equal(
+        await page.locator(".location").textContent(),
+        "Lake Wallula · AI illustration",
+      );
+      assert(
+        await page.evaluate(() =>
+          Array.from(document.images)
+            .filter((img) => img.loading !== "lazy")
+            .every((img) => img.naturalWidth > 0),
+        ),
+      );
+      if (!route) {
+        assert.equal(
+          await page.locator("h1").textContent(),
+          "Harvest the invasive. Protect the native.",
+        );
+        for (const path of [
+          "fishery",
+          "story",
+          "science",
+          "products",
+          "wholesale",
+          "reports",
+        ]) {
+          assert(
+            await page
+              .locator('main a[href="/aegirs-net/' + path + '/"]')
+              .count(),
+            path,
+          );
+        }
+      }
+      if (!route || (route === "story/" && width !== 768))
         await page.screenshot({
-          path: "docs/home-" + width + ".png",
+          path: (route ? "docs/story-" : "docs/home-") + width + ".png",
           fullPage: true,
         });
       assert(
