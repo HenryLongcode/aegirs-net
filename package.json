@@ -4,7 +4,9 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node test.mjs",
-    "start": "node preview.mjs"
+    "start": "node preview.mjs",
+    "owner": "node tools/owner.mjs",
+    "check": "node tools/check.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

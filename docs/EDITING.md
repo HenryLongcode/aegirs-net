@@ -14,38 +14,9 @@ Set email in business.json to a verified, public role address. A topic-specific 
 
 See [catalog editing](phase4/PRODUCTS.md) for the products.json and inquiries.json files. Every item is unavailable. Keep pricing, inventory and checkout fields null.
 
-## Photos
+## Photos and reports
 
-Use only authentic photographs you have permission to publish. Remove GPS and other private metadata. Check for visible names, documents and sensitive locations. Export compressed WebP files around 1200 pixels wide with simple filenames. Everything in assets gets published.
-
-Save the file under assets. In data/photos.json replace the appropriate null with a photo object. Each slot can stay empty. Individual reports accept the same object in their photo field.
-
-```json
-{
-  "file": "shore.webp",
-  "alt": "Basalt rocks along the edge of Lake Wallula",
-  "caption": "Lake Wallula shoreline",
-  "credit": "Approved public credit"
-}
-```
-
-The file and alt fields are required. Use an accurate caption and an optional credit cleared for publication. The site labels these images as photographs. Never put illustrations or simulated catches in these slots. Confirm species identifications before labeling a specimen. A catch image should include context and permission and should never stand in for survey data.
-
-| Slot | Where the photograph appears |
-| --- | --- |
-| river | Lake Wallula or Columbia River in Our Story |
-| virile | Homepage in place of the engraving |
-| signal | Conservation & Science |
-| traps | The Fishery, above At the trap |
-| fieldwork | The Fishery, above identification guidance |
-| catch | Field Reports introduction |
-| processing | Wholesale, above the bait retailer section |
-
-The shared river banner and the fallback engraving are labeled as AI illustrations. Keep their files separate from the photo slots. Keep the bundled font licenses.
-
-## Field reports
-
-Keep at least one report. Copy a record in reports.json. Use YYYY-MM-DD, a short type, title and plain text. The newest date appears first. For a verified source add a source property containing a full HTTPS link. Leave stats empty for narrative updates. Use the [structured data guide](phase3/DATA.md) for samples, individual measurements and verified milestones. Report trap count, hours, species, uncertainty and exclusions together. Avoid private locations. Separate observations from inference. For a regulatory update give the decision date, issuing agency, scope and primary source. Never imply approval from a pending proposal.
+Use the [owner handbook](phase6/HANDBOOK.md) for the local review workflow, photo slots, dates, captions and citation fields. Keep at least one report. Preserve existing article slugs when editing. See [monitoring methods](phase3/DATA.md) for standardized samples, individual measurements and milestones.
 
 ## Other copy
 

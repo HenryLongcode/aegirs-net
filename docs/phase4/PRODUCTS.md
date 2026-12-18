@@ -28,7 +28,7 @@ The last three restrictions apply to products and variants. The build fails if t
 
 ## Photographs and artwork
 
-Place authorized, optimized WebP, JPG or PNG files directly in assets using simple names. Remove metadata and check backgrounds for private details. Use media for the primary image and packaging for an optional secondary image on the product page. Both use file, alt, kind and optional credit. Choose the accurate kind.
+Use the [owner photo workflow](../phase6/HANDBOOK.md) with a product- key for an authentic primary photograph. That slot takes priority over media. Reserve manual file changes for rights-cleared, stripped WebP artwork. Remove metadata and check backgrounds for private details. Use media for the primary image and packaging for an optional secondary image on the product page. Both use file, alt, kind and optional credit. Choose the accurate kind.
 
 | Kind | Visible caption |
 | --- | --- |

@@ -135,7 +135,7 @@ button {
       transparent 82%
     ),
     linear-gradient(0deg, #041e25aa, transparent 24%),
-    url(river.webp) center/cover,
+    var(--banner, url(river.webp)) center/cover,
     #102f37;
 }
 .hero .wrap {
@@ -374,7 +374,7 @@ article img {
 }
 .inner {
   background-image:
-    linear-gradient(90deg, #051f24f5, #06242ccd 52%, #031b2233), url(river.webp);
+    linear-gradient(90deg, #051f24f5, #06242ccd 52%, #031b2233), var(--banner, url(river.webp));
 }
 .reading {
   max-width: 760px;
@@ -464,7 +464,7 @@ footer img {
   .hero {
     background-image:
       linear-gradient(90deg, #021e24d9, #042328cb 60%, #07191f66),
-      url(river.webp);
+      var(--banner, url(river.webp));
   }
 }
 @media (max-width: 580px) {
@@ -486,7 +486,7 @@ footer img {
     background-position: 69% center;
     background-image:
       linear-gradient(0deg, #041c22f5, #041c22cd 65%, #041c2222),
-      url(river.webp);
+      var(--banner, url(river.webp));
   }
   .hero .wrap {
     min-height: 625px;
@@ -538,7 +538,7 @@ footer img {
     font-size: 13vw;
   }
   .inner {
-    background-image: linear-gradient(#031d24a8, #031d24eb), url(river.webp);
+    background-image: linear-gradient(#031d24a8, #031d24eb), var(--banner, url(river.webp));
   }
 }
 .split h2 {
@@ -1157,4 +1157,30 @@ th {
   .lead h1 {
     font-size: 12vw;
   }
+}
+
+/* Field articles */
+.dispatch {
+  border-top: 1px solid #adac9a;
+  padding: 26px 0;
+}
+.dispatch + .dispatch { margin: 0; }
+.dispatch h3 { margin: 12px 0; }
+.headline { color: var(--green); text-underline-offset: 5px; }
+.inner h1, .entry, .dispatch, .neighbors, figcaption, footer { overflow-wrap: anywhere; }
+.entry small, .dispatch small { color: #89411e; }
+.entry li + li { margin-top: 12px; }
+.neighbors {
+  display: grid;
+  gap: 14px;
+  border-top: 2px solid #143635;
+  margin-top: 40px;
+  padding-top: 22px;
+}
+.gallery { display: grid; gap: 24px; margin: 32px 0; }
+.gallery .photo { margin: 0; }
+.photo img { height: auto; }
+@media (min-width: 720px) {
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery .photo:first-child { grid-column: 1/-1; }
 }

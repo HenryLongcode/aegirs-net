@@ -122,6 +122,28 @@ export function catalog(
   markets,
   { base, esc, link, photo, photos, email },
 ) {
+  products = products.map((p) => {
+    const shot = photos["product-" + p.slug];
+    return shot
+      ? {
+          ...p,
+          media: {
+            ...shot,
+            kind: "photo",
+            credit: [
+              shot.caption,
+              shot.date,
+              shot.species,
+              shot.credit,
+              shot.license,
+              shot.source,
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          },
+        }
+      : p;
+  });
   validate(products, markets);
   address(email || null);
   const url = (p) => base + "products/" + p.slug + "/";
@@ -198,6 +220,14 @@ export function catalog(
  <aside><small>Before any sale</small><h2>Regulatory prerequisites</h2>
  <p>We need to verify the applicable permissions for the following activities. No authorization is claimed.</p><p><b>${esc(p.regulatory.prerequisites)}.</b></p>${link("reports", "Regulatory updates")}
  <hr><h2>Trade feedback</h2><p>${esc(p.question)}</p>${inquiry(p.market, "Prepare an inquiry")}</aside></div>
+ ${
+   p.updates?.length
+     ? `<section><h2>Development notes</h2>${p.updates
+         .toSorted((a, b) => b.date.localeCompare(a.date))
+         .map((u) => `<p><time>${esc(u.date)}</time> · ${esc(u.text)}</p>`)
+         .join("")}</section>`
+     : ""
+ }
  ${p.packaging ? media(p.packaging) : ""}
  <div class="trade">${link("wholesale", "Wholesale partnerships")}</div></div>`,
     ];

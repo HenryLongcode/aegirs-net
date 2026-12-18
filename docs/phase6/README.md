@@ -1,0 +1,26 @@
+# Release review
+
+[Owner handbook](HANDBOOK.md) · [Blank CSV templates](../../tools/templates) · [Commercial launch checklist](LAUNCH.md)
+
+| Page | Desktop | Mobile |
+| --- | --- | --- |
+| Field reports and monitoring | [1440](reports-1440.png) | [390](reports-390.png) |
+| Individual project update | [1440](article-1440.png) | [390](article-390.png) |
+| Public inquiries | [1440](contact-1440.png) | [390](contact-390.png) |
+
+## What was checked
+
+- **Release baseline.** [Phase 5 deployment](https://github.com/HenryLongcode/aegirs-net/actions/runs/50229836689) passed for merge 6e72a12. All 17 public routes were checked at 390 and 1440 px, including the corrected PNNL citation and NAS links. The two article routes in this review are local additions.
+- **Evidence.** Reviewed species guide traits, status, comparisons, ecological qualifications and research limitations against the [scientific references](../phase3/SOURCES.md) and [reconciled archive](../phase5/SOURCES.md). The [red swamp study](https://pubmed.ncbi.nlm.nih.gov/18941787/) and [rusty crayfish removal study](https://pubmed.ncbi.nlm.nih.gov/37362907/) give ecological context. Neither establishes local effects. Founder observations, company samples, public records and conclusions remain distinct. No standardized catch records or company milestones were added.
+- **Regulation and marketing.** Reviewed each product page, partner and inquiry path, public documents and company timeline. No approval, price, stock, effectiveness, shelf life or harvest volume claims were added. All four products remain unavailable. The contact selector provides distinct prompts and leaves the public inbox blank.
+- **Links.** Checked 51 unique external destinations after normalizing fragments. Forty-seven returned HTTP 200, including two Springer challenge pages. Four returned HTTP 403. Six automated challenges in total covered the two Springer papers above, [trap efficiency](https://doi.org/10.1071/MF14284), [commercial incentives](https://doi.org/10.1093/icesjms/fsac205) and the two [Smithsonian](https://api.gbif.org/v1/occurrence/6184566698) [lots](https://api.gbif.org/v1/occurrence/6184545350). Verified publication identifiers or public catalog records separately. Full text and uninterrupted third-party access cannot be guaranteed.
+- **Rights and privacy.** Checked [agency photograph attribution](../phase3/SOURCES.md), Census map attribution, local font licenses and illustration labels. The guide retains USFWS photographs from other waters. No company photography was supplied. No visitor analytics, storage service, submitted web form, private sampling locations or new runtime services. Only enumerated assets and referenced images enter a fresh build. Manual review of rights, visible details and confidentiality remains essential.
+- **SEO and performance.** A production URL build checked 19 sitemap entries, unique page titles, canonical URLs, social preview image paths, internal targets and fragments plus the custom 404. Largest HTML file was under 53 KB. Initial assets are local. Future photographs are resized and stripped, and inline gallery photos load lazily. No field performance measurements or real device timings were collected.
+
+## Test record
+
+- On Windows with Node 24, `npm test` passed in Chromium at 390, 768 and 1440 px. All 19 routes and nested 404 were included. Zero automated axe findings under WCAG 2.0 and 2.1 A/AA tags. Article headings, links, source counts, navigation, contact topics, availability safeguards, research filters and monitoring passed. Set CAPTURE_PHASE6=1 to refresh the six screenshots. Check physical phones and screen readers separately.
+- Additional layout and purchase restriction checks passed at 320, 960 and 1161 px across 19 routes. Temporary populated monitoring fixtures passed at 320, 390, 768 and 1440 px.
+- Isolated import checks used an external temporary repository and a generated solid-color metadata test image. Exercised all seven CSV types, escaped quotes, embedded newlines, review without source changes, apply, article gallery, sources, individual lengths, zero catches, product note, research entry and timeline. Checked maximum dimension, orientation and absence of embedded test metadata. Confirmed the content-only staging check accepts reviewed output and rejects a raw CSV. Repeated the full browser suite in the disposable copy with populated photo slots, gallery, article, research, monitoring, product note, milestone and test inbox at all three widths. It passed with no automated axe findings.
+- Rejected 19 invalid batches covering private and unpublished flags, coordinates, email, phone, date, duplicates, missing measurements, excess counts, missing parent IDs, unverified events, secret URLs, path traversal, unknown taxa, missing release confirmation and changed headers. Also rejected an in-repository batch, wrong review code and repeated import. No synthetic record or test image is distributed.
+- To repeat the import test, use a disposable offline copy with no remote. Initialize a batch outside that copy. Exercise each template, inspect the proposed output, confirm a changed cell invalidates the code, then repeat review and apply. Run the static build there. Keep test material out of public Git history. No inbox delivery, live sales or Phase 6 deployment was attempted.

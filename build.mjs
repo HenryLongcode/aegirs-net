@@ -1,3 +1,4 @@
+import { journal, validatePublic } from "./content.mjs";
 import { catalog, warning } from "./catalog.mjs";
 import { archive } from "./archive.mjs";
 import { guide, ecology, cite } from "./guide.mjs";
@@ -14,6 +15,7 @@ const biz = read("business"),
   products = read("products"),
   reports = read("reports");
 const photos = read("photos");
+validatePublic(read);
 const url = new URL(process.env.SITE_URL || biz.url);
 if (!url.pathname.endsWith("/")) url.pathname += "/";
 const base = url.pathname;
@@ -47,8 +49,14 @@ function photo(p) {
     !p.alt
   )
     throw Error("Check photo file and alt text");
-  return `<figure class="photo"><img loading="lazy" src="${base}assets/${p.file}" alt="${esc(p.alt)}"><figcaption>Photograph · ${esc(p.caption || p.alt)}${p.credit ? " — " + esc(p.credit) : ""}</figcaption></figure>`;
+  return `<figure class="photo"><img loading="lazy" src="${base}assets/${p.file}" alt="${esc(p.alt)}" width="${Number(p.width)}" height="${Number(p.height)}"><figcaption>Photograph · ${caption(p)}</figcaption></figure>`;
 }
+const caption = (p) =>
+  [p.caption, p.date, p.species, p.credit, p.license]
+    .filter(Boolean)
+    .map(esc)
+    .join(" · ") +
+  (p.source ? ' · <a href="' + esc(p.source) + '">Source</a>' : "");
 const trade = catalog(products, read("inquiries"), {
   base,
   esc,
@@ -57,24 +65,18 @@ const trade = catalog(products, read("inquiries"), {
   photos,
   email: biz.email,
 });
-const log = reports
-  .sort((a, b) => b.date.localeCompare(a.date))
-  .map(
-    (r) =>
-      `<article><small>${esc(r.type)} · <time datetime="${esc(r.date)}">${new Date(r.date).toLocaleDateString("en-US", { timeZone: "UTC", dateStyle: "medium" })}</time></small><h2>${esc(r.title)}</h2>${photo(r.photo)}<p>${esc(r.text)}</p>${Object.entries(
-        r.stats || {},
-      )
-        .map(([k, v]) => `<p><b>${esc(k)}</b> · ${esc(v)}</p>`)
-        .join(
-          "",
-        )}${r.source ? `<a href="${esc(new URL(r.source).href.replace(/^(?!https:).*/, "#"))}">Read source</a>` : ""}</article>`,
-  )
-  .join("");
+const {
+  pages: articles,
+  log,
+  latest,
+} = journal(reports, photos, { esc, link, photo });
 const wdfw =
   '<a href="https://wdfw.wa.gov/fishing/basics/crayfish">Washington Department of Fish &amp; Wildlife crayfish guide</a>';
 const art = `<figure class="plate"><img class="art" src="${base}assets/crayfish.webp" alt="Engraving-style illustration of a crayfish" width="960" height="640"><figcaption>Crayfish · AI illustration</figcaption></figure>`;
-const riverCredit =
-  '<span class="location">Lake Wallula · AI illustration</span>';
+const hero = photos.banner;
+const riverCredit = hero
+  ? '<span class="location">Field photograph · Credits below</span>'
+  : '<span class="location">Lake Wallula · AI illustration</span>';
 const home = `<section class="hero"><div class="wrap">
 <small>Columbia River Basin &nbsp; / &nbsp; Washington</small>
 <h1>Harvest the invasive. <span>Protect the native.</span></h1>
@@ -85,17 +87,18 @@ ${trade.strip}
 <section class="mission"><div class="wrap split"><div>
 <small>Lake Wallula</small><h2>What came up in the traps</h2>
 <p>In parts of the Lake Wallula basin, our founder saw catches dominated by invasive virile crayfish (<i>Faxonius virilis</i>). In some catches, native signal crayfish were hard to find.</p>
-<p>The two species can compete for food and shelter. To understand how native crayfish are faring, we need to look beyond individual catches. ${cite("impacts")}</p>
+<p>The two species may compete for food and shelter where they overlap. To understand how native crayfish are faring, we need to look beyond individual catches. ${cite("impacts")}</p>
 ${link("science", "Conservation & science")}</div>${photo(photos.virile) || art}</div></section>
 <section class="dark"><div class="wrap split"><div><small>The proposed fishery</small>
 <h2>Can the catch pay for removal?</h2>
 <p>We’re exploring two ways to cover the cost of targeting invasive crayfish. Restaurants could use whole live crayfish. Bait shops could offer frozen or cured tails and attractants made from the catch.</p>
 ${link("story", "Our story")}</div>
 <div class="partners"><h3>Work with us</h3><p>We’d like to hear what matters to chefs, seafood distributors and bait retailers. ${warning}</p>${link("wholesale", "Wholesale partnerships")}</div></div></section>
-<section class="wrap block"><small>Latest field report</small><h2>${esc(reports[0].title)}</h2>${link("reports", "Read field reports")}</section>`;
+<section class="wrap block"><small>Latest field report</small><h2>${esc(latest.title)}</h2>${link("reports/" + latest.slug, "Read the report")} &nbsp; ${link("reports", "All field reports")}</section>`;
 const researchPages = archive({ read, base, esc, link });
 const pages = {
   ...researchPages,
+  ...articles,
   ...guide(base),
   "": [
     "Columbia River Crayfish",
@@ -149,8 +152,8 @@ ${link("reports", "Follow our progress")}`,
       " · Questions about the project, research and wholesale partnerships are welcome.",
     `
  <h2>Prepare an inquiry</h2><p>${warning}</p>
- <label for="topic">Topic</label><select id="topic"><option value="general">General inquiry</option>${trade.options}<option value="research">Research and conservation</option><option value="field">Field observation</option></select>
- <p id="prompt"></p><p id="local">No public inbox is configured for this topic. Copy a draft for later. Nothing is sent or stored by this site.</p>
+ <label for="topic">Topic</label><select id="topic"><option value="general" data-prompt="Ask about the project or request public information. Please omit private details.">General inquiry</option>${trade.options}<option value="research" data-prompt="Share a public citation, identification question or proposed collaboration. Please omit unpublished results and precise locations.">Scientific and conservation inquiry</option><option value="field" data-prompt="Describe only the general waterbody, date and identification uncertainty. Please omit exact locations.">Field observation</option></select>
+ <p id="prompt"></p><p id="local">We’re not receiving messages for this topic yet. You can copy your draft for later. Nothing is sent or stored by this site.</p>
  <a hidden id="email" data-default="${esc(biz.email)}"></a>
  <label for="note">Message</label><textarea id="note" aria-describedby="prompt" rows="5"></textarea><button class="btn" id="copy">Copy draft</button><p role="status" id="status"></p>`,
   ],
@@ -161,7 +164,28 @@ ${link("reports", "Follow our progress")}`,
   ],
 };
 mkdirSync("dist", { recursive: true });
-cpSync("assets", "dist/assets", { recursive: true });
+const publicFiles = new Set([
+  "archive.css",
+  "archive.js",
+  "barlow.txt",
+  "basin.svg",
+  "body.woff2",
+  "crayfish.webp",
+  "display.woff2",
+  "mark.svg",
+  "river.webp",
+  "signal.webp",
+  "site.css",
+  "site.js",
+  "source.txt",
+  "virile.webp",
+  ...products.flatMap((p) => [p.media.file, p.packaging?.file].filter(Boolean)),
+  ...Object.values(photos)
+    .filter(Boolean)
+    .map((p) => p.file),
+]);
+mkdirSync("dist/assets", { recursive: true });
+for (const file of publicFiles) cpSync("assets/" + file, "dist/assets/" + file);
 for (const [key, [title, desc, body]] of Object.entries(pages)) {
   const isGuide = key.startsWith("identification");
   const canonical = url.origin + path(key);
@@ -173,17 +197,17 @@ for (const [key, [title, desc, body]] of Object.entries(pages)) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | ${name}</title><meta name="description" content="${desc}">
 ${key === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
-<meta property="og:title" content="${title} | ${name}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url}assets/${isGuide ? (key.endsWith("signal") ? "signal" : "virile") : "river"}.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${title} | ${name}"><meta property="og:type" content="${articles[key] ? "article" : "website"}"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url}assets/${isGuide ? (key.endsWith("signal") ? "signal" : "virile") + ".webp" : hero?.file || "river.webp"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}assets/mark.svg"><link rel="stylesheet" href="${base}assets/site.css"><script defer src="${base}assets/site.js"></script>${Object.hasOwn(researchPages, key) ? `<link rel="stylesheet" href="${base}assets/archive.css">` : ""}</head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar">${logo}<button aria-controls="nav" aria-expanded="false" id="menu">Menu ☰</button>
+<body${hero ? ` style="--banner:url(${base}assets/${hero.file})"` : ""}><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar">${logo}<button aria-controls="nav" aria-expanded="false" id="menu">Menu ☰</button>
 <nav id="nav" aria-label="Main">${Object.entries(nav)
       .map(
         ([k, n]) =>
-          `<a href="${path(k)}" ${k === key ? 'aria-current="page"' : (k === "products" || k === "research") && key.startsWith(k + "/") ? 'aria-current="true"' : ""}>${esc(n)}</a>`,
+          `<a href="${path(k)}" ${k === key ? 'aria-current="page"' : (k === "products" || k === "research" || k === "reports") && key.startsWith(k + "/") ? 'aria-current="true"' : ""}>${esc(n)}</a>`,
       )
       .join("")}</nav></div></header>
 <main id="main">${Object.hasOwn(trade.pages, key) || Object.hasOwn(researchPages, key) ? body : isGuide ? `<section class="guide-head"><div class="wrap"><small><a href="${path("science")}">Conservation &amp; Science</a> / Field guide</small><h1>${title}</h1><p>${desc}</p></div></section><div class="wrap guide">${body}</div>` : key ? `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p>${riverCredit}</div></section><div class="wrap block reading">${body}</div>` : body}</main>
-<footer><div class="wrap">${logo}<p>${esc(biz.region)} · Commercial activity subject to regulatory approval.</p><p>The river banner and crayfish engraving are AI illustrations. See agency guides for identification.</p>${link("identification", "Crayfish identification")} &nbsp; ${link("contact")}</div></footer></body></html>`,
+<footer><div class="wrap">${logo}<p>${esc(biz.region)} · Proposed fishery · No products for sale.</p><p>${hero ? "Banner photograph · " + caption(hero) : "River banner · AI illustration"}${photos.virile ? "" : " · Crayfish engraving · AI illustration"}. See agency guides for identification.</p>${link("identification", "Crayfish identification")} &nbsp; ${link("contact")}</div></footer></body></html>`,
   );
 }
 writeFileSync(
