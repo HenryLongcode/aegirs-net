@@ -3,16 +3,30 @@
     "date": "2026-12-17",
     "type": "Project update",
     "title": "What we plan to record at Lake Wallula",
-    "text": "A count of crayfish means little without knowing how many traps were set and how long they fished. Our proposed log pairs each catch with hours in the water, trap type, habitat and water temperature. We’ll record native and uncertain identifications separately and flag damaged or missing traps. No catch data have been published yet.",
-    "photo": null,
-    "stats": {}
+    "text": "A count of crayfish means little without knowing how many traps were set and how long they fished. Our proposed log pairs each catch with hours in the water, trap type, habitat and water temperature. We’ll record native and uncertain identifications separately and flag damaged or missing traps. This plan describes proposed methods. Reviewed measurements appear separately in the monitoring section.",
+    "slug": "lake-wallula-monitoring-plan",
+    "summary": "How we plan to compare catches when trap numbers and time in the water differ.",
+    "gallery": [],
+    "sources": [
+      {
+        "label": "Trap design and soak time in freshwater crayfish sampling · Marine and Freshwater Research",
+        "url": "https://doi.org/10.1071/MF14284"
+      }
+    ]
   },
   {
     "date": "2026-12-17",
     "type": "Regulatory update",
     "title": "Where the proposal stands",
     "text": "Our commercial plans depend on regulatory approval. We have no verified authorizations to announce for harvest, live movement, processing or sales. We’ll publish any confirmed changes here with the issuing agency’s decision and its scope.",
-    "photo": null,
-    "stats": {}
+    "slug": "commercial-proposal",
+    "summary": "The proposed fishery still depends on permissions for harvest, live movement, processing and sales.",
+    "gallery": [],
+    "sources": [
+      {
+        "label": "Washington prohibited species list · WAC 220-640-050",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-640-050"
+      }
+    ]
   }
 ]

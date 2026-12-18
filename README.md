@@ -1,8 +1,10 @@
 # Aegir’s Net
 
+[Owner handbook](docs/phase6/HANDBOOK.md) · [Commercial launch checklist](docs/phase6/LAUNCH.md) · [Release audit and screenshots](docs/phase6/README.md)
+
 [Live website](https://henrylongcode.github.io/aegirs-net/) · [Deployment history](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml)
 
-Seventeen informational pages and a custom 404. Node 24 generates static HTML in dist using built-in modules. Production needs no application server, database, external fonts, tracking scripts or paid services. The AI-generated river scene, engraving and product concepts serve as illustrations only.
+Nineteen informational pages and a custom 404. Node 24 generates static HTML in dist using built-in modules. Production needs no application server, database, external fonts, tracking scripts or paid services. The AI-generated river scene, engraving and product concepts serve as illustrations only.
 
 [Species guide review and screenshots](docs/phase3/README.md) · [Research and photo credits](docs/phase3/SOURCES.md) · [Field records and timeline](docs/phase3/DATA.md)
 
@@ -34,8 +36,6 @@ The [first deployment](https://github.com/HenryLongcode/aegirs-net/actions/runs/
 
 Once authorized and owned, [verify the domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) and enter it in Pages settings. Follow [GitHub DNS instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) for the chosen host. A www CNAME points to OWNER.github.io without the repository path. Avoid wildcard records. Wait for DNS and certificate provisioning, enforce HTTPS and rerun the workflow. Check that the new root replaces /aegirs-net/ throughout. No domain has been configured.
 
-## Prioritized roadmap
+## Maintenance
 
-1. **After launch** — Confirm the public inbox and business wording, review the proposed methods and regulatory notes with qualified advisers, reconcile any recovered prototype and test on physical phones with screen readers.
-2. **Field evidence** — Replace illustrations with authorized local photographs. Add dated sources for agency decisions, reviewed observations with effort and uncertainty, and a consistent survey protocol. Add individual report URLs and filters as the collection grows.
-3. **Before commerce** — Keep Pages informational under [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Obtain and verify activity-specific permits and approvals. Review business registration, food safety, bait rules and movement restrictions separately. Choose a static host whose terms allow commerce and confirm pricing before activation. Build with SITE_URL set to its HTTPS origin, publish dist on a staging site, test all paths and redirects, then move DNS and retire Pages. Only after approval and migration, extend the product component with a reviewed allowlist of external checkout links for authorized items. Enforce product eligibility, geographic restrictions and inventory at the provider or backend. Keep all secrets off the site. Test denials and refunds before any launch. No checkout integration is active.
+The informational site is feature-complete. Prioritize verified field evidence, licensed photographs, current agency sources and real operational needs. Keep all purchasing disabled. Follow the owner handbook for routine releases and the separate checklist before making any commercial launch decision.

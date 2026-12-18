@@ -10,6 +10,9 @@ const records = (key) =>
 const products = JSON.parse(readFileSync("data/products.json"));
 const markets = JSON.parse(readFileSync("data/inquiries.json"));
 const routes = products.map((p) => "products/" + p.slug + "/");
+const reports = JSON.parse(readFileSync("data/reports.json"));
+const photos = JSON.parse(readFileSync("data/photos.json"));
+const articleRoutes = reports.map((r) => "reports/" + r.slug + "/");
 const errors = [];
 validate(products, markets);
 for (const change of [
@@ -62,6 +65,7 @@ try {
       "fishery/",
       "science/",
       "reports/",
+      ...articleRoutes,
       "research/",
       "research/regulations/",
       "identification/",
@@ -91,7 +95,9 @@ try {
       )
         assert.equal(
           await page.locator(".location").textContent(),
-          "Lake Wallula · AI illustration",
+          photos.banner
+            ? "Field photograph · Credits below"
+            : "Lake Wallula · AI illustration",
         );
       assert(
         await page.evaluate(() =>
@@ -121,7 +127,69 @@ try {
           );
         }
       }
+      if (!route.startsWith("missing")) {
+        assert.equal(
+          await page.getAttribute("link[rel=canonical]", "href"),
+          "http://localhost:8000/aegirs-net/" + route,
+        );
+        assert(await page.getAttribute("meta[name=description]", "content"));
+        assert.equal(await page.locator("h1").count(), 1);
+      }
+      if (articleRoutes.includes(route)) {
+        const r = reports[articleRoutes.indexOf(route)];
+        assert.equal(await page.textContent("h1"), r.title);
+        assert.equal(
+          await page.locator(".entry li a").count(),
+          r.sources.length,
+        );
+        assert.equal(
+          await page.locator(".gallery img").count(),
+          r.gallery.length,
+        );
+        assert(
+          (await page.locator(".neighbors a").count()) >=
+            Math.min(2, reports.length),
+        );
+        assert.equal(
+          await page.getAttribute("meta[property='og:type']", "content"),
+          "article",
+        );
+      }
+      if (route === "contact/") {
+        const prompts = new Set();
+        for (const topic of [
+          "bait",
+          "seafood",
+          "research",
+          "field",
+          "general",
+        ]) {
+          await page.selectOption("#topic", topic);
+          prompts.add(await page.textContent("#prompt"));
+        }
+        assert.equal(prompts.size, 5);
+      }
+      if (
+        process.env.CAPTURE_PHASE6 &&
+        width !== 768 &&
+        [
+          "reports/",
+          "reports/lake-wallula-monitoring-plan/",
+          "contact/",
+        ].includes(route)
+      ) {
+        await page.screenshot({
+          path:
+            "docs/phase6/" +
+            (articleRoutes.includes(route) ? "article" : route.split("/")[0]) +
+            "-" +
+            width +
+            ".png",
+          fullPage: true,
+        });
+      }
       if (route === "reports/") {
+        assert.equal(await page.locator(".dispatch").count(), reports.length);
         for (const selector of [
           ".rates",
           ".sample",
@@ -147,7 +215,7 @@ try {
           await page.locator("#hanford-2001 summary").click();
           assert(await page.locator("#hanford-2001 .citation").isVisible());
         }
-        if (width !== 768) {
+        if (process.env.CAPTURE_PHASE5 && width !== 768) {
           await page.screenshot({
             path:
               "docs/phase5/" +
@@ -202,7 +270,7 @@ try {
           await page.keyboard.press("Enter");
           await page.click("#map-results");
           await page.locator(".record:visible summary").first().click();
-          if (width !== 768)
+          if (process.env.CAPTURE_PHASE5 && width !== 768)
             await page
               .locator("#records")
               .screenshot({ path: "docs/phase5/yakima-" + width + ".png" });
@@ -236,6 +304,7 @@ try {
         [
           "science/",
           "reports/",
+          ...articleRoutes,
           "identification/",
           "identification/signal/",
           "identification/virile/",
@@ -272,10 +341,9 @@ try {
         if (href.startsWith("http://127"))
           assert(
             href.startsWith(root) &&
-              ((href.includes("#") && href.split("#")[0] === page.url()
+              (href.includes("#") && href.split("#")[0] === page.url()
                 ? (await page.locator("#" + href.split("#")[1]).count()) === 1
-                : false) ||
-                (await context.request.get(href)).ok()),
+                : (await context.request.get(href)).ok()),
             href,
           );
       }

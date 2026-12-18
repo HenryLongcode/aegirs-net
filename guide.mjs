@@ -1,9 +1,6 @@
 // Each fact travels with the same sources in the comparison and both profiles.
 export const sources = {
-  gear: [
-    "Trap efficiency study",
-    "https://vfa.vic.gov.au/recreational-fishing/fisheries-management/changes-ahead-for-yabby-fishing-gear/frequently-asked-questions/Effects-of-gear-type%2C-entrance-size-and-soak-time-on-trap-efficiency-for-freshwater-crayfish.pdf",
-  ],
+  gear: ["Trap efficiency study", "https://doi.org/10.1071/MF14284"],
   wdfw: ["WDFW", "https://wdfw.wa.gov/fishing/basics/crayfish"],
   usv: [
     "USGS · virile",
@@ -13,10 +10,7 @@ export const sources = {
     "USGS · signal",
     "https://nas.er.usgs.gov/Queries/FactSheet.aspx?SpeciesID=200",
   ],
-  basin: [
-    "Larson et al. (2010)",
-    "https://experts.illinois.edu/en/publications/widespread-distribution-of-the-non-native-northern-crayfish-orcon/",
-  ],
+  basin: ["Larson et al. (2010)", "https://doi.org/10.3955/046.084.0112"],
   idaho: ["Idaho Extension", "https://doi.org/10.60841/000000100"],
   mi: [
     "Michigan DNR",
@@ -44,17 +38,17 @@ export const sources = {
   ],
   plants: [
     "Aquatic plant meta-analysis",
-    "https://pubmed.ncbi.nlm.nih.gov/18941787/",
+    "https://doi.org/10.1007/s00442-008-1180-1",
   ],
   removal: [
     "Hein et al. (2007)",
     "https://jvzlab.limnology.wisc.edu/wp-content/uploads/sites/104/2022/10/Heinetal_07_FreshwaterBiology_cray-removal.pdf",
   ],
-  rebound: ["Lake Michigan study", "https://pubmed.ncbi.nlm.nih.gov/37362907/"],
-  markets: [
-    "Lionfish market study",
-    "https://academic.oup.com/icesjms/article/80/1/31/6884606",
+  rebound: [
+    "Lake Michigan study",
+    "https://doi.org/10.1007/s10530-023-03076-6",
   ],
+  markets: ["Lionfish market study", "https://doi.org/10.1093/icesjms/fsac205"],
 };
 export function cite(...ids) {
   return (
@@ -260,7 +254,7 @@ export const ecology = `
 <p>When two crayfish need the same crevice, one may have to feed in the open, where predators can find it. Competition for food or cover could reduce growth or survival in native crayfish. We don’t know how often that happens at Lake Wallula. ${cite("impacts", "basin")}</p>
 <p>Moving crayfish can also move pathogens. Crayfish plague is one example of a disease that has harmed susceptible crayfish populations elsewhere. The risk depends on the pathogen and host. We have no evidence to report of an outbreak here. ${cite("impacts", "fws")}</p>
 <h2>Changes through the food web</h2>
-<p>Crayfish can eat or cut submerged plants. When plant cover thins, invertebrates lose shelter. Crayfish also eat snails and other small animals, changing the prey available to fish. Habitat and species composition influence how far these changes spread. ${cite("plants", "pa")}</p>
+<p>Crayfish can eat or cut submerged plants. Research on red swamp crayfish illustrates this mechanism in other waters. When plant cover thins, invertebrates lose shelter. Crayfish also eat snails and other small animals, changing the prey available to fish. Habitat and species composition influence how far these changes spread. ${cite("plants", "pa")}</p>
 <h2>What removal can tell us</h2>
 <p>In a Wisconsin lake, intensive trapping and increased fish predation together reduced rusty crayfish catch rates. Researchers in Lake Michigan found evidence that the population could compensate for removals. Both studies concerned rusty crayfish. Neither predicts the outcome for virile crayfish in a Columbia River reservoir. ${cite("removal", "rebound")}</p>
 <p>Traps can miss small crayfish. Temperature, gear and time in the water also complicate comparisons. We propose repeating surveys at comparable sites with and without removal and tracking native catches separately. A decline in catch per trap-hour alone cannot establish recovery. ${cite("removal", "gear")}</p>

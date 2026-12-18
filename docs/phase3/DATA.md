@@ -28,4 +28,4 @@ Add objects to data/timeline.json after verifying an event against a public agen
 
 ## Editorial review
 
-Keep project notes in data/reports.json. Do not use its optional stats field for standardized samples. Update the interpretation in evidence.mjs only when reviewed analysis supports it. Preserve distinctions between an event, measurement and conclusion. Run npm test with the local preview stopped. Check calculations, chart scales, labels, supporting records and public wording before submission.
+Keep project notes in data/reports.json. Use only samples.json for standardized samples. See the [owner handbook](../phase6/HANDBOOK.md). Update the interpretation in evidence.mjs only when reviewed analysis supports it. Preserve distinctions between an event, measurement and conclusion. Run npm test with the local preview stopped. Check calculations, chart scales, labels, supporting records and public wording before submission.
