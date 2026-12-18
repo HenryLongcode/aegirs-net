@@ -4,17 +4,17 @@ Edit the JSON files in data with a plain text editor. Keep double quotes and com
 
 ## Business and inquiries
 
-Set email in business.json to a verified, public role address. An empty string leaves only local copying available. With an address, the email link opens the visitor’s mail app with a topic and draft. The site never submits messages. Region and name appear in shared components. Check narrative references in build.mjs when changing the brand or area. Deployment overrides url automatically.
+Set email in business.json to a verified, public role address. A topic-specific inbox in inquiries.json overrides this default. Without either address, only local copying is available. With an address, the email link opens the visitor’s mail app with a topic and draft. The site never submits messages. Region and name appear in shared components. Check narrative references in build.mjs when changing the brand or area. Deployment overrides url automatically.
 
 ## Products
 
-Duplicate one object in products.json. Set category, description, status and price. Valid status values are Concept, In development, Under review and On hold. These are internal development stages. All render as unavailable. Use null for no price or a quoted estimate with currency and unit such as "USD 12 per pack" only when approved for public display. Prices are informational. The tests currently expect three cards, so adjust the count in test.mjs when adding one.
+See [catalog editing](phase4/PRODUCTS.md) for the products.json and inquiries.json files. Every item is unavailable. Keep pricing, inventory and checkout fields null.
 
 ## Photos
 
 Use only authentic photographs you have permission to publish. Remove GPS and other private metadata. Check for visible names, documents and sensitive locations. Export compressed WebP files around 1200 pixels wide with simple filenames. Everything in assets gets published.
 
-Save the file under assets. In data/photos.json replace the appropriate null with a photo object. Each slot can stay empty. Products and individual reports accept the same object in their photo field.
+Save the file under assets. In data/photos.json replace the appropriate null with a photo object. Each slot can stay empty. Individual reports accept the same object in their photo field.
 
 ```json
 {

@@ -1,0 +1,16 @@
+{
+  "seafood": {
+    "label": "Restaurants and seafood distributors",
+    "topic": "Seafood partnerships",
+    "text": "We’re exploring a regional source of whole live virile crayfish for chefs, distributors and specialty seafood retailers. Before proposing a supply program, we want to understand grading, receiving standards and traceability.",
+    "prompt": "Tell us about your kitchen or seafood business, preferred grading criteria and supplier documentation.",
+    "email": null
+  },
+  "bait": {
+    "label": "Bait shops and tackle retailers",
+    "topic": "Bait and tackle partnerships",
+    "text": "We’re exploring frozen and cured tail bait alongside research into crayfish-based attractants. Input on freezer capacity, shelf space and labeling would help us decide which formats to develop first.",
+    "prompt": "Tell us about your shop, storage capacity and the bait formats your customers ask about.",
+    "email": null
+  }
+}

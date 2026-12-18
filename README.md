@@ -2,9 +2,11 @@
 
 [Live website](https://henrylongcode.github.io/aegirs-net/) · [Deployment history](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml)
 
-Eleven informational pages and a custom 404. Node 24 generates static HTML in dist using built-in modules. Production needs no application server, database, external fonts, tracking scripts or paid services. The working tree had no prototype, commits or remote. This implementation follows the brief. The AI-generated river scene and engraving serve as illustrations only.
+Fifteen informational pages and a custom 404. Node 24 generates static HTML in dist using built-in modules. Production needs no application server, database, external fonts, tracking scripts or paid services. The AI-generated river scene, engraving and product concepts serve as illustrations only.
 
 [Species guide review and screenshots](docs/phase3/README.md) · [Research and photo credits](docs/phase3/SOURCES.md) · [Field records and timeline](docs/phase3/DATA.md)
+
+[Product editing](docs/phase4/PRODUCTS.md) · [Catalog screenshots, tests and open decisions](docs/phase4/README.md)
 
 ## Preview and test
 
