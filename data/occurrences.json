@@ -91,7 +91,7 @@
     "effort": null,
     "counts": "1 observed",
     "summary": "The report describes a dead virile crayfish.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "No matching lot identified in this selection. Reporting effort is unknown.",
     "source": "USGS NAS · 1651270",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651270",
     "place": "yakima"
@@ -115,7 +115,7 @@
     "effort": null,
     "counts": "1 observed",
     "summary": "USGS NAS records a virile crayfish observation in this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1753707 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1651274",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651274",
     "place": "yakima"
@@ -139,7 +139,7 @@
     "effort": null,
     "counts": "5 observed",
     "summary": "USGS NAS records a virile crayfish observation in this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "No matching lot identified in this selection. Reporting effort is unknown.",
     "source": "USGS NAS · 1651499",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651499",
     "place": "yakima"
@@ -163,7 +163,7 @@
     "effort": null,
     "counts": "2 observed",
     "summary": "USGS NAS records a virile crayfish observation in this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1753710 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1651500",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651500",
     "place": "yakima"
@@ -187,7 +187,7 @@
     "effort": null,
     "counts": "2 observed",
     "summary": "USGS NAS records a virile crayfish observation in this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1753710 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1651501",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651501",
     "place": "yakima"
@@ -211,7 +211,7 @@
     "effort": null,
     "counts": "3 observed",
     "summary": "USGS NAS records a virile crayfish observation in this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1753708 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1651502",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651502",
     "place": "yakima"
@@ -235,7 +235,7 @@
     "effort": null,
     "counts": "1 observed",
     "summary": "USGS NAS records a virile crayfish observation in this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1753711 (same site, dates one day apart). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1651503",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651503",
     "place": "richland"
@@ -259,7 +259,7 @@
     "effort": null,
     "counts": "1 observed",
     "summary": "USGS NAS records a virile crayfish observation in this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1753712 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1651504",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651504",
     "place": "richland"
@@ -283,7 +283,7 @@
     "effort": null,
     "counts": "7 observed",
     "summary": "USGS NAS records a virile crayfish observation in this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1753709 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1651505",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651505",
     "place": "yakima"
@@ -307,7 +307,7 @@
     "effort": null,
     "counts": "2 observed",
     "summary": "USGS NAS records a virile crayfish observation in this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1753707 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1651506",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651506",
     "place": "yakima"
@@ -331,7 +331,7 @@
     "effort": null,
     "counts": "2 preserved",
     "summary": "The Illinois Natural History Survey catalog documents virile crayfish from this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1651274, 1651506 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1753707 · INHS 16799",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1753707",
     "place": "yakima"
@@ -355,7 +355,7 @@
     "effort": null,
     "counts": "3 preserved",
     "summary": "The Illinois Natural History Survey catalog documents virile crayfish from this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1651502 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1753708 · INHS 16800",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1753708",
     "place": "yakima"
@@ -379,7 +379,7 @@
     "effort": null,
     "counts": "5 preserved",
     "summary": "The Illinois Natural History Survey catalog documents virile crayfish from this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1651505 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1753709 · INHS 16801",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1753709",
     "place": "yakima"
@@ -403,7 +403,7 @@
     "effort": null,
     "counts": "1 preserved",
     "summary": "The Illinois Natural History Survey catalog documents virile crayfish from this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1651500, 1651501 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1753710 · INHS 16802",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1753710",
     "place": "yakima"
@@ -427,7 +427,7 @@
     "effort": null,
     "counts": "1 preserved",
     "summary": "The Illinois Natural History Survey catalog documents virile crayfish from this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1651503 (same site, dates one day apart). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1753711 · INHS 16803",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1753711",
     "place": "richland"
@@ -451,7 +451,7 @@
     "effort": null,
     "counts": "1 preserved",
     "summary": "The Illinois Natural History Survey catalog documents virile crayfish from this reach.",
-    "limits": "Reports and lots may overlap, even when dates differ slightly. Do not sum them or infer establishment from a single entry.",
+    "limits": "Possible overlap with NAS 1651504 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
     "source": "USGS NAS · 1753712 · INHS 16804",
     "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1753712",
     "place": "richland"

@@ -13,15 +13,15 @@
       "Columbia River"
     ],
     "area": "Hanford 300 Area shoreline and reference reaches",
-    "published": "September 2002 (original edition)",
+    "published": "September 2002, revised March 2003 (DOE catalog date April 2003)",
     "sampled": "2001-09-10",
     "method": "Nearshore hand nets in shallow water. Researchers measured crayfish and examined tissues for a contaminant study.",
     "effort": "The study reports four to five crayfish per site. Search time is unavailable.",
     "counts": "Five distinct sample IDs at Location 11. Across sites, 24 animals were examined for histology.",
     "summary": "Patton and colleagues place Location 11 at the upper end of Lake Wallula. The tissue table lists crayfish samples 11-1 through 11-5.",
-    "limits": "The report uses Astacus sp. Repeated laboratory rows are not additional animals. These samples cannot identify a species or measure abundance. Original report reviewed. A later revision is listed by DOE.",
-    "source": "Patton et al. · PNNL-13692, PDF pp. 22, 52, 105",
-    "url": "https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-13692.pdf",
+    "limits": "Both editions report Astacus sp. and repeat row 11-1. The revision adds biological entries to Table C.5 but leaves these five IDs, the date and the genus-level identification unchanged. These samples cannot establish species or abundance.",
+    "source": "Patton et al. · PNNL-13692 Rev. 1, PDF pp. 4, 23, 53, 107",
+    "url": "https://www.osti.gov/servlets/purl/15003492#page=107",
     "place": "upper"
   },
   {

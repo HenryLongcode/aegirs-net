@@ -21,7 +21,7 @@ const sites = {
     254,
     76,
     "Upper Wallula",
-    "Crayfish · species unresolved",
+    "Genus only · Astacus sp.",
     "2001",
     "unknown",
   ],
@@ -29,17 +29,17 @@ const sites = {
     265,
     133,
     "Columbia at Richland",
-    "Virile crayfish",
+    "Virile · vouchers and reports",
     "2020",
     "virile",
   ],
-  yakima: [227, 183, "Lower Yakima", "Virile crayfish", "2020", "virile"],
-  mill: [829, 350, "Mill Creek", "Signal crayfish", "1893", "signal"],
+  yakima: [231, 174, "Lower Yakima", "Virile · vouchers and reports", "2020", "virile"],
+  mill: [829, 350, "Mill Creek", "Signal · museum voucher", "1893", "signal"],
   irrigon: [
     102,
     489,
     "Irrigon wetland",
-    "Red swamp · introduced",
+    "Red swamp · introduced, reported",
     "2016",
     "red",
   ],
@@ -176,7 +176,7 @@ export function archive({ read, base, esc, link }) {
  </svg>${panel.map((p) => p.button).join("")}</div>
  <div class="map-key"><h2>Occurrence map</h2><p>Choose a numbered area to filter the archive. Symbols group records by reach, never by catch size.</p>${panel.map((p) => p.row).join("")}
  <p class="era">Dashed · historical (before 2010)<br>Solid · contemporary (2010 onward)</p><a href="#records" id="map-results">View source records</a> <button type="button" id="clear-area">Reset</button></div></section>
- <p class="map-note">The hatched background marks gaps in survey coverage across this selection. Walla Walla River records do not isolate the lower reach, and large parts of Lake Wallula lack comparable samples here. Blank areas cannot establish absence. <a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer">U.S. Census Bureau · TIGERweb Hydro</a></p>`;
+ <p class="map-note">Museum vouchers document species-level records. Sightings depend on the reporting source. Context references have no markers. The hatched background marks gaps in survey coverage across this selection. Walla Walla River records do not isolate the lower reach, and large parts of Lake Wallula lack comparable samples here. Blank areas cannot establish absence. <a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer">U.S. Census Bureau · TIGERweb Hydro</a></p>`;
   function section(title, data) {
     return `<section class="shelf"><h3>${title}</h3>${data.map(card).join("")}</section>`;
   }
