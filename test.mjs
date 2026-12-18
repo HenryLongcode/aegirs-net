@@ -2,7 +2,25 @@ import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import assert from "node:assert/strict";
 import { server } from "./preview.mjs";
+import { readFileSync } from "node:fs";
+import { cpue, evidence } from "./evidence.mjs";
+const records = (key) =>
+  JSON.parse(readFileSync("data/" + key + ".json", "utf8")).length;
 const errors = [];
+// Unit arithmetic only. No simulated field records.
+assert.equal(cpue(0, 1, 1), 0);
+assert.equal(cpue(1, 2, 0.5), 1);
+for (const invalid of [
+  [-1, 1, 1],
+  [1.5, 1, 1],
+  [1, 0, 1],
+  [1, 1, 0],
+  [1, 1.5, 1],
+])
+  assert.throws(() => cpue(...invalid));
+assert.throws(() => evidence([{ coordinates: null }], []));
+assert.throws(() => evidence([], [{ verified: false }]));
+assert.doesNotMatch(evidence([], []), /<table|<li>|class="rates"/);
 let browser;
 try {
   browser = await chromium.launch();
@@ -24,16 +42,31 @@ try {
       "fishery/",
       "science/",
       "reports/",
+      "identification/",
+      "identification/virile/",
+      "identification/signal/",
       "wholesale/",
       "contact/",
       "missing/deep/",
     ]) {
       await page.goto(root + route);
       await page.evaluate(() => document.fonts.ready);
-      assert.equal(
-        await page.locator(".location").textContent(),
-        "Lake Wallula · AI illustration",
-      );
+      if (route.startsWith("identification/")) {
+        assert.equal(
+          await page.locator(".specimen img").count(),
+          route === "identification/" ? 2 : 1,
+        );
+        assert.equal(await page.locator(".trait").count(), 10);
+        assert.equal(
+          await page.locator(".guide-tabs [aria-current]").count(),
+          1,
+        );
+        assert.equal(await page.locator("main .hero, main .art").count(), 0);
+      } else
+        assert.equal(
+          await page.locator(".location").textContent(),
+          "Lake Wallula · AI illustration",
+        );
       assert(
         await page.evaluate(() =>
           Array.from(document.images)
@@ -62,7 +95,46 @@ try {
           );
         }
       }
-      if (!route || (route === "story/" && width !== 768))
+      if (route === "reports/") {
+        for (const selector of [
+          ".rates",
+          ".sample",
+          ".sample table:first-of-type",
+        ])
+          assert.equal(
+            await page.locator(selector).count(),
+            records("samples"),
+          );
+        assert.equal(
+          await page.locator(".timeline li").count(),
+          records("timeline"),
+        );
+        assert.equal(await page.locator("#monitoring,#timeline").count(), 2);
+      }
+      if (
+        [
+          "science/",
+          "reports/",
+          "identification/",
+          "identification/signal/",
+          "identification/virile/",
+        ].includes(route) &&
+        width !== 768
+      ) {
+        await page.screenshot({
+          path:
+            "docs/phase3/" +
+            route.slice(0, -1).replace("/", "-") +
+            "-" +
+            width +
+            ".png",
+          fullPage: true,
+        });
+      }
+      if (
+        process.env.CAPTURE_LEGACY &&
+        (!route || (route === "story/" && width !== 768))
+      )
         await page.screenshot({
           path: (route ? "docs/story-" : "docs/home-") + width + ".png",
           fullPage: true,
@@ -79,7 +151,9 @@ try {
         if (href.startsWith("http://127"))
           assert(
             href.startsWith(root) &&
-              (href.endsWith("#main") ||
+              ((href.includes("#") && href.split("#")[0] === page.url()
+                ? (await page.locator("#" + href.split("#")[1]).count()) === 1
+                : false) ||
                 (await context.request.get(href)).ok()),
             href,
           );

@@ -41,9 +41,8 @@ The shared river banner and the fallback engraving are labeled as AI illustratio
 
 ## Field reports
 
-Keep at least one report. Copy a record in reports.json. Use YYYY-MM-DD, a short type, title and plain text. The newest date appears first. For a verified source add a source property containing a full HTTPS link. Use an empty stats object until measurements are reviewed. Each stats key is a label with units and its value is the measured value. Report trap count, hours, species, uncertainty and exclusions together. Avoid private locations. Separate observations from inference. For a regulatory update give the decision date, issuing agency, scope and primary source. Never imply approval from a pending proposal.
+Keep at least one report. Copy a record in reports.json. Use YYYY-MM-DD, a short type, title and plain text. The newest date appears first. For a verified source add a source property containing a full HTTPS link. Leave stats empty for narrative updates. Use the [structured data guide](phase3/DATA.md) for samples, individual measurements and verified milestones. Report trap count, hours, species, uncertainty and exclusions together. Avoid private locations. Separate observations from inference. For a regulatory update give the decision date, issuing agency, scope and primary source. Never imply approval from a pending proposal.
 
 ## Other copy
 
 The pages object in build.mjs holds the inner pages. The home template controls the landing page. The nav object controls links. Keep paths relative to the configured base. Use assets/site.css for styling and assets/site.js for the menu and inquiry draft. Run the tests described in README after changes.
-

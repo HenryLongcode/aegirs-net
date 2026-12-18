@@ -1,3 +1,5 @@
+import { guide, ecology, cite } from "./guide.mjs";
+import { evidence } from "./evidence.mjs";
 import {
   readFileSync,
   writeFileSync,
@@ -84,7 +86,7 @@ ${riverCredit}</div></section>
 <section class="mission"><div class="wrap split"><div>
 <small>Lake Wallula</small><h2>What came up in the traps</h2>
 <p>In parts of the Lake Wallula basin, our founder saw catches dominated by invasive virile crayfish (<i>Faxonius virilis</i>). In some catches, native signal crayfish were hard to find.</p>
-<p>The two species can compete for food and shelter. To understand how native crayfish are faring, we need to look beyond individual catches.</p>
+<p>The two species can compete for food and shelter. To understand how native crayfish are faring, we need to look beyond individual catches. ${cite("impacts")}</p>
 ${link("science", "Conservation & science")}</div>${photo(photos.virile) || art}</div></section>
 <section class="dark"><div class="wrap split"><div><small>The proposed fishery</small>
 <h2>Can the catch pay for removal?</h2>
@@ -93,6 +95,7 @@ ${link("products", "Explore proposed products")}</div>
 <div class="partners"><h3>Work with us</h3><p>We’d like to hear what matters to chefs, seafood distributors and bait retailers. ${warning}</p>${link("wholesale", "Wholesale partnerships")}</div></div></section>
 <section class="wrap block"><small>Latest field report</small><h2>${esc(reports[0].title)}</h2>${link("reports", "Read field reports")}</section>`;
 const pages = {
+  ...guide(base),
   "": [
     "Columbia River Crayfish",
     "A proposed invasive crayfish fishery at Lake Wallula in southeastern Washington.",
@@ -122,7 +125,7 @@ ${link("reports", "Follow our progress")}`,
  ${photo(photos.traps)}
  <h2>At the trap</h2><p>If authorized, we plan to use marked, retrievable baited pots. Each lift would get its own record, including empty traps, unintended catches and damaged gear. We would check species before counting any animal toward the target catch.</p>
  ${photo(photos.fieldwork)}
- <h2>When identification is uncertain</h2><p>Keep uncertain sightings separate in the log and seek expert review of photographs. Never move live crayfish between waters. Consult the ${wdfw} for identification resources and current rules. Recreational guidance does not authorize commercial activity.</p>${link("reports", "See field reports")}`,
+ <h2>When identification is uncertain</h2><p>${link("identification", "Compare crayfish species")}</p><p>Keep uncertain sightings separate in the log and seek expert review of photographs. Never move live crayfish between waters. Consult the ${wdfw} for identification resources and current rules. Recreational guidance does not authorize commercial activity.</p>${link("reports", "See field reports")}`,
   ],
   products: [
     "Our Products",
@@ -133,16 +136,13 @@ ${link("reports", "Follow our progress")}`,
     "Conservation & Science",
     "Our target is the invasive virile crayfish. Our conservation priority is the native signal crayfish.",
     `
- <h2>Two species in focus</h2><p>Washington’s native signal crayfish (<i>Pacifastacus leniusculus</i>) often has a pale patch at the claw joint. Virile crayfish (<i>Faxonius virilis</i>) can have rows of raised bumps on the claws. Color alone is unreliable. Use a regional identification key and check several features together.</p>
- ${photo(photos.signal)}
- <h2>What would count as progress?</h2><p>Introduced crayfish can change aquatic vegetation and compete for cover. Removing a large catch tells us little about those effects. We propose tracking catch per trap-hour for each species and comparing similar sites with and without removal across seasons.</p>
- <p>Water temperature, gear and habitat can change catch rates. We would need repeated observations and independent review before drawing conclusions about recovery.</p>
- <h2>Identification and ecology</h2><p>${wdfw}</p><p><a href="https://nas.er.usgs.gov/Queries/FactSheet.aspx?SpeciesID=215">USGS virile crayfish species profile</a></p>${link("fishery", "Explore the fishery")}`,
+ <div class="feature"><small>Field guide</small><h2>Which crayfish is it?</h2><p>Compare the claws, shell and rostrum of two Columbia basin species using agency photographs and regional guides.</p>${link("identification", "Compare crayfish")}</div>
+ ${photo(photos.signal)}${ecology}${link("reports", "Monitoring and field reports")}`,
   ],
   reports: [
     "Field Reports",
     "Project notes, monitoring plans and regulatory updates from the Columbia River basin.",
-    photo(photos.catch) + log,
+    evidence(read("samples"), read("timeline")) + photo(photos.catch) + log,
   ],
   wholesale: [
     "Wholesale",
@@ -171,6 +171,7 @@ ${link("reports", "Follow our progress")}`,
 mkdirSync("dist", { recursive: true });
 cpSync("assets", "dist/assets", { recursive: true });
 for (const [key, [title, desc, body]] of Object.entries(pages)) {
+  const isGuide = key.startsWith("identification");
   const canonical = url.origin + path(key);
   const dir = "dist/" + (key && key !== "404" ? key + "/" : "");
   mkdirSync(dir, { recursive: true });
@@ -180,7 +181,7 @@ for (const [key, [title, desc, body]] of Object.entries(pages)) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | ${name}</title><meta name="description" content="${desc}">
 ${key === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
-<meta property="og:title" content="${title} | ${name}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url}assets/river.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${title} | ${name}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url}assets/${isGuide ? (key.endsWith("signal") ? "signal" : "virile") : "river"}.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}assets/mark.svg"><link rel="stylesheet" href="${base}assets/site.css"><script defer src="${base}assets/site.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar">${logo}<button aria-controls="nav" aria-expanded="false" id="menu">Menu ☰</button>
 <nav id="nav" aria-label="Main">${Object.entries(nav)
@@ -189,8 +190,8 @@ ${key === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonic
           `<a href="${path(k)}" ${k === key ? 'aria-current="page"' : ""}>${esc(n)}</a>`,
       )
       .join("")}</nav></div></header>
-<main id="main">${key ? `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p>${riverCredit}</div></section><div class="wrap block ${key === "products" ? "" : "reading"}">${body}</div>` : body}</main>
-<footer><div class="wrap">${logo}<p>${esc(biz.region)} · Commercial activity subject to regulatory approval.</p><p>The river banner and crayfish engraving are AI illustrations. See agency guides for identification.</p>${link("contact")}</div></footer></body></html>`,
+<main id="main">${isGuide ? `<section class="guide-head"><div class="wrap"><small><a href="${path("science")}">Conservation &amp; Science</a> / Field guide</small><h1>${title}</h1><p>${desc}</p></div></section><div class="wrap guide">${body}</div>` : key ? `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p>${riverCredit}</div></section><div class="wrap block ${key === "products" ? "" : "reading"}">${body}</div>` : body}</main>
+<footer><div class="wrap">${logo}<p>${esc(biz.region)} · Commercial activity subject to regulatory approval.</p><p>The river banner and crayfish engraving are AI illustrations. See agency guides for identification.</p>${link("identification", "Crayfish identification")} &nbsp; ${link("contact")}</div></footer></body></html>`,
   );
 }
 writeFileSync(
@@ -200,8 +201,9 @@ writeFileSync(
 writeFileSync(
   "dist/sitemap.xml",
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(
-    nav,
+    pages,
   )
+    .filter((k) => k !== "404")
     .map((k) => `<url><loc>${url.origin + path(k)}</loc></url>`)
     .join("")}</urlset>`,
 );

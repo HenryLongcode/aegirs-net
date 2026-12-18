@@ -556,3 +556,269 @@ footer img {
   border-radius: 3px;
   width: fit-content;
 }
+
+/* Field guide and field reports */
+.guide-head {
+  color: var(--paper);
+  background: linear-gradient(100deg, #092928, #164443);
+  padding: 48px 0;
+}
+.guide-head small {
+  color: var(--orange);
+}
+.guide-head h1 {
+  font-size: clamp(52px, 6vw, 92px);
+  margin: 18px 0;
+}
+.guide-head p {
+  font-size: 21px;
+  max-width: 65ch;
+  margin: 0;
+}
+.guide {
+  max-width: 1120px;
+  padding-bottom: 64px;
+}
+.guide-tabs {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 42px);
+  border-bottom: 1px solid #14383155;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+}
+.guide-tabs a {
+  padding: 17px 0 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 4px solid transparent;
+}
+.guide-tabs a:hover,
+.guide-tabs [aria-current] {
+  color: var(--rust);
+  border-color: currentColor;
+}
+.paired {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5%;
+}
+.paired article + article {
+  margin: 0;
+}
+.guide h2,
+.reading .feature h2 {
+  font-size: clamp(34px, 3.4vw, 50px);
+  margin: 13px 0 6px;
+}
+.guide h2 a {
+  text-decoration-thickness: 2px;
+  text-decoration-color: #a7412166;
+}
+.guide h2 a:hover {
+  text-decoration-color: var(--rust);
+}
+.paired article > i {
+  font:
+    italic 21px Georgia,
+    serif;
+}
+.specimen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/2;
+  object-fit: contain;
+  background: #e9e6da;
+  margin: 18px 0 12px;
+}
+.specimen figcaption {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+.sources {
+  display: block;
+  font-size: 15px;
+  line-height: 1.75;
+  font-weight: 650;
+  margin-top: 7px;
+}
+.sources a,
+.specimen a,
+.timeline a {
+  color: #863811;
+  text-underline-offset: 3px;
+}
+.note,
+.caution,
+.feature {
+  background: #e8e8d8;
+  padding: 24px 28px;
+  border-left: 4px solid var(--rust);
+  margin: 36px 0;
+}
+.feature {
+  margin-top: 0;
+}
+.guide .note {
+  max-width: none;
+}
+.guide .trait {
+  border-top: 1px solid #15373344;
+  padding: 24px 0;
+}
+.trait h3,
+.reading h3 {
+  font-size: 30px;
+  margin: 0 0 12px;
+}
+.trait p {
+  margin: 0;
+}
+.trait b {
+  display: block;
+}
+.single .paired {
+  grid-template-columns: 1fr;
+}
+.single .trait {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 12px;
+}
+.single,
+.profile {
+  margin: 36px 0;
+}
+.profile {
+  align-items: center;
+}
+.profile img {
+  margin-top: 0;
+}
+.caution h2 {
+  margin-top: 0;
+  font-size: 34px;
+}
+.caution p {
+  margin-bottom: 0;
+  max-width: 80ch;
+}
+.reading section + section,
+.sample,
+.timeline li {
+  border-top: 1px solid #15373344;
+  padding-top: 36px;
+  margin-top: 36px;
+}
+.reading .guide-tabs {
+  margin-top: -32px;
+}
+.timeline {
+  list-style: none;
+  padding: 0;
+}
+.timeline time {
+  color: var(--rust);
+  font-weight: 700;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+caption {
+  text-align: left;
+  font-weight: bold;
+  margin: 14px 0;
+}
+td,
+th {
+  padding: 8px 5px;
+  border-bottom: 1px solid #12393466;
+}
+.rates {
+  margin: 28px 0;
+}
+.rates div {
+  display: grid;
+  grid-template-columns: 4.5em 1fr 5em;
+  overflow-wrap: anywhere;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+}
+.rates span {
+  display: block;
+  height: 14px;
+  background: #dedcca;
+}
+.rates i {
+  display: block;
+  height: 100%;
+  background: var(--green);
+}
+.rates div:nth-of-type(1) i {
+  background: var(--rust);
+}
+.rates div:nth-of-type(3) i {
+  background: #596c79;
+}
+@media (max-width: 710px) {
+  .guide-head {
+    padding: 32px 0;
+  }
+  .guide-head small {
+    letter-spacing: 1px;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .guide-head small:before {
+    display: none;
+  }
+  .guide-head h1 {
+    font-size: 11.5vw;
+    overflow-wrap: anywhere;
+  }
+  .guide-head p {
+    font-size: 18px;
+  }
+  .guide-tabs {
+    font-size: 16px;
+    justify-content: space-between;
+    gap: 0 18px;
+    margin-bottom: 30px;
+  }
+  .guide-tabs a {
+    padding: 12px 0 8px;
+  }
+  .guide .paired,
+  .single .trait {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .single .trait {
+    gap: 0;
+  }
+  .guide .profile {
+    gap: 10px;
+  }
+  .note,
+  .caution,
+  .feature {
+    padding: 20px;
+  }
+  .guide .trait h3 {
+    color: var(--rust);
+  }
+  table {
+    font-size: 14px;
+  }
+  .reading .guide-tabs {
+    margin-top: -20px;
+  }
+}
