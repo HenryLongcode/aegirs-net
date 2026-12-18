@@ -2,6 +2,10 @@
 
 Edit the JSON files in data with a plain text editor. Keep double quotes and commas between entries. Save as UTF-8. Rebuild with `npm run build`. Review locally before committing. Changes to dist are overwritten.
 
+## Research archive
+
+Follow the [archive editing and map instructions](phase5/README.md) and [source register](phase5/SOURCES.md). Keep public research, individual occurrence reports, informal observations and standardized company samples separate. Review locality precision and source licensing before committing.
+
 ## Business and inquiries
 
 Set email in business.json to a verified, public role address. A topic-specific inbox in inquiries.json overrides this default. Without either address, only local copying is available. With an address, the email link opens the visitor’s mail app with a topic and draft. The site never submits messages. Region and name appear in shared components. Check narrative references in build.mjs when changing the brand or area. Deployment overrides url automatically.

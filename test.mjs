@@ -62,6 +62,8 @@ try {
       "fishery/",
       "science/",
       "reports/",
+      "research/",
+      "research/regulations/",
       "identification/",
       "identification/virile/",
       "identification/signal/",
@@ -82,7 +84,11 @@ try {
           1,
         );
         assert.equal(await page.locator("main .hero, main .art").count(), 0);
-      } else if (!route.startsWith("products/") && route !== "wholesale/")
+      } else if (
+        !route.startsWith("research/") &&
+        !route.startsWith("products/") &&
+        route !== "wholesale/"
+      )
         assert.equal(
           await page.locator(".location").textContent(),
           "Lake Wallula · AI illustration",
@@ -131,7 +137,87 @@ try {
         );
         assert.equal(await page.locator("#monitoring,#timeline").count(), 2);
       }
+      if (route.startsWith("research/")) {
+        const count = records("research") + records("occurrences");
+        if (route === "research/") {
+          const visible = page.locator(".record:visible");
+          assert.equal(await visible.count(), count);
+          assert.equal(await page.locator(".selectors select").count(), 6);
+          assert.equal(await page.locator(".pin:visible").count(), 5);
+          await page.locator("#hanford-2001 summary").click();
+          assert(await page.locator("#hanford-2001 .citation").isVisible());
+        }
+        if (width !== 768) {
+          await page.screenshot({
+            path:
+              "docs/phase5/" +
+              (route === "research/" ? "archive" : "regulations") +
+              "-" +
+              width +
+              ".png",
+            fullPage: true,
+          });
+        }
+        if (route === "research/") {
+          const visible = page.locator(".record:visible");
+          const query = page.locator(".selectors input");
+          await query.fill("Orconectes virilis");
+          assert(await page.locator("#larson-2010").isVisible());
+          assert(!(await page.locator("#wallula-list").isVisible()));
+          await query.fill("Astacus klamathensis");
+          assert(await page.locator("#gbif-6184566698").isVisible());
+          await query.fill("no such entry in this archive");
+          assert.equal(await visible.count(), 0);
+          assert.match(await page.innerText("#results"), /No matching/);
+          await page.click("#reset");
+          for (const [key, value] of Object.entries({
+            taxa: "virile",
+            waters: "Lower Yakima River",
+            period: "2020 onward",
+            org: "INHS via USGS NAS",
+            type: "Museum collection",
+            quality: "Voucher",
+          })) {
+            await page.selectOption('select[name="' + key + '"]', value);
+            assert((await visible.count()) > 0);
+            for (const row of await visible.all())
+              assert(
+                (await row.getAttribute("data-" + key))
+                  .split("|")
+                  .includes(value),
+              );
+          }
+          assert.equal(await page.locator(".pin:visible").count(), 1);
+          await page.click("#reset");
+          for (const pin of await page.locator(".pin").all()) {
+            await pin.click();
+            const place = await pin.getAttribute("data-site");
+            assert((await visible.count()) > 0);
+            for (const row of await visible.all())
+              assert.equal(await row.getAttribute("data-place"), place);
+            await pin.click();
+            assert.equal(await visible.count(), count);
+          }
+          await page.focus(".place[data-site=yakima]");
+          await page.keyboard.press("Enter");
+          await page.click("#map-results");
+          await page.locator(".record:visible summary").first().click();
+          if (width !== 768)
+            await page
+              .locator("#records")
+              .screenshot({ path: "docs/phase5/yakima-" + width + ".png" });
+          await page.click("#reset");
+          await page.evaluate(() =>
+            history.replaceState(null, "", location.pathname),
+          );
+        } else
+          assert.equal(
+            await page.locator("main article").count(),
+            records("regulations"),
+          );
+      }
       if (
+        process.env.CAPTURE_PHASE4 &&
         ["", "products/", "wholesale/", ...routes].includes(route) &&
         width !== 768
       ) {

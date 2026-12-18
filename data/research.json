@@ -1,0 +1,238 @@
+[
+  {
+    "id": "hanford-2001",
+    "title": "Hand-net collections on upper Lake Wallula",
+    "org": "Pacific Northwest National Laboratory",
+    "type": "Agency survey",
+    "quality": "Genus only",
+    "taxa": [
+      "unknown"
+    ],
+    "waters": [
+      "Lake Wallula",
+      "Columbia River"
+    ],
+    "area": "Hanford 300 Area shoreline and reference reaches",
+    "published": "September 2002 (original edition)",
+    "sampled": "2001-09-10",
+    "method": "Nearshore hand nets in shallow water. Researchers measured crayfish and examined tissues for a contaminant study.",
+    "effort": "The study reports four to five crayfish per site. Search time is unavailable.",
+    "counts": "Five distinct sample IDs at Location 11. Across sites, 24 animals were examined for histology.",
+    "summary": "Patton and colleagues place Location 11 at the upper end of Lake Wallula. The tissue table lists crayfish samples 11-1 through 11-5.",
+    "limits": "The report uses Astacus sp. Repeated laboratory rows are not additional animals. These samples cannot identify a species or measure abundance. Original report reviewed. A later revision is listed by DOE.",
+    "source": "Patton et al. · PNNL-13692, PDF pp. 22, 52, 105",
+    "url": "https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-13692.pdf",
+    "place": "upper"
+  },
+  {
+    "id": "wallula-list",
+    "title": "Lake Wallula species list",
+    "org": "WDFW",
+    "type": "Agency reference",
+    "quality": "Context only",
+    "taxa": [
+      "signal"
+    ],
+    "waters": [
+      "Lake Wallula",
+      "Columbia River",
+      "Snake River"
+    ],
+    "area": "Lake Wallula and connected reservoir reaches",
+    "published": null,
+    "sampled": null,
+    "method": "Recreational lake profile",
+    "effort": null,
+    "counts": null,
+    "summary": "WDFW includes signal crayfish among species anglers might encounter.",
+    "limits": "No dated sampling event or specific reach accompanies the listing. Excluded from map points.",
+    "source": "WDFW · Lake Wallula, species list",
+    "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/lake-wallula",
+    "place": null
+  },
+  {
+    "id": "mcnary-1976",
+    "title": "Rocky habitat in the McNary pool",
+    "org": "US Army Corps of Engineers",
+    "type": "Environmental review",
+    "quality": "Context only",
+    "taxa": [
+      "unknown"
+    ],
+    "waters": [
+      "Lake Wallula",
+      "Columbia River"
+    ],
+    "area": "Lake Wallula, especially the upper pool",
+    "published": "April 1976",
+    "sampled": null,
+    "method": "Environmental impact statement, benthic habitat description",
+    "effort": null,
+    "counts": null,
+    "summary": "The Corps describes crayfish among organisms associated with rocky, current-swept substrates in the reservoir.",
+    "limits": "No species identification, sampling date or station in this passage. The publication year is not a collection date.",
+    "source": "USACE · McNary Second Powerhouse, final EIS, PDF p. 79",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/McNary_second_powerhouse-_Final_environmental_impact_statement_-_USACE-p16021coll7-18336.pdf#page=79",
+    "place": null
+  },
+  {
+    "id": "wdfw-2002",
+    "title": "Walla Walla basin fish surveys · 2002",
+    "org": "WDFW",
+    "type": "Agency survey",
+    "quality": "Genus only",
+    "taxa": [
+      "pacifastacus"
+    ],
+    "waters": [
+      "Walla Walla River",
+      "Mill Creek",
+      "Touchet River",
+      "Yellowhawk Creek"
+    ],
+    "area": "Walla Walla and Touchet subbasins, Washington",
+    "published": "September 2003",
+    "sampled": "2002",
+    "method": "Incidental non-salmonid observations in salmonid surveys using electrofishing.",
+    "effort": "Site categories, no comparable crayfish trap-hours.",
+    "counts": "Presence codes only for positive crayfish entries.",
+    "summary": "The Pacifastacus row marks presence in Yellowhawk Creek and Mill Creek. The companion table also reports presence in the Touchet basin.",
+    "limits": "The Walla Walla River column has a zero. That entry applies to the survey only. Genus-level entries cannot establish signal crayfish numbers. No individual map point assigned.",
+    "source": "Mendel, Trump & Gembala · Appendix E, tables 1–2, PDF pp. 113–114",
+    "url": "https://wdfw.wa.gov/sites/default/files/publications/00753/wdfw00753.pdf#page=113",
+    "place": null
+  },
+  {
+    "id": "wdfw-2003",
+    "title": "Walla Walla basin fish surveys · 2003",
+    "org": "WDFW",
+    "type": "Agency survey",
+    "quality": "Genus only",
+    "taxa": [
+      "pacifastacus"
+    ],
+    "waters": [
+      "Walla Walla River",
+      "Mill Creek",
+      "Touchet River",
+      "Yellowhawk Creek"
+    ],
+    "area": "Walla Walla and Touchet subbasins, Washington",
+    "published": "July 2004",
+    "sampled": "2003",
+    "method": "Incidental non-salmonid observations in salmonid surveys using electrofishing.",
+    "effort": "Site categories, no comparable crayfish trap-hours.",
+    "counts": "Presence codes only for positive crayfish entries.",
+    "summary": "The Pacifastacus row marks presence in the Walla Walla River, Yellowhawk Creek and Mill Creek. The companion table also reports presence in the Touchet basin.",
+    "limits": "A mainstem entry does not locate a catch specifically in the lower reach. Genus-level entries cannot establish signal crayfish numbers. No individual map point assigned.",
+    "source": "Mendel, Trump & Gembala · Appendix E, tables 1–2, PDF pp. 128–129",
+    "url": "https://wdfw.wa.gov/sites/default/files/publications/00754/wdfw00754.pdf#page=128",
+    "place": null
+  },
+  {
+    "id": "wdfw-2004",
+    "title": "Walla Walla basin fish surveys · 2004",
+    "org": "WDFW",
+    "type": "Agency survey",
+    "quality": "Genus only",
+    "taxa": [
+      "pacifastacus"
+    ],
+    "waters": [
+      "Walla Walla River",
+      "Mill Creek",
+      "Touchet River",
+      "East Little Walla Walla"
+    ],
+    "area": "Walla Walla and Touchet subbasins, Washington",
+    "published": "October 2005",
+    "sampled": "2004",
+    "method": "Incidental non-salmonid observations in salmonid surveys using electrofishing.",
+    "effort": "Site categories, no comparable crayfish trap-hours.",
+    "counts": "Presence codes only for positive crayfish entries.",
+    "summary": "The Pacifastacus row marks presence in the Walla Walla River, East Little Walla Walla and Mill Creek. The companion table also reports presence in the Touchet basin.",
+    "limits": "Different electrofishing protocols complicate comparisons among sites. Genus-level entries cannot establish signal crayfish numbers. No individual map point assigned.",
+    "source": "Mendel, Trump & Gembala · Appendix F, tables 1–2, PDF pp. 163–164",
+    "url": "https://wdfw.wa.gov/sites/default/files/publications/00756/wdfw00756.pdf#page=163",
+    "place": null
+  },
+  {
+    "id": "larson-2010",
+    "title": "Early records of northern crayfish in the Columbia basin",
+    "org": "Northwest Science",
+    "type": "Peer-reviewed study",
+    "quality": "Field study",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Columbia River",
+      "Upper Columbia basin"
+    ],
+    "area": "Moses, North Twin, Patterson, Roosevelt, Rufus Woods and Wapato lakes",
+    "published": "January 2010",
+    "sampled": "2006–2009",
+    "method": "Incidental captures in fish nets, hand netting and overnight baited minnow traps.",
+    "effort": "Effort and gear varied across waters.",
+    "counts": "Six lakes with confirmed records. No comparable catch total extracted.",
+    "summary": "Larson and colleagues documented Orconectes virilis, now Faxonius virilis, in several Washington waters.",
+    "limits": "These are regional records outside the map. They do not date the first introduction to Lake Wallula or identify its pathway.",
+    "source": "Larson et al. · Northwest Science 84, 108–111, table 1",
+    "url": "https://doi.org/10.3955/046.084.0112",
+    "place": null
+  },
+  {
+    "id": "loffredo-2018",
+    "title": "Gear bias and diet in Buffalo Lake",
+    "org": "Washington State University",
+    "type": "Thesis",
+    "quality": "Field study",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Buffalo Lake",
+      "Upper Columbia basin"
+    ],
+    "area": "Buffalo Lake, north-central Washington",
+    "published": "2018",
+    "sampled": "2015–2018",
+    "method": "Comparison of four collection methods and stable isotope analysis.",
+    "effort": "Four gear methods. Trap-hours not verified from the abstract.",
+    "counts": "208 liver tissue samples used for diet analysis.",
+    "summary": "Loffredo examined how gear choice affects sampling of Orconectes virilis and how diet differs across life stages.",
+    "limits": "Abstract-level review. Tissue samples are not a catch total. Results from this lake do not describe Lake Wallula.",
+    "source": "J. R. Loffredo · MS thesis, WSU",
+    "url": "https://rex.libraries.wsu.edu/esploro/outputs/graduate/Spatial-and-food-web-dynamics-of/99900525136501842",
+    "place": null
+  },
+  {
+    "id": "oregon-guide",
+    "title": "Crayfish introductions in the Pacific Northwest",
+    "org": "Oregon Sea Grant",
+    "type": "Regional synthesis",
+    "quality": "Context only",
+    "taxa": [
+      "virile",
+      "signal",
+      "red",
+      "rusty",
+      "ringed"
+    ],
+    "waters": [
+      "Pacific Northwest",
+      "John Day River"
+    ],
+    "area": "Oregon, Washington and California",
+    "published": null,
+    "sampled": null,
+    "method": "Regional educational synthesis",
+    "effort": null,
+    "counts": null,
+    "summary": "The Oregon State University guide distinguishes introduced crayfish from native signal crayfish and discusses the John Day connection to the Columbia.",
+    "limits": "A regional reference. No Wallula capture is inferred from species listed elsewhere.",
+    "source": "Oregon Sea Grant · Species in Depth, Crayfish",
+    "url": "https://seagrant.oregonstate.edu/sites/seagrant.oregonstate.edu/files/cr-species-guide_0.pdf",
+    "place": null
+  }
+]
