@@ -1,4 +1,5 @@
 import { catalog, warning } from "./catalog.mjs";
+import { archive } from "./archive.mjs";
 import { guide, ecology, cite } from "./guide.mjs";
 import { evidence } from "./evidence.mjs";
 import {
@@ -29,6 +30,7 @@ const nav = {
   fishery: "The Fishery",
   products: "Products",
   science: "Conservation & Science",
+  research: "Research",
   reports: "Field Reports",
   wholesale: "Wholesale",
   contact: "Contact",
@@ -91,7 +93,9 @@ ${link("science", "Conservation & science")}</div>${photo(photos.virile) || art}
 ${link("story", "Our story")}</div>
 <div class="partners"><h3>Work with us</h3><p>We’d like to hear what matters to chefs, seafood distributors and bait retailers. ${warning}</p>${link("wholesale", "Wholesale partnerships")}</div></div></section>
 <section class="wrap block"><small>Latest field report</small><h2>${esc(reports[0].title)}</h2>${link("reports", "Read field reports")}</section>`;
+const researchPages = archive({ read, base, esc, link });
 const pages = {
+  ...researchPages,
   ...guide(base),
   "": [
     "Columbia River Crayfish",
@@ -130,12 +134,14 @@ ${link("reports", "Follow our progress")}`,
     "Our target is the invasive virile crayfish. Our conservation priority is the native signal crayfish.",
     `
  <div class="feature"><small>Field guide</small><h2>Which crayfish is it?</h2><p>Compare the claws, shell and rostrum of two Columbia basin species using agency photographs and regional guides.</p>${link("identification", "Compare crayfish")}</div>
- ${photo(photos.signal)}${ecology}${link("reports", "Monitoring and field reports")}`,
+ ${photo(photos.signal)}${ecology}<p>${link("research", "Research archive")}</p>${link("reports", "Monitoring and field reports")}`,
   ],
   reports: [
     "Field Reports",
     "Project notes, monitoring plans and regulatory updates from the Columbia River basin.",
-    evidence(read("samples"), read("timeline")) + photo(photos.catch) + log,
+    evidence(read("samples"), read("timeline"), read("observations")) +
+      photo(photos.catch) +
+      log,
   ],
   contact: [
     "Contact",
@@ -168,15 +174,15 @@ for (const [key, [title, desc, body]] of Object.entries(pages)) {
 <title>${title} | ${name}</title><meta name="description" content="${desc}">
 ${key === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:title" content="${title} | ${name}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url}assets/${isGuide ? (key.endsWith("signal") ? "signal" : "virile") : "river"}.webp"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${base}assets/mark.svg"><link rel="stylesheet" href="${base}assets/site.css"><script defer src="${base}assets/site.js"></script></head>
+<link rel="icon" href="${base}assets/mark.svg"><link rel="stylesheet" href="${base}assets/site.css"><script defer src="${base}assets/site.js"></script>${Object.hasOwn(researchPages, key) ? `<link rel="stylesheet" href="${base}assets/archive.css">` : ""}</head>
 <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar">${logo}<button aria-controls="nav" aria-expanded="false" id="menu">Menu ☰</button>
 <nav id="nav" aria-label="Main">${Object.entries(nav)
       .map(
         ([k, n]) =>
-          `<a href="${path(k)}" ${k === key ? 'aria-current="page"' : k === "products" && key.startsWith("products/") ? 'aria-current="true"' : ""}>${esc(n)}</a>`,
+          `<a href="${path(k)}" ${k === key ? 'aria-current="page"' : (k === "products" || k === "research") && key.startsWith(k + "/") ? 'aria-current="true"' : ""}>${esc(n)}</a>`,
       )
       .join("")}</nav></div></header>
-<main id="main">${Object.hasOwn(trade.pages, key) ? body : isGuide ? `<section class="guide-head"><div class="wrap"><small><a href="${path("science")}">Conservation &amp; Science</a> / Field guide</small><h1>${title}</h1><p>${desc}</p></div></section><div class="wrap guide">${body}</div>` : key ? `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p>${riverCredit}</div></section><div class="wrap block reading">${body}</div>` : body}</main>
+<main id="main">${Object.hasOwn(trade.pages, key) || Object.hasOwn(researchPages, key) ? body : isGuide ? `<section class="guide-head"><div class="wrap"><small><a href="${path("science")}">Conservation &amp; Science</a> / Field guide</small><h1>${title}</h1><p>${desc}</p></div></section><div class="wrap guide">${body}</div>` : key ? `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p>${riverCredit}</div></section><div class="wrap block reading">${body}</div>` : body}</main>
 <footer><div class="wrap">${logo}<p>${esc(biz.region)} · Commercial activity subject to regulatory approval.</p><p>The river banner and crayfish engraving are AI illustrations. See agency guides for identification.</p>${link("identification", "Crayfish identification")} &nbsp; ${link("contact")}</div></footer></body></html>`,
   );
 }

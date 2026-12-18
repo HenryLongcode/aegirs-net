@@ -130,7 +130,7 @@ function latest(records, render) {
     .map(render)
     .join("");
 }
-export function evidence(samples, timeline) {
+export function evidence(samples, timeline, observations = []) {
   assert(Array.isArray(samples) && Array.isArray(timeline));
   uniqueIds(samples);
   // Flag identical submissions even when copied under a different ID.
@@ -147,13 +147,13 @@ export function evidence(samples, timeline) {
   );
   return `<div class="guide-tabs"><a href="#monitoring">Monitoring</a><a href="#timeline">Timeline</a><a href="#updates">Updates</a></div>
  <section><small>Historical observation</small><h2>What prompted the proposal</h2>
- <p>Our founder saw virile crayfish dominate catches in parts of the Lake Wallula basin. Some catches included few native signal crayfish. We keep those informal observations separate from standardized catch summaries.</p></section>
+ ${observations.map((o) => `<p>${text(o.summary)} ${text(o.limitations)}</p>`).join("")}</section>
  <section id="monitoring"><small>Standardized measurements</small><h2>Catch and effort</h2>
  <p>For each group, catch per unit effort (CPUE) equals the number caught divided by total trap-hours. Multiply the number of valid traps by their shared soak time in hours to get total trap-hours. Empty traps count toward effort. We keep uncertain identifications separate.</p>
  ${latest(samples, sample) || '<p class="note">No standardized samples have been published. Catch tables and charts will appear with reviewed measurements.</p>'}
  <h3>What we can conclude</h3><p>We have no population trend or recovery finding to report. Compare only similar gear, bait, soak times, habitats and seasons. A higher catch rate could reflect differences in capture probability. ${cite("gear")}</p></section>
- <section id="timeline"><small>Public records</small><h2>Regulatory timeline</h2>
+ <section id="timeline"><small>Public records</small><h2>Company regulatory timeline</h2><p><a href="../research/regulations/">Public rules and agency guidance</a></p>
  <p>We list submissions, acknowledgments, agency decisions and rule changes only when we can link to a verified public record. An acknowledgment confirms receipt only.</p>
- ${timeline.length ? `<ol class="timeline">${latest(timeline, milestone)}</ol>` : '<p class="note">No verified public milestones have been posted. Commercial activities remain subject to approval.</p>'}</section>
+ ${timeline.length ? `<ol class="timeline">${latest(timeline, milestone)}</ol>` : '<p class="note">No verified company milestones have been posted. Commercial activities remain subject to approval.</p>'}</section>
  <h2 id="updates">Project updates</h2>`;
 }

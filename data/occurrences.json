@@ -1,0 +1,459 @@
+[
+  {
+    "id": "gbif-6184566698",
+    "title": "Mill Creek · 1893 collection",
+    "org": "Smithsonian NMNH",
+    "type": "Museum collection",
+    "quality": "Voucher",
+    "taxa": [
+      "signal"
+    ],
+    "waters": [
+      "Mill Creek"
+    ],
+    "area": "Mill Creek, Walla Walla, Washington",
+    "published": null,
+    "sampled": "1893-08",
+    "method": "Preserved museum material. Capture method unreported.",
+    "effort": null,
+    "counts": "4 individuals in lot USNM 20754.",
+    "summary": "The catalog uses Astacus klamathensis. GBIF currently places this name under Pacifastacus leniusculus.",
+    "limits": "Historical taxonomic assignment via GBIF, without specimen re-examination. Month precision only. The map represents the creek near the city.",
+    "source": "Smithsonian · USNM 20754 via GBIF, CC0",
+    "url": "https://www.gbif.org/occurrence/6184566698",
+    "place": "mill"
+  },
+  {
+    "id": "gbif-6184545350",
+    "title": "Walla Walla · undated collection",
+    "org": "Smithsonian NMNH",
+    "type": "Museum collection",
+    "quality": "Voucher",
+    "taxa": [
+      "signal"
+    ],
+    "waters": [
+      "Waterbody unspecified"
+    ],
+    "area": "Walla Walla, Washington",
+    "published": null,
+    "sampled": null,
+    "method": "Preserved museum material. Capture method unreported.",
+    "effort": null,
+    "counts": "3 individuals in lot USNM 20756.",
+    "summary": "The catalog uses Astacus klamathensis. GBIF currently places this name under Pacifastacus leniusculus.",
+    "limits": "Historical taxonomic assignment via GBIF, without specimen re-examination. No date or waterbody supplied. This lot is not mapped.",
+    "source": "Smithsonian · USNM 20756 via GBIF, CC0",
+    "url": "https://www.gbif.org/occurrence/6184545350",
+    "place": null
+  },
+  {
+    "id": "nas-1321678",
+    "title": "Red swamp crayfish downstream of McNary",
+    "org": "ODFW via USGS NAS",
+    "type": "Agency survey",
+    "quality": "Sighting",
+    "taxa": [
+      "red"
+    ],
+    "waters": [
+      "Irrigon Wildlife Area",
+      "Lake Umatilla"
+    ],
+    "area": "Irrigon wetland, Oregon · downstream context",
+    "published": null,
+    "sampled": "2016-08-01",
+    "method": "Limited trapping by Oregon Department of Fish and Wildlife.",
+    "effort": "Trap number and duration not reported.",
+    "counts": "Approximately 50 collected through the reporting date.",
+    "summary": "An ODFW report records Procambarus clarkii in a wetland downstream from the dam.",
+    "limits": "The count is approximate and cumulative. This wetland record does not establish occurrence in Lake Wallula, despite the broad drainage label.",
+    "source": "USGS NAS · 1321678 · ODFW report",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1321678",
+    "place": "irrigon"
+  },
+  {
+    "id": "nas-1651270",
+    "title": "Lower Yakima River · NAS 1651270",
+    "org": "USGS NAS",
+    "type": "Sighting report",
+    "quality": "Sighting",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Lower Yakima River"
+    ],
+    "area": "Lower Yakima River at Richland, Washington",
+    "published": null,
+    "sampled": "2020-06-23",
+    "method": "Reported observation. No standard survey protocol documented.",
+    "effort": null,
+    "counts": "1 observed",
+    "summary": "The report describes a dead virile crayfish.",
+    "limits": "No matching lot identified in this selection. Reporting effort is unknown.",
+    "source": "USGS NAS · 1651270",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651270",
+    "place": "yakima"
+  },
+  {
+    "id": "nas-1651274",
+    "title": "Lower Yakima River · NAS 1651274",
+    "org": "USGS NAS",
+    "type": "Sighting report",
+    "quality": "Sighting",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Lower Yakima River"
+    ],
+    "area": "Lower Yakima River at Richland, Washington",
+    "published": null,
+    "sampled": "2020-07-03",
+    "method": "Reported observation. No standard survey protocol documented.",
+    "effort": null,
+    "counts": "1 observed",
+    "summary": "USGS NAS records a virile crayfish observation in this reach.",
+    "limits": "Possible overlap with NAS 1753707 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1651274",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651274",
+    "place": "yakima"
+  },
+  {
+    "id": "nas-1651499",
+    "title": "Lower Yakima River · NAS 1651499",
+    "org": "USGS NAS",
+    "type": "Sighting report",
+    "quality": "Sighting",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Lower Yakima River"
+    ],
+    "area": "Lower Yakima River at Richland, Washington",
+    "published": null,
+    "sampled": "2020-07-04",
+    "method": "Reported observation. No standard survey protocol documented.",
+    "effort": null,
+    "counts": "5 observed",
+    "summary": "USGS NAS records a virile crayfish observation in this reach.",
+    "limits": "No matching lot identified in this selection. Reporting effort is unknown.",
+    "source": "USGS NAS · 1651499",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651499",
+    "place": "yakima"
+  },
+  {
+    "id": "nas-1651500",
+    "title": "Lower Yakima River · NAS 1651500",
+    "org": "USGS NAS",
+    "type": "Sighting report",
+    "quality": "Sighting",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Lower Yakima River"
+    ],
+    "area": "Lower Yakima River at Richland, Washington",
+    "published": null,
+    "sampled": "2020-07-12",
+    "method": "Reported observation. No standard survey protocol documented.",
+    "effort": null,
+    "counts": "2 observed",
+    "summary": "USGS NAS records a virile crayfish observation in this reach.",
+    "limits": "Possible overlap with NAS 1753710 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1651500",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651500",
+    "place": "yakima"
+  },
+  {
+    "id": "nas-1651501",
+    "title": "Lower Yakima River · NAS 1651501",
+    "org": "USGS NAS",
+    "type": "Sighting report",
+    "quality": "Sighting",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Lower Yakima River"
+    ],
+    "area": "Lower Yakima River at Richland, Washington",
+    "published": null,
+    "sampled": "2020-07-12",
+    "method": "Reported observation. No standard survey protocol documented.",
+    "effort": null,
+    "counts": "2 observed",
+    "summary": "USGS NAS records a virile crayfish observation in this reach.",
+    "limits": "Possible overlap with NAS 1753710 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1651501",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651501",
+    "place": "yakima"
+  },
+  {
+    "id": "nas-1651502",
+    "title": "Lower Yakima River · NAS 1651502",
+    "org": "USGS NAS",
+    "type": "Sighting report",
+    "quality": "Sighting",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Lower Yakima River"
+    ],
+    "area": "Lower Yakima River at Richland, Washington",
+    "published": null,
+    "sampled": "2020-07-18",
+    "method": "Reported observation. No standard survey protocol documented.",
+    "effort": null,
+    "counts": "3 observed",
+    "summary": "USGS NAS records a virile crayfish observation in this reach.",
+    "limits": "Possible overlap with NAS 1753708 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1651502",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651502",
+    "place": "yakima"
+  },
+  {
+    "id": "nas-1651503",
+    "title": "Columbia River · NAS 1651503",
+    "org": "USGS NAS",
+    "type": "Sighting report",
+    "quality": "Sighting",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Columbia River"
+    ],
+    "area": "Columbia River at Richland, Washington",
+    "published": null,
+    "sampled": "2020-07-25",
+    "method": "Reported observation. No standard survey protocol documented.",
+    "effort": null,
+    "counts": "1 observed",
+    "summary": "USGS NAS records a virile crayfish observation in this reach.",
+    "limits": "Possible overlap with NAS 1753711 (same site, dates one day apart). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1651503",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651503",
+    "place": "richland"
+  },
+  {
+    "id": "nas-1651504",
+    "title": "Columbia River · NAS 1651504",
+    "org": "USGS NAS",
+    "type": "Sighting report",
+    "quality": "Sighting",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Columbia River"
+    ],
+    "area": "Columbia River at Richland, Washington",
+    "published": null,
+    "sampled": "2020-07-26",
+    "method": "Reported observation. No standard survey protocol documented.",
+    "effort": null,
+    "counts": "1 observed",
+    "summary": "USGS NAS records a virile crayfish observation in this reach.",
+    "limits": "Possible overlap with NAS 1753712 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1651504",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651504",
+    "place": "richland"
+  },
+  {
+    "id": "nas-1651505",
+    "title": "Lower Yakima River · NAS 1651505",
+    "org": "USGS NAS",
+    "type": "Sighting report",
+    "quality": "Sighting",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Lower Yakima River"
+    ],
+    "area": "Lower Yakima River at Richland, Washington",
+    "published": null,
+    "sampled": "2020-08-02",
+    "method": "Reported observation. No standard survey protocol documented.",
+    "effort": null,
+    "counts": "7 observed",
+    "summary": "USGS NAS records a virile crayfish observation in this reach.",
+    "limits": "Possible overlap with NAS 1753709 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1651505",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651505",
+    "place": "yakima"
+  },
+  {
+    "id": "nas-1651506",
+    "title": "Lower Yakima River · NAS 1651506",
+    "org": "USGS NAS",
+    "type": "Sighting report",
+    "quality": "Sighting",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Lower Yakima River"
+    ],
+    "area": "Lower Yakima River at Richland, Washington",
+    "published": null,
+    "sampled": "2020-07-03",
+    "method": "Reported observation. No standard survey protocol documented.",
+    "effort": null,
+    "counts": "2 observed",
+    "summary": "USGS NAS records a virile crayfish observation in this reach.",
+    "limits": "Possible overlap with NAS 1753707 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1651506",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1651506",
+    "place": "yakima"
+  },
+  {
+    "id": "nas-1753707",
+    "title": "Lower Yakima River · INHS 16799",
+    "org": "INHS via USGS NAS",
+    "type": "Museum collection",
+    "quality": "Voucher",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Lower Yakima River"
+    ],
+    "area": "Lower Yakima River at Richland, Washington",
+    "published": "2024 (INHS dataset reference)",
+    "sampled": "2020-07-03",
+    "method": "Preserved specimen record. Collection gear not specified.",
+    "effort": null,
+    "counts": "2 preserved",
+    "summary": "The Illinois Natural History Survey catalog documents virile crayfish from this reach.",
+    "limits": "Possible overlap with NAS 1651274, 1651506 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1753707 · INHS 16799",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1753707",
+    "place": "yakima"
+  },
+  {
+    "id": "nas-1753708",
+    "title": "Lower Yakima River · INHS 16800",
+    "org": "INHS via USGS NAS",
+    "type": "Museum collection",
+    "quality": "Voucher",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Lower Yakima River"
+    ],
+    "area": "Lower Yakima River at Richland, Washington",
+    "published": "2024 (INHS dataset reference)",
+    "sampled": "2020-07-18",
+    "method": "Preserved specimen record. Collection gear not specified.",
+    "effort": null,
+    "counts": "3 preserved",
+    "summary": "The Illinois Natural History Survey catalog documents virile crayfish from this reach.",
+    "limits": "Possible overlap with NAS 1651502 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1753708 · INHS 16800",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1753708",
+    "place": "yakima"
+  },
+  {
+    "id": "nas-1753709",
+    "title": "Lower Yakima River · INHS 16801",
+    "org": "INHS via USGS NAS",
+    "type": "Museum collection",
+    "quality": "Voucher",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Lower Yakima River"
+    ],
+    "area": "Lower Yakima River at Richland, Washington",
+    "published": "2024 (INHS dataset reference)",
+    "sampled": "2020-08-02",
+    "method": "Preserved specimen record. Collection gear not specified.",
+    "effort": null,
+    "counts": "5 preserved",
+    "summary": "The Illinois Natural History Survey catalog documents virile crayfish from this reach.",
+    "limits": "Possible overlap with NAS 1651505 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1753709 · INHS 16801",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1753709",
+    "place": "yakima"
+  },
+  {
+    "id": "nas-1753710",
+    "title": "Lower Yakima River · INHS 16802",
+    "org": "INHS via USGS NAS",
+    "type": "Museum collection",
+    "quality": "Voucher",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Lower Yakima River"
+    ],
+    "area": "Lower Yakima River at Richland, Washington",
+    "published": "2024 (INHS dataset reference)",
+    "sampled": "2020-07-12",
+    "method": "Preserved specimen record. Collection gear not specified.",
+    "effort": null,
+    "counts": "1 preserved",
+    "summary": "The Illinois Natural History Survey catalog documents virile crayfish from this reach.",
+    "limits": "Possible overlap with NAS 1651500, 1651501 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1753710 · INHS 16802",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1753710",
+    "place": "yakima"
+  },
+  {
+    "id": "nas-1753711",
+    "title": "Columbia River · INHS 16803",
+    "org": "INHS via USGS NAS",
+    "type": "Museum collection",
+    "quality": "Voucher",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Columbia River"
+    ],
+    "area": "Columbia River at Richland, Washington",
+    "published": "2024 (INHS dataset reference)",
+    "sampled": "2020-07-24",
+    "method": "Preserved specimen record. Collection gear not specified.",
+    "effort": null,
+    "counts": "1 preserved",
+    "summary": "The Illinois Natural History Survey catalog documents virile crayfish from this reach.",
+    "limits": "Possible overlap with NAS 1651503 (same site, dates one day apart). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1753711 · INHS 16803",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1753711",
+    "place": "richland"
+  },
+  {
+    "id": "nas-1753712",
+    "title": "Columbia River · INHS 16804",
+    "org": "INHS via USGS NAS",
+    "type": "Museum collection",
+    "quality": "Voucher",
+    "taxa": [
+      "virile"
+    ],
+    "waters": [
+      "Columbia River"
+    ],
+    "area": "Columbia River at Richland, Washington",
+    "published": "2024 (INHS dataset reference)",
+    "sampled": "2020-07-26",
+    "method": "Preserved specimen record. Collection gear not specified.",
+    "effort": null,
+    "counts": "1 preserved",
+    "summary": "The Illinois Natural History Survey catalog documents virile crayfish from this reach.",
+    "limits": "Possible overlap with NAS 1651504 (same site and date). Shared animals cannot be confirmed. Keep counts separate.",
+    "source": "USGS NAS · 1753712 · INHS 16804",
+    "url": "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1753712",
+    "place": "richland"
+  }
+]

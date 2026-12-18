@@ -29,4 +29,4 @@ Chromium and axe passed at 390, 768 and 1440 pixels across 15 routes plus the ne
 
 Invalid slugs, duplicate routes, mislabeled supplied artwork, missing files, enabled availability, price, inventory and checkout values were rejected. A temporary in-memory catalog extension exercised a real-photo slot, packaging, weight and role address. No external message or transaction was sent. The isolated Phase 3 fixture checks also passed with the new layout. The owner still needs to verify any future inbox and product information. Physical devices, screen readers and real email delivery were outside these automated checks.
 
-Run npm test to refresh this screenshot set. This branch adds no dependencies or deployment changes.
+Set CAPTURE_PHASE4=1 when running npm test to refresh this screenshot set. This branch adds no dependencies or deployment changes.
