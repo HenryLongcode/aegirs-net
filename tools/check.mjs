@@ -16,6 +16,16 @@ assert(
 const photos = Object.values(
   JSON.parse(readFileSync("data/photos.json", "utf8")),
 ).filter(Boolean);
+// A local build can read an untracked photo that Pages would never receive.
+const trackedAssets = new Set(
+  git("ls-files", "--cached", "-z", "--", "assets").split("\0"),
+);
+for (const photo of photos) {
+  assert(
+    trackedAssets.has("assets/" + photo.file),
+    "Stage the reviewed image with its photo record: " + photo.file,
+  );
+}
 for (const name of names) {
   if (
     /^data\/(reports|photos|research|products|timeline|samples|business|inquiries)\.json$/.test(

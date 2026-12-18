@@ -1,41 +1,40 @@
 # Aegir’s Net
 
-[Owner handbook](docs/phase6/HANDBOOK.md) · [Commercial launch checklist](docs/phase6/LAUNCH.md) · [Release audit and screenshots](docs/phase6/README.md)
+**[Informational website v1.0.0](https://github.com/HenryLongcode/aegirs-net/tree/v1.0.0)** is the completed informational release. It includes 19 pages and a custom 404. The proposed fishery has no commercial authorization to announce. All four products are unavailable. Purchasing, reservations, deposits and inventory services remain disabled.
 
-[Live website](https://henrylongcode.github.io/aegirs-net/) · [Deployment history](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml)
+[Live website](https://henrylongcode.github.io/aegirs-net/) · [Owner handbook](docs/phase6/HANDBOOK.md) · [Release audit and screenshots](docs/phase6/README.md) · [Deployment history](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml)
 
-Nineteen informational pages and a custom 404. Node 24 generates static HTML in dist using built-in modules. Production needs no application server, database, external fonts, tracking scripts or paid services. The AI-generated river scene, engraving and product concepts serve as illustrations only.
+## Operating the site
 
-[Species guide review and screenshots](docs/phase3/README.md) · [Research and photo credits](docs/phase3/SOURCES.md) · [Field records and timeline](docs/phase3/DATA.md)
+Node 24 generates static HTML and local assets in `dist`. GitHub Pages serves the public repository at zero infrastructure cost. The site needs no application server, database, tracking service or paid API.
 
-[Product editing](docs/phase4/PRODUCTS.md) · [Catalog screenshots, tests and open decisions](docs/phase4/README.md)
+1. Start from a clean, current main branch. Follow the [owner handbook](docs/phase6/HANDBOOK.md) to prepare an external batch with the [CSV templates](tools/templates), review the proposed public files and apply the approved changes locally.
+2. Run the checks below. Stage individual reviewed files. For routine content updates, run `npm run check` and inspect `git diff --cached`. Keep private notes, precise locations, unpublished research, original photos and synthetic records outside Git. Every pushed branch is public.
+3. Review a pull request before merging to main. The Pages workflow builds the site using the project URL. Changes confined to README.md and docs/ skip deployment.
+4. Match the merged commit to a successful [Pages run](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml). Check the [sitemap](https://henrylongcode.github.io/aegirs-net/sitemap.xml), affected routes, a missing address and [product availability](https://henrylongcode.github.io/aegirs-net/products/). For rollback, revert the release PR through a reviewed change and verify the replacement deployment. See the handbook for handling accidental disclosures.
 
-[Columbia Basin research archive, screenshots and tests](docs/phase5/README.md) · [Source register and coverage limits](docs/phase5/SOURCES.md)
+## Local checks
 
-## Preview and test
-
-Run `npm start` from this directory and open http://127.0.0.1:8000/aegirs-net/ . Run `npm run build` after edits and refresh. Stop the preview with Ctrl+C before tests. Local preview uses the default business URL path. Leave SITE_URL unset for local use.
-
-For the optional development tests, use Node 24 and run these commands.
+Use Node 24. Install the existing development tools once per checkout.
 
 ```sh
 npm ci
 npx playwright install chromium
 npm test
+npm start
 ```
 
-See [editing instructions](docs/EDITING.md) and [results](docs/TESTS.md). Only assets and generated pages belong in dist. Start production builds from a clean checkout to prevent stale assets.
+Open the [local preview](http://127.0.0.1:8000/aegirs-net/). Leave `SITE_URL` unset locally. Rebuild after edits with `npm run build`. Stop the preview with Ctrl+C before rerunning tests. Production builds use a clean checkout so retired files do not remain in the output.
 
-## GitHub Pages release
+## Remaining operational decisions
 
-The public repository uses GitHub Pages with GitHub Actions. Push reviewed changes to main to deploy. Changes confined to README.md and docs/ skip deployment. To rebuild manually, open Actions → Informational site → Run workflow on main. Only dist is published by the standard Linux runner. Keep personal details, confidential records and secrets out of the repository and its history.
+- **Contact.** The public business inbox is unset. Inquiry drafts can be copied locally. Configure only a verified role address and test delivery before announcing it.
+- **Evidence and photography.** The founder’s observations are informal. Publish standardized measurements and milestones only after verification. Replace labeled AI illustrations with rights-cleared, stripped photographs as they become available. The species guide uses separately credited reference photos.
+- **Review.** Recheck agency guidance and source links when information changes. Check new layouts on physical phones and with screen readers. Some external publishers restrict automated link checks.
+- **Commercial launch.** The [separate checklist](docs/phase6/LAUNCH.md) covers permissions, product validation, specifications, pricing, fulfillment and a hosting migration before any transactions. No domain or paid account is required for this release.
 
-The [first deployment](https://github.com/HenryLongcode/aegirs-net/actions/runs/50102768744) passed on December 17, 2026. Live Chromium checks covered all eight routes, nested 404, navigation, assets, canonical links and product safeguards at 390, 768 and 1440 pixels. The workflow uses the Pages base URL to generate paths. Check the [sitemap](https://henrylongcode.github.io/aegirs-net/sitemap.xml) after route changes. Crawlers may only check robots.txt at the host root. To roll back a site change, revert its commit on main and check the next deployment.
+Future changes should follow real business needs, regulatory developments, authentic photography and verified field data.
 
-## Future domain
+## Reference material
 
-Once authorized and owned, [verify the domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) and enter it in Pages settings. Follow [GitHub DNS instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) for the chosen host. A www CNAME points to OWNER.github.io without the repository path. Avoid wildcard records. Wait for DNS and certificate provisioning, enforce HTTPS and rerun the workflow. Check that the new root replaces /aegirs-net/ throughout. No domain has been configured.
-
-## Maintenance
-
-The informational site is feature-complete. Prioritize verified field evidence, licensed photographs, current agency sources and real operational needs. Keep all purchasing disabled. Follow the owner handbook for routine releases and the separate checklist before making any commercial launch decision.
+[Editing guide](docs/EDITING.md) · [Species and photo credits](docs/phase3/SOURCES.md) · [Monitoring methods](docs/phase3/DATA.md) · [Product editing](docs/phase4/PRODUCTS.md) · [Archive and map](docs/phase5/README.md) · [Source register and limits](docs/phase5/SOURCES.md)
