@@ -52,10 +52,28 @@ const format = (x) =>
 function table(caption, columns, rows) {
   return `<table><caption>${caption}</caption><thead><tr>${columns.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.map(([name, ...values]) => `<tr><th scope="row">${name}</th>${values.map((v) => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
+function uniqueIds(records) {
+  const ids = new Set();
+  for (const { id } of records) {
+    assert(
+      typeof id === "string" && /^[a-z0-9_-]{1,32}$/i.test(id),
+      "Use a short non-location ID",
+    );
+    assert(!ids.has(id.toLowerCase()), "Duplicate ID");
+    ids.add(id.toLowerCase());
+  }
+}
+function rejectDuplicates(records, key) {
+  assert.equal(
+    new Set(records.map(key)).size,
+    records.length,
+    "Duplicate record",
+  );
+}
 function sample(s) {
   fields(
     s,
-    "date waterbody region trap bait traps soakHours temperatureC habitat virile signal uncertain individuals",
+    "id date waterbody region trap bait traps soakHours temperatureC habitat virile signal uncertain individuals",
   );
   date(s.date);
   assert(
@@ -68,8 +86,9 @@ function sample(s) {
   const rates = groups.map((g) => cpue(s[g], s.traps, s.soakHours));
   const peak = Math.max(...rates);
   const tally = Object.fromEntries(groups.map((g) => [g, 0]));
-  const measures = s.individuals.map((m, i) => {
-    fields(m, "group carapaceMm totalMm");
+  uniqueIds(s.individuals);
+  const measures = s.individuals.map((m) => {
+    fields(m, "id group carapaceMm totalMm");
     assert(
       groups.includes(m.group) && ++tally[m.group] <= s[m.group],
       "Measurement exceeds count",
@@ -77,9 +96,9 @@ function sample(s) {
     assert(m.carapaceMm !== null || m.totalMm !== null);
     for (const v of [m.carapaceMm, m.totalMm]) if (v !== null) positive(v);
     if (m.carapaceMm && m.totalMm) assert(m.carapaceMm <= m.totalMm);
-    return [i + 1, m.group, m.carapaceMm ?? "—", m.totalMm ?? "—"];
+    return [m.id, m.group, m.carapaceMm ?? "—", m.totalMm ?? "—"];
   });
-  return `<article class="sample"><small>${s.date}</small><h3>${text(s.waterbody)}</h3>
+  return `<article class="sample"><small>${s.date} · ${s.id}</small><h3>${text(s.waterbody)}</h3>
  <p>${text(s.region)} · ${text(s.habitat)} · ${s.temperatureC} °C</p>
  <p>${s.traps} traps (${text(s.trap)}) · Bait — ${text(s.bait)} · ${s.soakHours} hours each · ${format(s.traps * s.soakHours)} trap-hours</p>
  ${table(
@@ -89,7 +108,7 @@ function sample(s) {
  )}
  <figure class="rates"><figcaption>Catch per trap-hour · this sample</figcaption>
  ${groups.map((g, i) => `<div>${g}<span aria-hidden="true"><i style="width:${peak ? (rates[i] / peak) * 100 : 0}%"></i></span>${format(rates[i])}</div>`).join("")}</figure>
- ${measures.length ? table("Individuals · dash means unmeasured", ["No.", "Group", "Carapace (mm)", "Total (mm)"], measures) : ""}</article>`;
+ ${measures.length ? table("Individuals · dash means unmeasured", ["ID", "Group", "Carapace (mm)", "Total (mm)"], measures) : ""}</article>`;
 }
 function milestone(e) {
   fields(e, "date type agency summary source verified");
@@ -112,6 +131,20 @@ function latest(records, render) {
     .join("");
 }
 export function evidence(samples, timeline) {
+  assert(Array.isArray(samples) && Array.isArray(timeline));
+  uniqueIds(samples);
+  // Flag identical submissions even when copied under a different ID.
+  rejectDuplicates(samples, ({ id, individuals, ...data }) =>
+    JSON.stringify(Object.entries(data).sort()),
+  );
+  rejectDuplicates(timeline, (e) =>
+    JSON.stringify([
+      e.date,
+      e.type,
+      e.agency?.trim().toLowerCase(),
+      new URL(e.source).href,
+    ]),
+  );
   return `<div class="guide-tabs"><a href="#monitoring">Monitoring</a><a href="#timeline">Timeline</a><a href="#updates">Updates</a></div>
  <section><small>Historical observation</small><h2>What prompted the proposal</h2>
  <p>Our founder saw virile crayfish dominate catches in parts of the Lake Wallula basin. Some catches included few native signal crayfish. We keep those informal observations separate from standardized catch summaries.</p></section>
