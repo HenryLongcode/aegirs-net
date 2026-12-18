@@ -1,20 +1,188 @@
 [
   {
-    "category": "Live crayfish",
-    "status": "Under review",
-    "description": "We’re exploring whole, live virile crayfish for restaurant kitchens and seafood distributors. This would require specific authorization for live handling and movement.",
-    "price": null
+    "slug": "live-crayfish",
+    "name": "Live crayfish",
+    "market": "seafood",
+    "status": "Proposed",
+    "summary": "Whole virile crayfish for restaurants, seafood distributors and specialty seafood retailers.",
+    "description": "We want to understand how kitchens and seafood counters grade whole crayfish. Any supply would depend on an authorized fishery, a verified handling process and permission for live movement.",
+    "question": "Which size grades and traceability records do you use when evaluating a new supplier?",
+    "media": {
+      "kind": "illustration",
+      "file": "concept-live.webp",
+      "alt": "An olive-brown crayfish with blue-green claws."
+    },
+    "packaging": null,
+    "species": "Virile crayfish (Faxonius virilis)",
+    "specifications": {
+      "Size grades": null,
+      "Order quantities": null,
+      "Handling": null,
+      "Delivery arrangements": null
+    },
+    "variants": [],
+    "season": null,
+    "deliveryRestrictions": null,
+    "regulatory": {
+      "available": false,
+      "prerequisites": "Commercial harvest, live possession and transport, food handling and sale"
+    },
+    "sku": null,
+    "packageWeightGrams": null,
+    "wholesalePrice": null,
+    "inventory": null,
+    "checkoutRef": null
   },
   {
-    "category": "Fishing bait",
+    "slug": "frozen-tail-bait",
+    "name": "Frozen tail bait",
+    "market": "bait",
     "status": "In development",
-    "description": "Frozen tails and cured tails are two formats we’re considering for anglers. We want to understand how pack size and freezer space affect bait shops.",
-    "price": null
+    "summary": "Shell-on crayfish tails proposed for recreational fishing and the bait shop freezer.",
+    "description": "We’re considering a frozen format that leaves the shell and tail fan intact. Pack size and storage requirements would need to work with the freezer space available to independent tackle shops.",
+    "question": "How much freezer space do you allocate to bait, and which pack formats fit your displays?",
+    "media": {
+      "kind": "illustration",
+      "file": "concept-frozen.webp",
+      "alt": "Shell-on tails on a bed of crushed ice."
+    },
+    "packaging": null,
+    "species": "Virile crayfish (Faxonius virilis)",
+    "specifications": {
+      "Package sizes": null,
+      "Preparation": "Shell-on tails, proposed for freezing",
+      "Storage instructions": null,
+      "Intended application": "Recreational fishing bait only"
+    },
+    "variants": [],
+    "season": null,
+    "deliveryRestrictions": null,
+    "regulatory": {
+      "available": false,
+      "prerequisites": "Commercial harvest, processing, distribution and permitted bait use"
+    },
+    "sku": null,
+    "packageWeightGrams": null,
+    "wholesalePrice": null,
+    "inventory": null,
+    "checkoutRef": null
   },
   {
-    "category": "Attractants",
-    "status": "Concept",
-    "description": "Could the parts left after tail processing become a crayfish-based scent for fishing lures? We’re exploring that question with bait retailers.",
-    "price": null
+    "slug": "cured-tail-bait",
+    "name": "Cured tail bait",
+    "market": "bait",
+    "status": "Proposed",
+    "summary": "A family of treated crayfish tails for recreational fishing, with three variants under consideration.",
+    "description": "The natural, dyed and scented concepts would need separate development and testing. No curing method, shelf life, storage condition or fishing performance has been validated.",
+    "question": "Which labeling and storage details would your staff need to evaluate a cured bait?",
+    "media": {
+      "kind": "illustration",
+      "file": "concept-cured.webp",
+      "alt": "Three shell-on tails in different tones beside coarse crystals."
+    },
+    "packaging": null,
+    "species": "Virile crayfish (Faxonius virilis)",
+    "specifications": {
+      "Package sizes": null,
+      "Preparation": null,
+      "Storage instructions": null,
+      "Intended application": "Recreational fishing bait only"
+    },
+    "variants": [
+      {
+        "name": "Natural",
+        "sku": null,
+        "packageWeightGrams": null,
+        "wholesalePrice": null,
+        "inventory": null,
+        "checkoutRef": null
+      },
+      {
+        "name": "Dyed",
+        "sku": null,
+        "packageWeightGrams": null,
+        "wholesalePrice": null,
+        "inventory": null,
+        "checkoutRef": null
+      },
+      {
+        "name": "Scented",
+        "sku": null,
+        "packageWeightGrams": null,
+        "wholesalePrice": null,
+        "inventory": null,
+        "checkoutRef": null
+      }
+    ],
+    "season": null,
+    "deliveryRestrictions": null,
+    "regulatory": {
+      "available": false,
+      "prerequisites": "Commercial harvest, processing, additives, distribution and permitted bait use"
+    },
+    "sku": null,
+    "packageWeightGrams": null,
+    "wholesalePrice": null,
+    "inventory": null,
+    "checkoutRef": null
+  },
+  {
+    "slug": "attractants",
+    "name": "Crayfish attractants",
+    "market": "bait",
+    "status": "Research concept",
+    "summary": "Liquid, paste and gel concepts made from crayfish byproducts for the tackle shelf.",
+    "description": "Could material left after tail processing become a fishing attractant? We’re exploring potential uses for that material. Formulation, stability, safety and effectiveness remain untested.",
+    "question": "Which formats and dispenser designs would be easiest for your customers to use?",
+    "media": {
+      "kind": "illustration",
+      "file": "concept-attractants.webp",
+      "alt": "A glass flask, dropper and crayfish shell fragments."
+    },
+    "packaging": null,
+    "species": "Virile crayfish (Faxonius virilis)",
+    "specifications": {
+      "Source material": "Byproducts of proposed tail processing",
+      "Formulation": null,
+      "Packaging": null,
+      "Intended application": "Scent for recreational fishing lures"
+    },
+    "variants": [
+      {
+        "name": "Liquid",
+        "sku": null,
+        "packageWeightGrams": null,
+        "wholesalePrice": null,
+        "inventory": null,
+        "checkoutRef": null
+      },
+      {
+        "name": "Paste",
+        "sku": null,
+        "packageWeightGrams": null,
+        "wholesalePrice": null,
+        "inventory": null,
+        "checkoutRef": null
+      },
+      {
+        "name": "Gel",
+        "sku": null,
+        "packageWeightGrams": null,
+        "wholesalePrice": null,
+        "inventory": null,
+        "checkoutRef": null
+      }
+    ],
+    "season": null,
+    "deliveryRestrictions": null,
+    "regulatory": {
+      "available": false,
+      "prerequisites": "Commercial harvest, processing, formulation, distribution and intended use"
+    },
+    "sku": null,
+    "packageWeightGrams": null,
+    "wholesalePrice": null,
+    "inventory": null,
+    "checkoutRef": null
   }
 ]

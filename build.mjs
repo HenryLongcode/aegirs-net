@@ -1,3 +1,4 @@
+import { catalog, warning } from "./catalog.mjs";
 import { guide, ecology, cite } from "./guide.mjs";
 import { evidence } from "./evidence.mjs";
 import {
@@ -46,17 +47,14 @@ function photo(p) {
     throw Error("Check photo file and alt text");
   return `<figure class="photo"><img loading="lazy" src="${base}assets/${p.file}" alt="${esc(p.alt)}"><figcaption>Photograph · ${esc(p.caption || p.alt)}${p.credit ? " — " + esc(p.credit) : ""}</figcaption></figure>`;
 }
-const cards = products
-  .map((p) => {
-    if (
-      !["Under review", "In development", "Concept", "On hold"].includes(
-        p.status,
-      )
-    )
-      throw Error("Unsupported availability");
-    return `<article>${photo(p.photo)}<small>${esc(p.status)}</small><h3>${esc(p.category)}</h3><p>${esc(p.description)}</p>${p.price ? `<p>Estimated price · ${esc(p.price)}</p>` : ""}<strong>Unavailable</strong></article>`;
-  })
-  .join("");
+const trade = catalog(products, read("inquiries"), {
+  base,
+  esc,
+  link,
+  photo,
+  photos,
+  email: biz.email,
+});
 const log = reports
   .sort((a, b) => b.date.localeCompare(a.date))
   .map(
@@ -72,8 +70,6 @@ const log = reports
   .join("");
 const wdfw =
   '<a href="https://wdfw.wa.gov/fishing/basics/crayfish">Washington Department of Fish &amp; Wildlife crayfish guide</a>';
-const warning =
-  "All products are proposed and subject to regulatory approval. We can’t accept orders, reservations or live transport requests.";
 const art = `<figure class="plate"><img class="art" src="${base}assets/crayfish.webp" alt="Engraving-style illustration of a crayfish" width="960" height="640"><figcaption>Crayfish · AI illustration</figcaption></figure>`;
 const riverCredit =
   '<span class="location">Lake Wallula · AI illustration</span>';
@@ -81,8 +77,9 @@ const home = `<section class="hero"><div class="wrap">
 <small>Columbia River Basin &nbsp; / &nbsp; Washington</small>
 <h1>Harvest the invasive. <span>Protect the native.</span></h1>
 <p>Aegir’s Net is developing a targeted crayfish fishery in the Columbia River basin, with the goal of turning invasive virile crayfish into useful commercial products while reducing pressure on native crayfish populations.</p>
-<div class="buttons">${link("fishery", "Explore the Fishery", "btn arrow")}${link("story", "Our Story", "btn outline")}</div>
+<div class="buttons">${link("products", "Explore Products", "btn arrow")}${link("fishery", "The Fishery", "btn outline")}</div>
 ${riverCredit}</div></section>
+${trade.strip}
 <section class="mission"><div class="wrap split"><div>
 <small>Lake Wallula</small><h2>What came up in the traps</h2>
 <p>In parts of the Lake Wallula basin, our founder saw catches dominated by invasive virile crayfish (<i>Faxonius virilis</i>). In some catches, native signal crayfish were hard to find.</p>
@@ -91,7 +88,7 @@ ${link("science", "Conservation & science")}</div>${photo(photos.virile) || art}
 <section class="dark"><div class="wrap split"><div><small>The proposed fishery</small>
 <h2>Can the catch pay for removal?</h2>
 <p>We’re exploring two ways to cover the cost of targeting invasive crayfish. Restaurants could use whole live crayfish. Bait shops could offer frozen or cured tails and attractants made from the catch.</p>
-${link("products", "Explore proposed products")}</div>
+${link("story", "Our story")}</div>
 <div class="partners"><h3>Work with us</h3><p>We’d like to hear what matters to chefs, seafood distributors and bait retailers. ${warning}</p>${link("wholesale", "Wholesale partnerships")}</div></div></section>
 <section class="wrap block"><small>Latest field report</small><h2>${esc(reports[0].title)}</h2>${link("reports", "Read field reports")}</section>`;
 const pages = {
@@ -127,11 +124,7 @@ ${link("reports", "Follow our progress")}`,
  ${photo(photos.fieldwork)}
  <h2>When identification is uncertain</h2><p>${link("identification", "Compare crayfish species")}</p><p>Keep uncertain sightings separate in the log and seek expert review of photographs. Never move live crayfish between waters. Consult the ${wdfw} for identification resources and current rules. Recreational guidance does not authorize commercial activity.</p>${link("reports", "See field reports")}`,
   ],
-  products: [
-    "Our Products",
-    warning,
-    `<div class="grid">${cards}</div>${link("wholesale", "Wholesale partnerships")}`,
-  ],
+  ...trade.pages,
   science: [
     "Conservation & Science",
     "Our target is the invasive virile crayfish. Our conservation priority is the native signal crayfish.",
@@ -144,23 +137,16 @@ ${link("reports", "Follow our progress")}`,
     "Project notes, monitoring plans and regulatory updates from the Columbia River basin.",
     evidence(read("samples"), read("timeline")) + photo(photos.catch) + log,
   ],
-  wholesale: [
-    "Wholesale",
-    "We’re looking for input from restaurants, seafood distributors and bait retailers as we evaluate potential products.",
-    `
- <h2>Restaurants and distributors</h2><p>Which size grades work in your kitchen? What documentation would your purchasing team need from a regional supplier? These questions will help us evaluate a prospective live crayfish market.</p>
- ${photo(photos.processing)}
- <h2>Bait shops and tackle dealers</h2><p>We’d like to hear about freezer capacity, preferred package sizes and seasonal demand for tails and attractants.</p><p>${warning}</p>${link("contact", "Prepare a partnership inquiry")}`,
-  ],
   contact: [
     "Contact",
     esc(biz.region) +
       " · Questions about the project, research and wholesale partnerships are welcome.",
     `
  <h2>Prepare an inquiry</h2><p>${warning}</p>
- ${biz.email ? `<a id="email" href="mailto:${esc(biz.email)}">${esc(biz.email)}</a>` : "<p><b>Public email coming soon.</b> You can copy a draft for later. Nothing is sent or stored by this site.</p>"}
- <label for="topic">Topic</label><select id="topic"><option>General inquiry</option><option>Wholesale partnership</option><option>Research and conservation</option><option>Field observation</option></select>
- <label for="note">Message</label><textarea id="note" rows="5"></textarea><button class="btn" id="copy">Copy draft</button><p role="status" id="status"></p>`,
+ <label for="topic">Topic</label><select id="topic"><option value="general">General inquiry</option>${trade.options}<option value="research">Research and conservation</option><option value="field">Field observation</option></select>
+ <p id="prompt"></p><p id="local">No public inbox is configured for this topic. Copy a draft for later. Nothing is sent or stored by this site.</p>
+ <a hidden id="email" data-default="${esc(biz.email)}"></a>
+ <label for="note">Message</label><textarea id="note" aria-describedby="prompt" rows="5"></textarea><button class="btn" id="copy">Copy draft</button><p role="status" id="status"></p>`,
   ],
   404: [
     "Page not found",
@@ -187,10 +173,10 @@ ${key === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonic
 <nav id="nav" aria-label="Main">${Object.entries(nav)
       .map(
         ([k, n]) =>
-          `<a href="${path(k)}" ${k === key ? 'aria-current="page"' : ""}>${esc(n)}</a>`,
+          `<a href="${path(k)}" ${k === key ? 'aria-current="page"' : k === "products" && key.startsWith("products/") ? 'aria-current="true"' : ""}>${esc(n)}</a>`,
       )
       .join("")}</nav></div></header>
-<main id="main">${isGuide ? `<section class="guide-head"><div class="wrap"><small><a href="${path("science")}">Conservation &amp; Science</a> / Field guide</small><h1>${title}</h1><p>${desc}</p></div></section><div class="wrap guide">${body}</div>` : key ? `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p>${riverCredit}</div></section><div class="wrap block ${key === "products" ? "" : "reading"}">${body}</div>` : body}</main>
+<main id="main">${Object.hasOwn(trade.pages, key) ? body : isGuide ? `<section class="guide-head"><div class="wrap"><small><a href="${path("science")}">Conservation &amp; Science</a> / Field guide</small><h1>${title}</h1><p>${desc}</p></div></section><div class="wrap guide">${body}</div>` : key ? `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p>${riverCredit}</div></section><div class="wrap block reading">${body}</div>` : body}</main>
 <footer><div class="wrap">${logo}<p>${esc(biz.region)} · Commercial activity subject to regulatory approval.</p><p>The river banner and crayfish engraving are AI illustrations. See agency guides for identification.</p>${link("identification", "Crayfish identification")} &nbsp; ${link("contact")}</div></footer></body></html>`,
   );
 }
