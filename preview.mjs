@@ -1,13 +1,15 @@
 import { createServer } from "node:http";
 import { readFileSync, existsSync, statSync } from "node:fs";
-import "./build.mjs";
+import { base } from "./build.mjs";
 export const server = createServer((req, res) => {
-  const file = req.url
-    .split("?")[0]
-    .replace(/^\/aegirs-net\//, "dist/")
-    .replace(/\/$/, "/index.html");
+  const path = req.url.split("?")[0];
+  const file = ("dist/" + path.slice(base.length)).replace(
+    /\/$/,
+    "/index.html",
+  );
   if (
-    !file.startsWith("dist/") ||
+    !path.startsWith(base) ||
+    path.includes("\\") ||
     file.includes("..") ||
     !existsSync(file) ||
     !statSync(file).isFile()
@@ -28,4 +30,4 @@ export const server = createServer((req, res) => {
   );
   res.end(readFileSync(file));
 }).listen(8000, "127.0.0.1");
-console.log("Preview http://127.0.0.1:8000/aegirs-net/");
+console.log("Preview http://127.0.0.1:8000" + base);

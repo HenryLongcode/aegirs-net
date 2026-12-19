@@ -8,6 +8,12 @@
 
 The [v1.1.0 review notes](docs/v1.1/README.md) cover the proposed Hanford survey chart, conservation narrative, upstream map and Food Safety & Quality page. See [scientific sources and calculations](docs/v1.1/SOURCES.md) before changing a figure. This revision adds one page to the 19-page v1.0.0 baseline. It keeps purchasing disabled.
 
+## Local storefront prototype
+
+Run `npm run store` with Node 24, then open [the local shop](http://127.0.0.1:8100/aegirs-net/shop/). It uses synthetic inventory and a local Square simulator. No real orders, accounts or payment services are connected. The static build excludes the entire store.
+
+[Demo and test instructions](docs/storefront/README.md) · [Square setup and costs](docs/storefront/SQUARE.md) · [Hosting migration](docs/storefront/HOSTING.md) · [Payment activation checklist](docs/storefront/ACTIVATION.md)
+
 ## Operating the site
 
 Node 24 generates static HTML and local assets in `dist`. GitHub Pages serves the public repository at zero infrastructure cost. The site needs no application server, database, tracking service or paid API.

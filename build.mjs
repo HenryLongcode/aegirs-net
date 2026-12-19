@@ -20,7 +20,7 @@ const photos = read("photos");
 validatePublic(read);
 const url = new URL(process.env.SITE_URL || biz.url);
 if (!url.pathname.endsWith("/")) url.pathname += "/";
-const base = url.pathname;
+export const base = url.pathname;
 const esc = (s) =>
   String(s)
     .replaceAll("&", "&amp;")
