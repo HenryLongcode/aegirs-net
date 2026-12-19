@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { surveyMap, reachTags } from "./hanford.mjs";
 const taxa = {
   virile: [
     "Virile crayfish",
@@ -33,7 +34,14 @@ const sites = {
     "2020",
     "virile",
   ],
-  yakima: [231, 174, "Lower Yakima", "Virile · vouchers and reports", "2020", "virile"],
+  yakima: [
+    231,
+    174,
+    "Lower Yakima",
+    "Virile · vouchers and reports",
+    "2020",
+    "virile",
+  ],
   mill: [829, 350, "Mill Creek", "Signal · museum voucher", "1893", "signal"],
   irrigon: [
     102,
@@ -149,14 +157,14 @@ export function archive({ read, base, esc, link }) {
       "Reported counts": r.counts,
       Limitations: r.limits,
     };
-    return `<details id="${r.id}" class="record" data-place="${r.place || ""}" ${props} data-alias="${esc(r.taxa.map((t) => taxa[t][2] || "").join(" "))}">
+    return `<details id="${r.id}" class="record" data-place="${r.place || ""}" ${reachTags(r.id)} ${props} data-alias="${esc(r.taxa.map((t) => taxa[t][2] || "").join(" "))}">
  <summary><span><span class="meta">${esc(r.org)} · ${esc(r.type)} · ${esc(r.quality)}</span><strong>${esc(r.title)}</strong><span>${esc(r.taxa.map((t) => taxa[t][0]).join(", "))}</span></span><span class="sample-date">${esc(r.sampled || "Undated")}</span></summary>
  <div class="citation"><p>${esc(r.summary)}</p><dl>${Object.entries(facts)
    .map(
      ([k, v]) => `<div><dt>${k}</dt><dd>${esc(v || "Not verified")}</dd></div>`,
    )
    .join("")}</dl>
- <a href="${esc(r.url)}">${esc(r.source)} ↗</a>${r.id.startsWith("gbif-") ? ` · <a href="https://api.gbif.org/v1/occurrence/${r.id.slice(5)}">GBIF data (JSON)</a>` : ""}</div></details>`;
+ <a href="${esc(r.url)}">${esc(r.source)} ↗</a>${r.id.startsWith("hnf-") ? ` · <a href="${base}food-safety/#hanford-lab">Analytical results</a>` : ""}${r.id.startsWith("gbif-") ? ` · <a href="https://api.gbif.org/v1/occurrence/${r.id.slice(5)}">GBIF data (JSON)</a>` : ""}</div></details>`;
   }
   const panel = Object.entries(sites).map(
     ([key, [x, y, name, species, year, kind]], i) => ({
@@ -183,16 +191,17 @@ export function archive({ read, base, esc, link }) {
   const head = (title, desc) =>
     `<section class="guide-head"><div class="wrap"><small>Lake Wallula · Columbia River basin</small><h1>${title}</h1><p>${desc}</p></div></section>`;
   const description =
-    "Explore public surveys, museum collections and crayfish sightings from the Tri-Cities to McNary Dam and connected waters.";
+    "Explore crayfish surveys, museum collections and public sightings from the Hanford Reach to Lake Wallula and connected waters.";
   const research = `${head("Research archive", description)}<div class="wrap archive">
- <div class="guide-tabs"><a href="#records">Source records</a><a href="${base}research/regulations/">Regulatory archive</a><a href="${base}reports/">Company monitoring</a></div>
+ <div class="guide-tabs"><a href="#hanford">Hanford survey</a><a href="#records">Source records</a><a href="${base}research/regulations/">Regulatory archive</a><a href="${base}reports/">Company monitoring</a></div>
  ${map}
+ ${surveyMap(base, true)}
  <section id="records"><small>Public evidence</small><h2>Search the archive</h2>
  <div class="selectors"><label>Search records<input type="search" placeholder="Name or ID" name="query"></label>${filters}<button type="button" class="btn" id="reset">Reset filters</button></div>
  <p id="results" role="status">${all.length} source records</p>
  <details class="method"><summary>How to read these records</summary>
  <p>The <a href="https://api.gbif.org/v1/occurrence/6184566698">1893 Mill Creek collection</a> documents signal crayfish. The <a href="https://doi.org/10.3955/046.084.0112">2006–2009 upper basin study</a> and <a href="https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1753707">2020 lower Yakima voucher</a> document virile crayfish in different waters. These records cannot date the introduction to Lake Wallula or show that one species replaced the other.</p>
- <p>Sampling periods use the start of collection, separate from publication dates. Undated means no verified collection date. The 2010 map cutoff is a display convention. Only dated records tied to a defensible area are mapped. Markers show approximate reach centers. Filtering never changes the underlying record.</p>
+ <p>Sampling periods use the start of collection, separate from publication dates. Undated means no verified collection date. The 2010 map cutoff is a display convention. Only dated records tied to a defensible area are mapped. Markers show approximate reach centers. HNF-73141 has one entry per survey year. Selecting a letter filters those entries to years with catches in that area for the chosen species. Filtering never changes the underlying record.</p>
  <p>Evidence quality describes what a source can support. A voucher links to preserved material. A sighting records a reported detection. A field study describes its methods. Genus-only observations cannot establish species. Context references may lack any sampling event.</p><p>USGS sightings and museum lots may describe the same animals. Record totals are counts of sources. We do not sum animals, calculate catch rates or infer trends across these studies. Search also recognizes Orconectes virilis and Astacus klamathensis.</p></details>
  ${section("Research and agency sources", studies)}${section("Public occurrence records", occurrences)}
  </section>
