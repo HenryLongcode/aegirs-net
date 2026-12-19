@@ -14,6 +14,12 @@ const arrow = `<svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true
 let data,
   busy = false;
 const cart = new Map();
+if (/^#key=[a-f0-9]{64}$/.test(location.hash)) {
+  sessionStorage.setItem("access", location.hash.slice(5));
+  history.replaceState(null, "", location.pathname);
+}
+const access = sessionStorage.getItem("access");
+const auth = access ? { Authorization: "Bearer " + access } : {};
 const item = (sku) =>
   data.products.find((p) => p.variants.some((v) => v.sku === sku));
 const option = (sku) => item(sku).variants.find((v) => v.sku === sku);
@@ -178,6 +184,8 @@ function basket() {
  ${errorBox}<button class="primary" data-action="checkout">Try Square checkout ${arrow}</button></section></div></div>`;
 }
 const labels = {
+  sync: "Check payment status",
+  retry: "Retry pending operation",
   quote: "Owner · Issue quote",
   accept: "Buyer · Accept quote",
   approve: "Owner · Approve & draft invoice",
@@ -204,7 +212,65 @@ function orders() {
   return `<div class="wrap content">${back()}<h1>Demo orders</h1>
  ${data.orders.map((o) => `<a class="order row" href="#order/${o.id}"><div><b>${o.id} · ${o.request?.business || "Retail pickup"}</b><br>${o.state}</div><b>${money(o.total)} ${arrow}</b></a>`).join("")}</div>`;
 }
+function ownerOrders() {
+  const rows = data.orders
+    .map(
+      (o) =>
+        `<a class="order row" href="#order/${o.id}"><div><b>${o.id} · ${o.request?.business || "Retail pickup"}</b>${o.state}</div><b>${money(o.total)} ${arrow}</b></a>`,
+    )
+    .join("");
+  return `<div class="wrap content"><div class="eyebrow">Owner · ${data.mode}</div><h1>Order review</h1>
+ <div class="split checkout"><div>${rows || "No requests yet."}</div><section class="panel"><div class="eyebrow">Harvest lots</div>
+ <h2>Stock reconciliation</h2><p class="fine">Available quantities exclude open holds. A difference blocks new allocations.</p>
+ ${Object.entries(data.balances)
+   .map(
+     ([sku, b]) =>
+       `<div class="row audit"><span>${sku}</span><b>${b.difference ? "Review difference" : b.available + " " + item(sku).unit}</b></div>`,
+   )
+   .join("")}</section></div></div>`;
+}
+function privateNext(o) {
+  const buyer = data.role === "buyer",
+    waiting = o.state === "Awaiting payment";
+  const copy = {
+    Requested: buyer
+      ? "The owner must review the requested date and quantities."
+      : "Review the proposed quantities, rate and date before quoting.",
+    Quoted: buyer
+      ? "Accept this quote for one date. The owner must approve stock before invoicing."
+      : "Waiting for the buyer to accept the quote.",
+    Confirmed: buyer
+      ? "Awaiting owner approval. Supply is subject to harvest."
+      : "Confirm available lots and verify the handling requirements before approving.",
+    Invoiced: buyer
+      ? "The invoice is awaiting owner release."
+      : "Publish this one invoice for manual sharing. No automatic collection.",
+    Processing:
+      "An operation needs reconciliation. Refresh to check progress. The owner can retry the same operation key.",
+    Paid: "Settlement checked against the provider. Match the allocated lots before packing.",
+    Refunded:
+      "Full refund confirmed. No perishable stock was released for resale.",
+    "Refund pending":
+      "Await provider confirmation. No stock has been released.",
+    Cancelled: "No further action is required.",
+  };
+  const open = buyer && waiting && o.result !== "Pending";
+  const help = waiting
+    ? o.result === "Pending"
+      ? "Payment pending. Do not attempt a second payment."
+      : buyer
+        ? "Use only Square test values. After checkout, return here to check settlement."
+        : "Awaiting buyer payment. Verify settlement before preparing this order."
+    : copy[o.state] || "Verify the handoff against this order.";
+  return `<section class="panel"><div class="eyebrow">${data.mode} · ${data.role}</div>
+ <h2>${waiting ? (o.invoice ? "Invoice payment" : "Hosted checkout") : "Next step"}</h2>
+ <p>${help}</p>${o.result ? `<p class="note">Last check · ${esc(o.result)}</p>` : ""}
+ ${errorBox}${open ? `<button class="primary" data-id="${o.id}" data-action="open">Get test payment link</button><div id="handoff"></div>` : ""}
+ ${o.allowed.map((a, i) => `<button class="${i || open ? "light" : "primary"}" data-id="${o.id}" data-action="${a}">${a === "refund" ? "Refund test payment" : labels[a]}</button>`).join("")}</section>`;
+}
+
 function next(o) {
+  if (data.role) return privateNext(o);
   const pending = o.payment?.status === "PENDING",
     pay = o.state === "Awaiting payment";
   const heading = pay
@@ -261,7 +327,7 @@ function order(o) {
  ${o.lines
    .map((l) => {
      const b = data.balances[l.sku];
-     return `<p><b>${l.sku} · ${l.unit}</b><br>Lot balance ${b.physical} · Mock Square ${b.provider} · Difference ${b.difference}<br>Held ${b.held} · Available ${b.available}</p>`;
+     return `<p><b>${l.sku} · ${l.unit}</b><br>Lot balance ${b.physical} · ${data.mode || "Mock Square"} ${b.provider} · Difference ${b.difference}<br>Held ${b.held} · Available ${b.available}</p>`;
    })
    .join("")}</details>`
      : ""
@@ -270,7 +336,8 @@ function order(o) {
  </div>${next(o)}</div></div>`;
 }
 function render(focus) {
-  const hash = location.hash.slice(1) || "shop";
+  let hash = location.hash.slice(1) || "shop";
+  if (data.role === "owner" && !hash.startsWith("order/")) hash = "orders";
   const p = data.products.find((p) =>
     retail(p) ? p.slug === hash : hash === "wholesale",
   );
@@ -288,15 +355,18 @@ function render(focus) {
     else a.removeAttribute("aria-current");
   });
   updateCount();
-  main.innerHTML = p
-    ? detail(p)
-    : o
-      ? order(o)
-      : hash === "cart"
-        ? basket()
-        : hash === "orders"
-          ? orders()
-          : shop(["tails", "scents"].includes(hash) ? hash : "shop");
+  main.innerHTML =
+    data.role === "owner" && !o
+      ? ownerOrders()
+      : p
+        ? detail(p)
+        : o
+          ? order(o)
+          : hash === "cart"
+            ? basket()
+            : hash === "orders"
+              ? orders()
+              : shop(["tails", "scents"].includes(hash) ? hash : "shop");
   if (p) configure(p);
   document.title = $("h1").textContent + " · Aegir’s Net demo";
   if (focus) {
@@ -317,11 +387,27 @@ async function send(command) {
   try {
     const response = await fetch("api", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ revision: data.revision, ...command }),
+      headers: { ...auth, "Content-Type": "application/json" },
+      body: JSON.stringify(
+        command.action === "open"
+          ? command
+          : { revision: data.revision, ...command },
+      ),
     });
     const result = await response.json();
     if (!response.ok) return showError(result.error);
+    if (command.action === "open") {
+      const link = document.createElement("a");
+      link.href = result.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "button primary";
+      link.textContent = "Continue to Square Sandbox ↗";
+      $("#handoff").replaceChildren(link);
+      $("[data-action=open]").remove();
+      link.focus();
+      return;
+    }
     data = result;
     if (command.action === "checkout") cart.clear();
     const hash = "#order/" + data.id;
@@ -353,9 +439,23 @@ $(".skip").onclick = (e) => {
   main.focus();
 };
 try {
-  data = await (await fetch("api")).json();
-  render();
-  window.onhashchange = () => render();
+  const response = await fetch("api", { headers: auth });
+  data = await response.json();
+  if (!response.ok) showError(data.error);
+  else {
+    if (data.role) {
+      $(".notice").textContent =
+        data.mode + " · " + data.role + " · Test values only. No real sales.";
+      if (data.role === "owner") document.body.classList.add("owner");
+      const button = document.createElement("button");
+      button.className = "reload";
+      button.textContent = "Refresh";
+      button.onclick = () => location.reload();
+      $(".tools").append(button);
+    }
+    render();
+    window.onhashchange = () => render();
+  }
 } catch {
   showError("Start the local demo service and reload this page.");
 }

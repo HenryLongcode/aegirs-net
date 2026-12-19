@@ -1,46 +1,48 @@
-# Square Free setup, integration and costs
+# Square Sandbox owner guide
 
-US planning review · 19 December 2026. No merchant account was opened or connected. The shop always runs local mocks, even if credentials are present. The separate [Sandbox tests](../../store/sandbox.test.mjs) were skipped during this review because no token was supplied.
+**Provider verification pending.** No Sandbox token was available for this review. [Local results and screenshots](README.md) use test doubles. All amounts, stock, accounts, locations and quantities below refer to test fixtures. Do not enter real customer, card, bank or contact data. The informational site, production purchasing and regulatory gates are unchanged.
 
-## Use Square for routine management
+## Connect one US test seller
 
-[Square Free](https://squareup.com/us/en/invoices/pricing) includes estimates, contracts and one-time and recurring invoices. Prefer the existing [Dashboard fulfillment tools](https://squareup.com/help/us/en/article/6923-pickup-orders-on-square-point-of-sale) and Customer Directory over building a second back office. Confirm fulfillment support for each channel. The demo adds a guided walkthrough of business decisions such as harvest approval and lot allocation. A repeating request only records a preference. Never schedule automatic charges for an uncertain harvest.
+1. Use a dedicated test application in the [Square Developer Console](https://developer.squareup.com/apps). Check that the default test seller has an active US dollar location. The service uses the first such location and pins that seller and location to its local ledger. Do not enroll in a seller subscription, enter bank information or add billing.
+2. Open the application, select **Sandbox → Credentials** and copy only the **Sandbox access token**. The application token corresponds to the default Sandbox account. For a different test seller, follow [Square's test account authorization guidance](https://developer.squareup.com/docs/devtools/sandbox/overview). Keep [access tokens](https://developer.squareup.com/docs/build-basics/access-tokens) out of chat, screenshots, URLs, shell history, browser code and Git.
+3. From the repository root with Node 24 on Windows, run `npm run square:setup`. Paste only at the masked prompt. Clear the clipboard. The helper uses [Windows DPAPI](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertfrom-securestring) under the current user. The encrypted file lives at `%LOCALAPPDATA%\AegirsNet\sandbox.dpapi`. Other processes running as this user may also decrypt it. Alternatively, a trusted secret manager can inject `SQUARE_SANDBOX_ACCESS_TOKEN` into just the service process. An injected value takes precedence. Never put it in a project file.
+4. Run `npm run test:sandbox`. Require the location and permissions test to pass before proceeding. The two write groups skip here. An authorization error means stop and check the environment, token and permissions. The [client](../../store/sandbox/client.mjs) uses only `connect.squareupsandbox.com`, denies redirects and pins Square API version `2026-12-16`.
+5. Run `npm run square:init` once. It writes four tagged concepts, ten tracked variations, a fractional weight unit, initial counts and two synthetic business profiles to Sandbox. For an eligible seller, use `npm run square:init -- --ach` **on first initialization** to request the invoice bank transfer option. Rerunning initialization with the same ledger resumes missing stages. It does not refresh prices, enable ACH retroactively or reset stock. If counts lag, recheck instead of creating another set.
+6. Run `npm run store`. Open the **buyer** and **owner** links printed in the private terminal in separate tabs. These are temporary role credentials for one test buyer and one owner on loopback port 8200. Do not share, log, screen-record or tunnel them. The page strips the fragment and keeps the session in that tab. Refresh after the other role acts. The cart clears on reload. Restarting rotates both keys.
+7. Stop with Ctrl+C and close the tabs. `npm run square:setup -- -Forget` removes the encrypted token. It leaves the private ledger intact. Clear any injected credential separately. Revoke or rotate at Square if exposure is suspected.
 
-| Integration | Simulation and intended boundary |
+## Walk through the storefront
+
+**Retail.** Choose one 8 oz Frozen tail bait package for **$8.50**. Open the cart, start checkout and get the hosted link. Continue only on the Square Sandbox page using [Square's official test values](https://developer.squareup.com/docs/devtools/sandbox/payments). Return and use **Check payment status**. The server retrieves the order and tender payment. A browser return has no evidentiary value. For an abandoned checkout, use the owner view to cancel and check the hold. Closing the tab cannot release stock.
+
+**Wholesale.** Select the sample restaurant, 5.5 lb standard grade, a future date and pickup or delivery. The expected one-date quote is **$42.90**. Owner issues the quote, buyer accepts, owner approves the lots, drafts and publishes the test invoice. The default [invoice](https://developer.squareup.com/docs/invoices-api/create-publish-invoices) is shared manually. The buyer can request its hosted link. Try an unpaid cancellation on a separate order. A weekly preference creates no repeated billing.
+
+**Payment review.** Use the owner view to check settlement before preparation and again before handoff. Verify the invoice balance and the completed tender. For a paid test, request a full refund and refresh settlement until the [refund](https://developer.squareup.com/docs/payments-api/refund-payments) completes. Read **Harvest lots** for held quantities, stock and differences. A refund does not make perishables saleable.
+
+## Run the separate provider examples
+
+`npm run test:sandbox:write` opts into [synthetic provider writes](../../store/sandbox.test.mjs). Each run deliberately creates a new isolated set of test objects, separate from the workstation ledger. Test items, customer profiles, transactions and invoice history can remain in the disposable seller. Do not run it repeatedly to resolve an uncertain result. One additional test uses Square's [card-on-file walkthrough](https://developer.squareup.com/docs/invoices-api/walkthrough) with a fake token, a reserved invalid email address and a single balance due today. It attempts to disable the test card afterward. The storefront does not store cards or auto-charge.
+
+| Example | Evidence required for a pass |
 | --- | --- |
-| [Catalog](https://developer.squareup.com/docs/catalog-api/what-it-does) | Sample variations supply SKU, label and price. Map verified SKUs to actual variation IDs and units privately. |
-| [Inventory](https://developer.squareup.com/docs/inventory-api/what-it-does) | Compare mock location counts with lot balances. Use tracked variations and verify stock changes before adding adjustments. A second sale adjustment could double-count. |
-| [Customers](https://developer.squareup.com/docs/customers-api/what-it-does) | Two fictitious business profiles. Later resolve the authorized buyer to a private Directory ID. A customer ID alone does not authenticate a buyer. |
-| [Orders](https://developer.squareup.com/docs/orders-api/create-orders) | Server calculates USD cents, quantities and a pound measurement unit for fractional weight. Test orders use ad hoc lines, so they do not prove catalog inventory synchronization. |
-| [Hosted checkout](https://developer.squareup.com/docs/checkout-api/square-order-checkout) | Retail models a single CreatePaymentLink with the order embedded. Retain the returned order ID instead of creating another order. The simulator shows the handoff locally. A live shopper would leave the site for the provider URL. |
-| [Invoices](https://developer.squareup.com/docs/invoices-api/create-publish-invoices) | After approval, create one order, then a balance-only draft tied to the Directory customer. Publish with the current version and share manually. Enable card and, if eligible, ACH via `bank_account`. There are no installments or automatic charges. |
-| [Payment events](https://developer.squareup.com/docs/payments-api/webhooks) and [invoice events](https://developer.squareup.com/reference/square/webhooks/invoice.payment_made) | Local signed events test status, order, location, amount, currency and duplicate handling. No public webhook exists. The local simulator can generate both success and failure. |
+| Card, decline and cancellation | Retrieve completed $1 payment, confirm same key returns same ID, observe a declined nonce, cancel a separate authorization and retrieve canceled status. |
+| Refund | Replay the refund key and retrieve a completed full refund tied to the original payment. |
+| [ACH](https://developer.squareup.com/docs/payments-api/take-payments/ach-payments) | Two standalone synthetic transfers start pending. Poll for completion and failure. Allow at least a minute. |
+| Manual tender | Retrieve separate [cash](https://developer.squareup.com/docs/payments-api/take-payments/cash-payments) and [external check](https://developer.squareup.com/docs/payments-api/take-payments/external-payments) test payments. These do not settle invoices. |
+| Catalog and lots | Read back variation prices, tracking, weight unit and counts. One tracked sale and replay should deduct once. Record the observed provider count after refund. |
+| Hosted checkout | Create and retrieve a single-use link and cancel the unpaid order. Browser checkout success and decline require separate hosted tests. |
+| Invoices | Retrieve both test customers. Create, publish, retrieve and cancel a 5.5 lb invoice. Check bank-option eligibility independently. Verify a separate automatically paid invoice, its payment and 9.5 lb remaining from 15 lb. |
 
-[Square controls invoice payments](https://developer.squareup.com/docs/invoices-api/overview). Never call CreatePayment or PayOrder against an invoiced order. An invoice paid in full may complete Square's financial order before physical handoff. Keep the lot and delivery record separate. To change the price after invoicing, cancel the unpaid invoice and start a new approved order. For [cash or checks](https://squareup.com/help/us/en/article/8508-accept-payment-for-an-invoice), verify receipt first and use the Dashboard's manual recording option where supported. Recording the receipt does not move funds or clear a check.
+The bank option check does not establish invoice ACH settlement. Never use CreatePayment to force an invoiced order into a paid state. [Square manages invoice payment](https://developer.squareup.com/docs/invoices-api/overview). Record unsupported steps as gaps. Keep raw logs, identifiers, any hosted screenshots and test receipts outside Git. A skipped group never counts as a provider pass.
 
-## Developer setup and optional tests
+## Owner review in Square Dashboard
 
-1. Follow the [Sandbox guide](https://developer.squareup.com/docs/devtools/sandbox/overview) to create a developer application and select a dedicated US test seller with an active USD location. Stay in Sandbox. Do not enroll in trials or set up banking. Keep all profiles synthetic. Sandbox limitations include email delivery and support for full seller applications.
-2. In the [Developer Console](https://developer.squareup.com/apps), use the application's Sandbox credentials. Follow [Square's credential guidance](https://developer.squareup.com/docs/build-basics/access-tokens). Keep the token out of source, command history, browser code, logs, Pages variables and screenshots. In a private PowerShell session run the following to read it without echoing.
+Open **Developer Console → Sandbox test accounts → Square Dashboard** beside the same test seller. Match the tagged sample products in the item library, compare location counts and inspect the test businesses in Customer Directory. Use Transactions to locate the payment and refund by time and amount. Compare with the local order, authorization and lot history. Check the order status in [Orders](https://squareup.com/help/us/en/article/6923-pickup-orders-on-square-point-of-sale) where available. API-created [single-use links](https://developer.squareup.com/docs/checkout-api/common-pitfalls) do not appear in the Dashboard link list.
 
-```powershell
-$secret = Read-Host 'Sandbox token' -AsSecureString
-try {
-  $env:SQUARE_SANDBOX_ACCESS_TOKEN = [System.Net.NetworkCredential]::new('', $secret).Password
-  Remove-Item Env:SQUARE_SANDBOX_WRITE -ErrorAction SilentlyContinue
-  npm run test:sandbox
-} finally {
-  Remove-Item Env:SQUARE_SANDBOX_ACCESS_TOKEN -ErrorAction SilentlyContinue
-  $secret.Dispose()
-}
-```
+If Invoices is available, inspect an unpaid synthetic invoice and, where supported, use [More → Mark as paid](https://squareup.com/help/us/en/article/8508-accept-payment-for-an-invoice) for an offline receipt. Verify a fresh read in the app. Recording cash or a check does not transfer funds. The [Sandbox limitations](https://developer.squareup.com/docs/devtools/sandbox/overview) include restricted seller applications, no email delivery, no real banking and no Dashboard refund issuance. Use API readback for missing screens. No Dashboard session or manual invoice payment was verified during this review.
 
-3. The read-only test checks locations, catalog variations, inventory counts, customers and invoices. For optional Sandbox writes only, replace the `Remove-Item Env:SQUARE_SANDBOX_WRITE` line with `$env:SQUARE_SANDBOX_WRITE = '1'` and clear that variable in `finally`. This creates a test link, synthetic customer, weighted order, unpublished invoice and a **separate** simulated $1 payment using [Square's fake token](https://developer.squareup.com/docs/payments-api/take-payments/card-payments). Tests request link and draft deletion. Test profile, payment and order history may remain. Use a disposable test seller. The test client pins `connect.squareupsandbox.com`, refuses redirects and uses Square API version `2026-12-16`.
-4. A skip provides no provider verification. Even a passing run does not exercise invoice publication, ACH eligibility or settlement, browser checkout, production stock changes or live notification delivery. The draft test requests card only. Verify those separately in an approved private environment. Do not expose the local store as a webhook receiver.
-
-## Before implementing a live connection
-
-Use a private authenticated service. Give each operation a durable idempotency key. Verify the [Square webhook signature](https://developer.squareup.com/docs/webhooks/step3validate) with the exact notification URL, unmodified body and subscription key before parsing. Confirm merchant, environment, location, identity, amount and currency against a fresh provider read. Persist event IDs and the payment or invoice transition atomically. Reconcile dropped, repeated, delayed, out-of-order and refund events. Quarantine mismatches. Treat redirects, partial amounts, authorizations and pending bank transfers as unpaid. Refund only after checking the original tender and provider outcome.
+See the [architecture and reconciliation plan](ARCHITECTURE.md) and [activation checklist](ACTIVATION.md).
 
 ## Ongoing costs
 

@@ -24,11 +24,11 @@ const mime = {
   woff2: "font/woff2",
 };
 
-export function serve(port = 8100, base = "/aegirs-net/") {
+export function serve(port = 8100, base = "/aegirs-net/", secure) {
   if (!/^\/(?:[a-z0-9-]+\/)*$/.test(base))
     throw Error("Use a path such as / or /aegirs-net/");
   const prefix = base + "shop/";
-  const store = createStore();
+  const store = secure?.service ?? createStore();
   const server = createServer(async (req, res) => {
     const host = "127.0.0.1:" + server.address().port;
     res.setHeader(
@@ -36,6 +36,7 @@ export function serve(port = 8100, base = "/aegirs-net/") {
       "default-src 'self'; frame-ancestors 'none'; form-action 'none'; object-src 'none'; base-uri 'none'",
     );
     res.setHeader("Cache-Control", "no-store");
+    res.setHeader("Referrer-Policy", "no-referrer");
     res.setHeader("X-Content-Type-Options", "nosniff");
     const send = (code, data, type = "application/json") => {
       res.writeHead(code, { "Content-Type": type });
@@ -63,7 +64,20 @@ export function serve(port = 8100, base = "/aegirs-net/") {
         mime[path.split(".").pop()],
       );
     if (path !== "api") return send(404, { error: "Unknown path" });
-    if (req.method === "GET") return send(200, store.read());
+    const role = secure?.authenticate(req.headers.authorization);
+    if (secure && !role)
+      return send(403, {
+        error: "Open a private buyer or owner link from the Sandbox terminal.",
+      });
+    if (req.method === "GET") {
+      try {
+        return send(200, await store.read(role));
+      } catch {
+        return send(503, {
+          error: "Sandbox unavailable. Check the credentials and ledger.",
+        });
+      }
+    }
     if (
       req.method !== "POST" ||
       req.headers.origin !== "http://" + host ||
@@ -77,16 +91,31 @@ export function serve(port = 8100, base = "/aegirs-net/") {
         if (raw.length > 2048) return send(413, { error: "Request too large" });
       }
       const command = JSON.parse(raw);
-      send(200, store.run(command));
+      if (secure && command?.action === "open") {
+        if (Object.keys(command).length !== 2)
+          return send(400, { error: "Invalid handoff." });
+        return send(200, await store.open(command.id, role));
+      }
+      send(200, await store.run(command, role));
     } catch (err) {
       send(400, {
-        error: err instanceof SyntaxError ? "Invalid JSON" : err.message,
+        error:
+          err instanceof SyntaxError
+            ? "Invalid JSON"
+            : secure
+              ? err.name === "Error" &&
+                /^[A-Za-z ·.0-9:-]{1,120}$/.test(err.message)
+                ? err.message
+                : "Sandbox command failed. Refresh to check the order before retrying."
+              : err.message,
       });
     }
   });
   return server.listen(port, "127.0.0.1", () =>
     console.log(
-      "Local simulation only · http://127.0.0.1:" +
+      (secure
+        ? "Private test service · http://127.0.0.1:"
+        : "Local simulation only · http://127.0.0.1:") +
         server.address().port +
         prefix,
     ),

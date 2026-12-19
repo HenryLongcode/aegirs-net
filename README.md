@@ -10,9 +10,9 @@ The [v1.1.0 review notes](docs/v1.1/README.md) cover the proposed Hanford survey
 
 ## Local storefront prototype
 
-Run `npm run store` with Node 24, then open [the local shop](http://127.0.0.1:8100/aegirs-net/shop/). It uses synthetic inventory and a local Square simulator. No real orders, accounts or payment services are connected. The static build excludes the entire store.
+With Node 24, follow the [Square Sandbox setup](docs/storefront/SQUARE.md) before `npm run store`. The private Sandbox service requires a test seller and separate buyer and owner sessions. Its provider tests still need credentials. For the original offline simulation use `npm run store:demo` and open [the local shop](http://127.0.0.1:8100/aegirs-net/shop/). The static build excludes both services. No real orders or payments are enabled.
 
-[Demo and test instructions](docs/storefront/README.md) · [Square setup and costs](docs/storefront/SQUARE.md) · [Hosting migration](docs/storefront/HOSTING.md) · [Payment activation checklist](docs/storefront/ACTIVATION.md)
+[Demo and test instructions](docs/storefront/README.md) · [Square setup and costs](docs/storefront/SQUARE.md) · [Architecture decision](docs/storefront/ARCHITECTURE.md) · [Hosting migration](docs/storefront/HOSTING.md) · [Payment activation checklist](docs/storefront/ACTIVATION.md)
 
 ## Operating the site
 

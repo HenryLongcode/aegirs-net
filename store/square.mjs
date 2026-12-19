@@ -1,5 +1,5 @@
 // Shared wire shapes for the local simulator and the opt-in Sandbox tests.
-// No production host, credential handling or outbound transport in the store.
+// Sandbox transport lives only in the private Node service.
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { accounts, variants } from "./fixtures.mjs";
 

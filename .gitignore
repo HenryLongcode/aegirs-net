@@ -20,3 +20,10 @@ private/
 imports/
 review/
 originals/
+
+# Defense in depth. The Sandbox service writes only outside the checkout.
+*.dpapi
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*

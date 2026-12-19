@@ -696,3 +696,51 @@ summary {
     gap: 6px;
   }
 }
+
+.owner .bar nav,
+.owner .bag {
+  display: none;
+}
+.reload {
+  background: transparent;
+  border-color: #ffffff77;
+  font-size: 16px;
+  padding: 6px 10px;
+  min-height: 40px;
+}
+.audit {
+  padding: 10px 0;
+  border-top: 1px solid #ffffff45;
+  font-size: 16px;
+}
+@media (max-width: 650px) {
+  .bar:has(.reload) .tools {
+    gap: 8px;
+    font-size: 15px;
+  }
+  .bar:has(.reload) .bag svg {
+    display: none;
+  }
+  .bar:has(.reload) .brand {
+    font-size: 22px;
+  }
+  .bar:has(.reload) .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .bar:has(.reload) .reload {
+    padding: 4px 6px;
+    font-size: 14px;
+  }
+  .owner .bar {
+    padding-bottom: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .bar:has(.reload) .tools {
+    order: 4;
+    width: 100%;
+    justify-content: space-between;
+    padding-bottom: 12px;
+  }
+}

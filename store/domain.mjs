@@ -13,7 +13,7 @@ import {
 
 export const ready = "Ready for pickup or delivery";
 const waiting = "Awaiting payment";
-const actions = {
+export const actions = {
   Requested: { quote: "Quoted" },
   Quoted: { accept: "Confirmed" },
   Confirmed: { approve: "Invoiced" },
@@ -53,7 +53,7 @@ export function allowed(order) {
 function requireThat(ok, message = "Invalid demo request") {
   if (!ok) throw Error(message);
 }
-function fields(value, names) {
+export function fields(value, names) {
   requireThat(
     value &&
       typeof value === "object" &&
@@ -62,7 +62,7 @@ function fields(value, names) {
       names.every((k) => Object.hasOwn(value, k)),
   );
 }
-const tomorrow = () => {
+export const tomorrow = () => {
   const pacific = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "America/Los_Angeles",
   }).format(new Date());
@@ -136,111 +136,16 @@ export function createStore() {
       orders: orders.map((o) => ({ ...o, allowed: allowed(o) })),
     });
   }
-  function price(lines, wholesale) {
-    requireThat(
-      Array.isArray(lines) &&
-        lines.length > 0 &&
-        lines.length <= (wholesale ? 1 : variants.length),
-    );
-    const unique = new Set();
-    return lines.map((line) => {
-      fields(line, ["sku", "qty"]);
-      const { sku, qty } = line,
-        v = variants.find((v) => v.sku === sku);
-      requireThat(
-        v && !unique.has(sku) && (v.unit === "lb") === wholesale,
-        "Check item and purchasing path.",
-      );
-      unique.add(sku);
-      requireThat(
-        Number.isFinite(qty) &&
-          qty >= v.min &&
-          qty <= 999 &&
-          qty % v.step === 0,
-        "Check the minimum and quantity increment.",
-      );
-      const cents = catalog.find((c) => c.sku === sku).price_money.amount;
-      requireThat(Number.isSafeInteger(cents * qty));
-      return { sku, qty, cents, unit: v.unit, name: v.name, label: v.label };
-    });
-  }
-  function reserve(order) {
-    const balances = inventory();
-    // Validate every line before holding any lots.
-    for (const { sku, qty } of order.lines)
-      requireThat(
-        balances[sku].available >= qty,
-        "Insufficient simulated stock. Review quantities or cancel this request.",
-      );
-    order.allocations = [];
-    for (const { sku, qty } of order.lines) {
-      let remaining = qty;
-      for (const lot of lots[sku]) {
-        const count = Math.min(remaining, lot.received - lot.held - lot.sold);
-        if (count > 0) {
-          lot.held += count;
-          order.allocations.push({ sku, lot: lot.id, qty: count });
-          remaining -= count;
-        }
-      }
-    }
-    order.stock = "Held";
-  }
-  function release(order, sold) {
-    for (const a of order.allocations || []) {
-      const lot = lots[a.sku].find((l) => l.id === a.lot);
-      lot.held -= a.qty;
-      if (sold) {
-        lot.sold += a.qty;
-        stock[a.sku] -= a.qty;
-      }
-    }
-    if (order.allocations) order.stock = sold ? "Sold" : "Released";
-  }
+  const reserve = (order) => hold(order, lots, inventory());
+  const release = (order, sold) => disposition(order, lots, sold, stock);
   function start(command) {
-    const wholesale = command.action === "request";
-    fields(command, [
-      "revision",
-      "action",
-      "lines",
-      ...(wholesale ? ["account", "date", "method", "schedule"] : []),
-    ]);
-    const lines = price(command.lines, wholesale);
     const id = "D" + (1001 + orders.length);
-    const order = {
-      id,
-      lines,
-      total: lines.reduce((n, l) => n + l.qty * l.cents, 0),
-      history: [],
-    };
-    if (wholesale) {
-      const { account, date, method, schedule } = command;
-      const customer = accounts.find((a) => a.id === account);
-      requireThat(
-        customer && methods.includes(method) && schedules.includes(schedule),
-        "Select a sample business and fulfillment terms.",
-      );
-      requireThat(
-        typeof date === "string" &&
-          /^\d{4}-\d\d-\d\d$/.test(date) &&
-          date >= tomorrow() &&
-          Number.isFinite(Date.parse(date)) &&
-          new Date(date).toISOString().slice(0, 10) === date,
-        "Select a valid future date.",
-      );
-      order.request = {
-        account,
-        business: customer.company_name,
-        date,
-        method,
-        schedule,
-      };
-      order.state = "Requested";
-    } else {
+    const order = newOrder(command, id, accounts);
+    if (!order.request) {
       reserve(order);
       const { payment_link } = mockSquare(endpoints.checkout, {
         idempotency_key: id,
-        order: squareOrder(location, lines),
+        order: squareOrder(location, order.lines),
       });
       order.link = payment_link.id;
       order.squareId = payment_link.order_id;
@@ -325,4 +230,103 @@ export function createStore() {
     return { id: order.id, ...read() };
   }
   return { run, read };
+}
+
+function price(lines, wholesale) {
+  requireThat(
+    Array.isArray(lines) &&
+      lines.length > 0 &&
+      lines.length <= (wholesale ? 1 : variants.length),
+  );
+  const unique = new Set();
+  return lines.map((line) => {
+    fields(line, ["sku", "qty"]);
+    const { sku, qty } = line,
+      v = variants.find((v) => v.sku === sku);
+    requireThat(
+      v && !unique.has(sku) && (v.unit === "lb") === wholesale,
+      "Check item and purchasing path.",
+    );
+    unique.add(sku);
+    requireThat(
+      Number.isFinite(qty) && qty >= v.min && qty <= 999 && qty % v.step === 0,
+      "Check the minimum and quantity increment.",
+    );
+    const cents = v.cents;
+    requireThat(Number.isSafeInteger(cents * qty));
+    return { sku, qty, cents, unit: v.unit, name: v.name, label: v.label };
+  });
+}
+export function newOrder(command, id, accounts) {
+  const wholesale = command.action === "request";
+  fields(command, [
+    "revision",
+    "action",
+    "lines",
+    ...(wholesale ? ["account", "date", "method", "schedule"] : []),
+  ]);
+  const lines = price(command.lines, wholesale);
+  const order = {
+    id,
+    lines,
+    total: lines.reduce((n, l) => n + l.qty * l.cents, 0),
+    history: [],
+  };
+  if (wholesale) {
+    const { account, date, method, schedule } = command;
+    const customer = accounts.find((a) => a.id === account);
+    requireThat(
+      customer && methods.includes(method) && schedules.includes(schedule),
+      "Select a sample business and fulfillment terms.",
+    );
+    requireThat(
+      typeof date === "string" &&
+        /^\d{4}-\d\d-\d\d$/.test(date) &&
+        date >= tomorrow() &&
+        Number.isFinite(Date.parse(date)) &&
+        new Date(date).toISOString().slice(0, 10) === date,
+      "Select a valid future date.",
+    );
+    order.request = {
+      account,
+      business: customer.company_name,
+      date,
+      method,
+      schedule,
+    };
+    order.state = "Requested";
+  }
+  return order;
+}
+export function hold(order, lots, balances) {
+  // Validate every line before holding any lots.
+  for (const { sku, qty } of order.lines)
+    requireThat(
+      balances[sku].available >= qty,
+      "Insufficient simulated stock. Review quantities or cancel this request.",
+    );
+  order.allocations = [];
+  for (const { sku, qty } of order.lines) {
+    let remaining = qty;
+    for (const lot of lots[sku]) {
+      const count = Math.min(remaining, lot.received - lot.held - lot.sold);
+      if (count > 0) {
+        lot.held += count;
+        order.allocations.push({ sku, lot: lot.id, qty: count });
+        remaining -= count;
+      }
+    }
+  }
+  order.stock = "Held";
+}
+export function disposition(order, lots, sold, stock) {
+  for (const a of order.allocations || []) {
+    const lot = lots[a.sku].find((l) => l.id === a.lot);
+    lot.held -= a.qty;
+    if (sold) {
+      lot.sold += a.qty;
+      if (stock) stock[a.sku] -= a.qty;
+    }
+  }
+  if (order.allocations) order.stock = sold ? "Sold" : "Released";
 }

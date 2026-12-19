@@ -1,6 +1,6 @@
 # Payment activation checklist
 
-**Blocked.** This repository contains no live switch. The simulator is a single-operator exercise with synthetic fixtures, no authentication and no durable storage. Do not deploy it. Keep evidence, credentials, private locations, buyer details, prices under negotiation and operational logs outside the public repository.
+**Blocked.** This repository contains no live switch. The optional offline simulator is single-operator and disposable. The private Sandbox service uses workstation role links and a local test ledger. Neither is suitable for deployment. Keep evidence, credentials, private locations, buyer details, prices under negotiation and operational logs outside the public repository.
 
 ## Owner and regulatory approval
 

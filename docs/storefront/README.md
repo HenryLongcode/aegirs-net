@@ -1,10 +1,29 @@
 # Storefront review
 
+## Square Sandbox review
+
+The default storefront uses the [private Sandbox service](SQUARE.md). Read the [architecture decision and recovery procedures](ARCHITECTURE.md) before testing. Real purchasing remains disabled.
+
+**Verification on 19 December 2026.** All 23 offline tests passed. The public site passed its existing suite at 390, 768 and 1440 pixels. Clean builds under both URL prefixes preserved the 20 routes and custom 404. The optional `npm run test:square-schema` check matched 18 route and method pairs against [Square’s pinned 2026-12-16 OpenAPI definition](https://github.com/square/connect-api-specification/blob/1bf7ef5bb41fd5700809c690f1847e31b4d92437/api.json). It checks request fields, required properties, enums and selected value types. It cannot verify processing, seller eligibility or the hosted UI.
+
+**Provider results pending.** The network reached the Sandbox and received HTTP 401 without authorization. All three provider groups skipped without a token. No successful Square payment, refund, invoice, inventory update or dashboard session is claimed. The isolated Windows credential test used a disposable value.
+
+These new screenshots use the private service with a **local API fixture** in place of Square. `CAPTURE_ROLES=1` regenerates them in `npm run test:store`. They show the local app before the Square handoff.
+
+| View | Desktop | Mobile |
+| --- | --- | --- |
+| Buyer checkout | [1440](buyer-checkout-1440.png) | [390](buyer-checkout-390.png) |
+| Buyer invoice | [1440](buyer-invoice-1440.png) | [390](buyer-invoice-390.png) |
+| Owner approval and lots | [1440](owner-review-1440.png) | [390](owner-review-390.png) |
+| Owner order review | [1440](owner-lots-1440.png) | [390](owner-lots-390.png) |
+
+## Original offline walkthrough
+
 **Local simulation only.** All amounts, quantities, grades, lots, accounts and dates are examples. No products are offered for sale. The existing product copy and AI concept artwork come from the informational site. The demo never writes to its data files.
 
-## Run on the owner's machine
+### Run on the owner's machine
 
-1. From the repository root with Node 24, run `npm run store`. It needs no credentials or package installation.
+1. From the repository root with Node 24, run `npm run store:demo`. It needs no credentials or package installation.
 2. Open [the shop](http://127.0.0.1:8100/aegirs-net/shop/). Use one tab. The server listens on loopback and serves only the demo, selected art and fonts. Never tunnel or expose it.
 3. Use **Orders** to reopen a simulation. The cart lives in the tab and clears on refresh. Orders and mock balances live in memory across refreshes until you stop the server with Ctrl+C. Restart to reset all fixtures. If a second tab changes the store, refresh before continuing.
 

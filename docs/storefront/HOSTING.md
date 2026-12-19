@@ -15,7 +15,7 @@ Cloudflare Pages Free is a candidate for the **static site**. Its [Self-Serve Ag
 Use Node 24 from the repository root. The static preview reads the same `SITE_URL` as the builder. Test one mode at a time, stopping each process with Ctrl+C.
 
 - Run `npm start` for [the existing subpath](http://127.0.0.1:8000/aegirs-net/). For root, set `$env:SITE_URL = 'http://127.0.0.1:8000/'` in PowerShell and run `npm start` again. Clear it with `Remove-Item Env:SITE_URL` before `npm test`.
-- The independent local store defaults to `/aegirs-net/shop/`. Set `$env:STORE_BASE = '/'` before `npm run store` for [the root deployment layout](http://127.0.0.1:8100/shop/). Clear it with `Remove-Item Env:STORE_BASE`. Relative assets, API paths and hash navigation need no rewrite rules.
+- The independent local store defaults to `/aegirs-net/shop/`. Set `$env:STORE_BASE = '/'` before `npm run store:demo` for [the root deployment layout](http://127.0.0.1:8100/shop/). Clear it with `Remove-Item Env:STORE_BASE`. Relative assets, API paths and hash navigation need no rewrite rules.
 - Run `npm run test:store` for clean builds in both modes. Always publish from a fresh build directory. Do not reuse an output directory containing other files.
 
 ## After owner approval for an informational migration
