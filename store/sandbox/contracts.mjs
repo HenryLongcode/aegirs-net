@@ -81,7 +81,7 @@ for (const [i, wholesale] of [true, false, true, false].entries()) {
   }
 }
 db.close();
-assert.equal(paths.size, 18);
+assert.equal(paths.size, 25);
 console.log(
   "Square OpenAPI shape checks passed for",
   paths.size,

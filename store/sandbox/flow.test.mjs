@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { once } from "node:events";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
+import { verifyHandoff } from "./journey.mjs";
 import { sessions } from "./start.mjs";
 import { localSquare } from "./fixture.mjs";
 import { ledger, initialize } from "./ledger.mjs";
@@ -65,6 +66,39 @@ async function fixture(t) {
     },
   };
 }
+test("Fixture · denial at the final permission check blocks all initialization writes", async (t) => {
+  const db = ledger(":memory:");
+  t.after(() => db.close());
+  const api = localSquare();
+  const requests = [];
+  const denied = async (path, body, method) => {
+    requests.push(path);
+    if (path.startsWith("/refunds?")) throw Error("Denied read");
+    return api.call(path, body, method);
+  };
+  await assert.rejects(initialize(denied, db, { create: true }), /Denied read/);
+  assert.equal(db.load(), null);
+  assert.equal(requests.length, 9);
+  assert.equal(api.objects.length, 0);
+  assert.deepEqual(api.stock, {});
+  assert.equal(requests.includes(endpoints.customers), false);
+});
+test("Fixture · reopen application after retail link, published invoice and both cancellations", async (t) => {
+  const folder = mkdtempSync(join(tmpdir(), "journey-test-"));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const file = join(folder, "isolated.sqlite"),
+    db = ledger(file);
+  const api = localSquare();
+  try {
+    await initialize(api.call, db, { create: true });
+  } finally {
+    db.close();
+  }
+  await verifyHandoff(api.call, file, false);
+  await verifyHandoff(api.call, file, true);
+  assert.equal(Object.keys(api.orders).length, 2);
+  assert.equal(Object.keys(api.invoices).length, 1);
+});
 test("Fixture · repeated initialization, unauthorized commands, stale prices and checkout races", async (t) => {
   const f = await fixture(t);
   await initialize(f.api.call, f.db, { create: true });

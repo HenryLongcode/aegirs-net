@@ -1,3 +1,4 @@
+import { endpoints } from "../square.mjs";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
@@ -89,6 +90,42 @@ export async function seller(call) {
     timezone: loc.timezone || "America/Los_Angeles",
   };
 }
+// Authentication and read access must succeed before any Sandbox setup or test writes.
+// Square exposes inventory retrieval and order search as read-only POST operations.
+export async function preflight(call) {
+  const identity = await seller(call);
+  const location_ids = [identity.location];
+  const scope =
+    "?location_id=" + encodeURIComponent(identity.location) + "&limit=1";
+  for (const [path, key, body] of [
+    [endpoints.catalog, "objects"],
+    [
+      endpoints.inventory,
+      "counts",
+      { location_ids, states: ["IN_STOCK"], limit: 1 },
+    ],
+    [endpoints.customers + "?limit=1", "customers"],
+    [endpoints.orders + "/search", "orders", { location_ids, limit: 1 }],
+    [endpoints.invoices + scope, "invoices"],
+    [endpoints.checkout + "?limit=1", "payment_links"],
+    ["/payments" + scope, "payments"],
+    ["/refunds" + scope, "refunds"],
+  ]) {
+    const result = await call(path, body);
+    // Square can omit a collection on an empty test seller.
+    if (
+      !result ||
+      typeof result !== "object" ||
+      Array.isArray(result) ||
+      result.errors?.length ||
+      (key in result && !Array.isArray(result[key]))
+    ) {
+      throw Error("Unexpected Sandbox response for " + key);
+    }
+  }
+  return identity;
+}
+
 export function hostedLink(raw, invoice = false) {
   if (!raw) return;
   const url = new URL(raw);

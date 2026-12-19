@@ -4,9 +4,20 @@
 
 The default storefront uses the [private Sandbox service](SQUARE.md). Read the [architecture decision and recovery procedures](ARCHITECTURE.md) before testing. Real purchasing remains disabled.
 
-**Verification on 19 December 2026.** All 23 offline tests passed. The public site passed its existing suite at 390, 768 and 1440 pixels. Clean builds under both URL prefixes preserved the 20 routes and custom 404. The optional `npm run test:square-schema` check matched 18 route and method pairs against [Square’s pinned 2026-12-16 OpenAPI definition](https://github.com/square/connect-api-specification/blob/1bf7ef5bb41fd5700809c690f1847e31b4d92437/api.json). It checks request fields, required properties, enums and selected value types. It cannot verify processing, seller eligibility or the hosted UI.
+**Verification on 19 December 2026.** All 25 offline tests passed. The public site passed its existing suite at 390, 768 and 1440 pixels. Clean builds under both URL prefixes preserved the 20 routes and custom 404. The optional `npm run test:square-schema` check matched 25 route and method pairs against [Square’s pinned 2026-12-16 OpenAPI definition](https://github.com/square/connect-api-specification/blob/1bf7ef5bb41fd5700809c690f1847e31b4d92437/api.json). It checks request fields, required properties, enums and selected value types. It cannot verify processing, seller eligibility or the hosted UI.
 
-**Provider results pending.** The network reached the Sandbox and received HTTP 401 without authorization. All three provider groups skipped without a token. No successful Square payment, refund, invoice, inventory update or dashboard session is claimed. The isolated Windows credential test used a disposable value.
+**Authenticated verification blocked.** The latest `npm run test:sandbox` run stopped at the credential check. The read-only test failed and both write groups were skipped. No provider records were created by this run. The earlier HTTP 401 established network reachability only. The isolated Windows credential test used a disposable value.
+
+| Step | Observed locally | Verified with Square |
+| --- | --- | --- |
+| Read access | Missing credentials produce a failed check. A test denial on the last read prevents all setup writes. | No |
+| Retail | The test buyer retrieves a link after a service restart. The owner cancels and the hold is released. | No hosted checkout or provider cancellation |
+| Wholesale | The fixture exercised the buyer request, owner quote, acceptance, approval, draft, publication and cancellation for 5.5 lb at $7.80/lb. | No customer or invoice created |
+| Settlement and refund | Fixture reads covered pending and completed statuses, wrong amounts, replay protection, full refunds and perishable stock quarantine. | No card, transfer, manual receipt or refund verified |
+| Persistence | The app closed SQLite and rebuilt its service from the same file before and after cancellation. A separate fixture retried an interrupted checkout. | No remote reconciliation across a live process restart |
+| Owner review | The owner view was tested locally. [Dashboard walkthrough and limitations](SQUARE.md#owner-review-in-square-dashboard) are instructions. | No Dashboard demonstration |
+
+A live run must keep API evidence, hosted browser evidence and seller Dashboard observations separate. A retrieved payment link alone does not establish that a buyer could open it or pay.
 
 These new screenshots use the private service with a **local API fixture** in place of Square. `CAPTURE_ROLES=1` regenerates them in `npm run test:store`. They show the local app before the Square handoff.
 

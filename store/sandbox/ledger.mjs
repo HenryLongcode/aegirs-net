@@ -8,7 +8,7 @@ import {
   initial,
   check,
 } from "./catalog.mjs";
-import { seller } from "./client.mjs";
+import { preflight, seller } from "./client.mjs";
 
 // Small, single-workstation test ledger. Each insert is an atomic recovery checkpoint.
 // A stale process cannot replace a newer revision, even with two connections.
@@ -37,7 +37,7 @@ export async function initialize(
   db,
   { create = false, ach = false } = {},
 ) {
-  const identity = await seller(call);
+  const identity = create ? await preflight(call) : await seller(call);
   let state = db.load();
   if (!state) {
     check(

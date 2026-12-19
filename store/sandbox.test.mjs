@@ -5,8 +5,9 @@ import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
 import {
   credential,
+  privateFile,
   sandboxClient,
-  seller,
+  preflight,
   SquareError,
 } from "./sandbox/client.mjs";
 import {
@@ -16,17 +17,14 @@ import {
   check,
 } from "./sandbox/catalog.mjs";
 import { initialize, ledger } from "./sandbox/ledger.mjs";
+import { verifyHandoff } from "./sandbox/journey.mjs";
 import { provider } from "./sandbox/provider.mjs";
 import { endpoints, money, invoiceRequest, squareOrder } from "./square.mjs";
 import { tomorrow } from "./domain.mjs";
 const token = credential();
 const call = token && sandboxClient(token);
-const missing = "No Sandbox credential configured";
-const skip = !token
-  ? missing
-  : process.argv.includes("--write")
-    ? false
-    : "Use npm run test:sandbox:write for a disposable test seller";
+const skip = process.argv.includes("--write") ? false : "Read-only run";
+let verified;
 const post = (path, body) =>
   call(path, { idempotency_key: randomUUID(), ...body });
 const nonce = "cnon:card-nonce-ok";
@@ -46,35 +44,20 @@ async function payment(id) {
   check(p?.id === id);
   return p;
 }
-test(
-  "Square Sandbox · active USD test location and API permissions",
-  { skip: token ? false : missing },
-  async () => {
-    const { location } = await seller(call);
-    for (const [path, body, key] of [
-      [endpoints.catalog, undefined, "objects"],
-      [
-        endpoints.inventory,
-        { location_ids: [location], states: ["IN_STOCK"] },
-        "counts",
-      ],
-      [endpoints.customers + "?limit=1", undefined, "customers"],
-      [
-        endpoints.invoices + "?location_id=" + encodeURIComponent(location),
-        undefined,
-        "invoices",
-      ],
-    ]) {
-      const result = await call(path, body);
-      check(Array.isArray(result[key] ?? []));
-    }
-  },
-);
+test("Square Sandbox · active USD test location and API permissions", async () => {
+  if (!call)
+    throw Error(
+      "No Sandbox credential configured. Run npm run square:setup. No writes permitted.",
+    );
+  verified = await preflight(call);
+});
 test(
   "Square Sandbox · token charges and independent status reads",
   { skip },
   async (t) => {
-    const { location: location_id } = await seller(call);
+    if (!verified)
+      return t.skip("Read-only preflight failed. No writes permitted.");
+    const { location: location_id } = verified;
     const body = { amount_money: money(100), location_id, source_id: nonce };
     await t.test(
       "US$1 card completion, idempotent replay and full refund",
@@ -178,9 +161,16 @@ test(
   "Square Sandbox · new tracked catalog, stock counts and private synthetic businesses",
   { skip },
   async (t) => {
-    const db = ledger(":memory:");
-    t.after(() => db.close());
-    const setup = await initialize(call, db, { create: true });
+    if (!verified)
+      return t.skip("Read-only preflight failed. No writes permitted.");
+    const file = privateFile("verification-" + randomUUID() + ".sqlite");
+    const db = ledger(file);
+    let setup;
+    try {
+      setup = await initialize(call, db, { create: true });
+    } finally {
+      db.close();
+    }
     const { location, customers, ids } = setup,
       customer_id = customers["MOCK-R"];
     const api = provider(call, setup);
@@ -205,35 +195,12 @@ test(
       total,
     });
     await t.test(
-      "Single-use hosted link, retrieval and verified cancellation",
-      async () => {
-        const o = {
-          id: reference(),
-          lines: [{ qty: 1, sku: "DEMO-FR-08" }],
-          total: 850,
-        };
-        await api.checkout(o, randomUUID());
-        try {
-          check(await api.open(o));
-        } finally {
-          await api.cancel(o);
-        }
-        check((await api.status(o)) === "Cancelled");
-      },
+      "Retail service · retrieve hosted link after restart and verify cancellation",
+      () => verifyHandoff(call, file, false),
     );
     await t.test(
-      "5.5 lb · US$42.90 draft, publish, retrieve and cancel",
-      async () => {
-        const o = wholesale();
-        await api.draft(o, randomUUID());
-        await api.publish(o, randomUUID());
-        try {
-          check(await api.open(o));
-        } finally {
-          await api.cancel(o);
-        }
-        check((await api.status(o)) === "Cancelled");
-      },
+      "Wholesale service · 5.5 lb, US$42.90, invoice publication, restart and cancellation",
+      () => verifyHandoff(call, file, true),
     );
     await t.test("Invoice bank-transfer option if eligible", async () => {
       const bank = provider(call, { ...setup, ach: true }),

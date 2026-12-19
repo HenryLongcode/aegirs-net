@@ -64,6 +64,13 @@ export function localSquare() {
           },
         ],
       };
+    if (
+      path === endpoints.catalog ||
+      path === "/orders/search" ||
+      path.includes("?limit=") ||
+      path.includes("?location_id=")
+    )
+      return {};
     if (path === "/catalog/batch-upsert") {
       const entries = body.batches[0].objects;
       for (const obj of entries)
