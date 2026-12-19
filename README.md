@@ -4,6 +4,10 @@
 
 [Live website](https://henrylongcode.github.io/aegirs-net/) · [Owner handbook](docs/phase6/HANDBOOK.md) · [Release audit and screenshots](docs/phase6/README.md) · [Deployment history](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml)
 
+## The case for harvesting
+
+The [v1.1.0 review notes](docs/v1.1/README.md) cover the proposed Hanford survey chart, conservation narrative, upstream map and Food Safety & Quality page. See [scientific sources and calculations](docs/v1.1/SOURCES.md) before changing a figure. This revision adds one page to the 19-page v1.0.0 baseline. It keeps purchasing disabled.
+
 ## Operating the site
 
 Node 24 generates static HTML and local assets in `dist`. GitHub Pages serves the public repository at zero infrastructure cost. The site needs no application server, database, tracking service or paid API.

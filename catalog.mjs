@@ -188,7 +188,7 @@ export function catalog(
    .join("")}</div></section>`,
    )
    .join("")}
- ${photo(photos.processing)}
+ ${photo(photos.processing)}<p>${link("food-safety", "Food safety & quality")}</p>
  <div class="trade"><h2>Supply and stewardship</h2><p>We would source only from authorized removal of invasive virile crayfish. We won’t cultivate them to meet demand or promise steady volumes. Monitoring native crayfish would remain part of any supply plan.</p>${link("science", "Our approach")}</div></div>`,
     ],
   };
@@ -218,7 +218,7 @@ export function catalog(
    .join("")}</dl>
  <h3>Still to determine</h3><ul class="pending">${pending.map((k) => `<li>${esc(k)}</li>`).join("")}</ul></section>
  <aside><small>Before any sale</small><h2>Regulatory prerequisites</h2>
- <p>We need to verify the applicable permissions for the following activities. No authorization is claimed.</p><p><b>${esc(p.regulatory.prerequisites)}.</b></p>${link("reports", "Regulatory updates")}
+ <p>We need to verify the applicable permissions for the following activities. No authorization is claimed.</p><p><b>${esc(p.regulatory.prerequisites)}.</b></p>${link("reports", "Regulatory updates")}${p.market === "seafood" ? `<p>${link("food-safety", "Food safety & quality")}</p>` : ""}
  <hr><h2>Trade feedback</h2><p>${esc(p.question)}</p>${inquiry(p.market, "Prepare an inquiry")}</aside></div>
  ${
    p.updates?.length

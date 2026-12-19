@@ -1,5 +1,58 @@
 [
   {
+    "org": "Hanford Mission Integration Solutions",
+    "type": "Environmental monitoring",
+    "quality": "Field study",
+    "taxa": [
+      "virile",
+      "signal"
+    ],
+    "published": "July 2026",
+    "source": "Lindsey, Cranna & Thompson · HNF-73141 Rev. 0, pp. 10–18 and Appendices A–B",
+    "url": "https://www.hanford.gov/files.cfm/HNF-73141_-_Rev_00.pdf#page=14",
+    "place": null,
+    "id": "hnf-2025",
+    "title": "Hanford Reach and upstream reference pool",
+    "waters": [
+      "Columbia River",
+      "Hanford Reach",
+      "Priest Rapids pool"
+    ],
+    "area": "100 Areas, White Bluffs, Townsite to Savage Island, Wooded Island and 300 Area on August 21. Upstream of Priest Rapids Dam on August 28.",
+    "sampled": "2025 · August 21 and 28",
+    "method": "Nearshore funnel traps with raw chicken, rebar anchors and expanded habitat coverage. No individual weights.",
+    "effort": "Two trap nights. About 24 hours per trap. Total traps and trap-hours unreported.",
+    "counts": "189 crayfish · 148 virile and 41 signal, including 10 virile and 1 signal above the dam. Seven whole-body composites.",
+    "summary": "Within the Reach, crews detected virile crayfish upstream to the 100-D Area. Both species also occurred above the dam. The authors suggest more surveys and possible population control, with attention to native bycatch.",
+    "limits": "Study-wide observations suggest possible predation inside traps. Rates in open water and effects on salmon are unknown. Site choice, soak and bait differed from 2023. Neither year estimates Lake Wallula abundance."
+  },
+  {
+    "org": "Hanford Mission Integration Solutions",
+    "type": "Environmental monitoring",
+    "quality": "Field study",
+    "taxa": [
+      "virile",
+      "signal"
+    ],
+    "published": "July 2026",
+    "source": "Lindsey, Cranna & Thompson · HNF-73141 Rev. 0, pp. 10–18 and Appendices A–B",
+    "url": "https://www.hanford.gov/files.cfm/HNF-73141_-_Rev_00.pdf#page=14",
+    "place": null,
+    "id": "hnf-2023",
+    "title": "Hanford Reach · first pilot collections",
+    "waters": [
+      "Columbia River",
+      "Hanford Reach"
+    ],
+    "area": "100 Areas through White Bluffs, Hanford Slough, Townsite, Savage Island and the 300 Area",
+    "sampled": "2023 · October 23–25",
+    "method": "Nearshore funnel traps with canned cat food and foam floats, targeting seep and sediment stations. Animals weighed individually.",
+    "effort": "Three sampling days. Total traps and trap-hours unreported.",
+    "counts": "26 crayfish · 17 virile and 9 signal. Four whole-body composites.",
+    "summary": "The furthest upstream virile detection within the Reach was White Bluffs Slough. Median individual mass was 28 g for virile and 14 g for signal crayfish. The laboratory detected strontium-90 in one White Bluffs Launch composite.",
+    "limits": "The authors report a significant mass difference (Kruskal–Wallis p below 0.01). The pilot cannot establish how size varies across the basin. Composites cannot establish tail-meat safety."
+  },
+  {
     "id": "hanford-2001",
     "title": "Hand-net collections on upper Lake Wallula",
     "org": "Pacific Northwest National Laboratory",

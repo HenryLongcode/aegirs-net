@@ -64,6 +64,7 @@ try {
       "story/",
       "fishery/",
       "science/",
+      "food-safety/",
       "reports/",
       ...articleRoutes,
       "research/",
@@ -188,6 +189,83 @@ try {
           fullPage: true,
         });
       }
+      if (!route) {
+        assert.equal(await page.locator(".catch-marks i").count(), 189);
+        assert.equal(await page.locator(".catch-marks .native").count(), 41);
+        assert.equal(
+          await page.locator(".catch-marks i:not(.native)").count(),
+          148,
+        );
+        for (const n of [148, 41])
+          assert(
+            (await page.textContent(".catch-legend")).includes(
+              ((100 * n) / 189).toFixed(1) + "%",
+            ),
+          );
+      }
+      if (route === "food-safety/") {
+        const rows = page.locator(".lab tbody tr");
+        assert.equal(await rows.count(), 11);
+        for (const [column, n, max] of [
+          [2, 2, 636],
+          [3, 3, 622],
+          [4, 1, 0.217],
+        ]) {
+          const cells = await page
+            .locator(".lab tbody td:nth-child(" + column + ")")
+            .allTextContents();
+          const values = cells.map(Number).filter(Number.isFinite);
+          assert.equal(values.length, n);
+          assert.equal(Math.max(...values), max);
+        }
+        assert.match(
+          await page.innerText("#lab-results"),
+          /Testing has not been completed/,
+        );
+      }
+      if (route === "science/" || route === "research/") {
+        const sums = [0, 0, 0, 0];
+        for (const row of await page.locator(".reach-data tbody tr").all()) {
+          const numbers = (await row.locator("td").allTextContents()).flatMap(
+            (s) => (s === "No record" ? [0, 0] : [Number(s)]),
+          );
+          numbers.forEach((v, i) => (sums[i] += v));
+        }
+        assert.deepEqual(sums, [17, 9, 148, 41]);
+        assert.equal(await page.locator(".reach-pin").count(), 5);
+      }
+      if (
+        process.env.CAPTURE_V11 &&
+        width !== 768 &&
+        ["", "science/", "research/", "food-safety/"].includes(route)
+      ) {
+        const key = route.split("/")[0] || "home";
+        const el = page.locator(
+          {
+            home: ".catch-story",
+            science: ".identity-pair",
+            research: ".reach-figure",
+            "food-safety": ".lab-panel",
+          }[key],
+        );
+        await el.scrollIntoViewIfNeeded();
+        await el.evaluate(async (n) =>
+          Promise.all([...n.querySelectorAll("img")].map((im) => im.decode())),
+        );
+        await el.screenshot({
+          path: "docs/v1.1/" + key + "-" + width + ".png",
+        });
+        if (route === "science/") {
+          await page.locator(".river-years").screenshot({
+            path: "docs/v1.1/timeline-" + width + ".png",
+          });
+        }
+        if (route === "food-safety/") {
+          await page.locator(".field-story section").last().screenshot({
+            path: "docs/v1.1/quality-" + width + ".png",
+          });
+        }
+      }
       if (route === "reports/") {
         assert.equal(await page.locator(".dispatch").count(), reports.length);
         for (const selector of [
@@ -212,6 +290,34 @@ try {
           assert.equal(await visible.count(), count);
           assert.equal(await page.locator(".selectors select").count(), 6);
           assert.equal(await page.locator(".pin:visible").count(), 5);
+          const enabled = page.locator(".reach-pin:enabled");
+          await page.selectOption(
+            'select[name="waters"]',
+            "Priest Rapids pool",
+          );
+          assert.equal(await enabled.count(), 1);
+          await page.click("#clear-reach");
+          await page.selectOption('select[name="waters"]', "Hanford Reach");
+          assert.equal(await enabled.count(), 4);
+          await page.click("#clear-reach");
+          for (const [key, sp, num] of [
+            ["A", "signal", 1],
+            ["B", "virile", 1],
+            ["B", "signal", 2],
+            ["C", "virile", 2],
+            ["D", "signal", 1],
+            ["E", "virile", 2],
+          ]) {
+            await page.selectOption('select[name="taxa"]', sp);
+            await page.focus(".reach-pin[data-site=" + key + "]");
+            await page.keyboard.press("Enter");
+            assert.equal(await visible.count(), num);
+            assert(await page.locator("#hnf-2025").isVisible());
+            await page.click("#clear-reach");
+          }
+          await page.fill(".selectors input", "HNF-73141");
+          assert.equal(await visible.count(), 2);
+          await page.click("#reset");
           await page.locator("#hanford-2001 summary").click();
           assert(await page.locator("#hanford-2001 .citation").isVisible());
         }
