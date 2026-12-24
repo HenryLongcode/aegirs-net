@@ -148,7 +148,7 @@ export function validatePublic(read) {
     }
   }
 }
-export function journal(reports, photos, { esc, link, photo }) {
+export function journal(reports, photos, { esc, link, photo, journeyLink = "" }) {
   const pages = {},
     log = [];
   const ordered = reports.toSorted((a, b) => b.date.localeCompare(a.date));
@@ -209,6 +209,7 @@ export function journal(reports, photos, { esc, link, photo }) {
         (sources ? "<h2>Sources</h2><ul>" + sources + "</ul>" : "") +
         "</article>" +
         '<div role="navigation" class="neighbors" aria-label="Report navigation">' +
+        (r.slug === "commercial-proposal" ? journeyLink : "") +
         link("reports", "All field reports") +
         neighbor(
           i - 1,

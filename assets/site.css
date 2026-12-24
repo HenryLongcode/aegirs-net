@@ -880,22 +880,13 @@ footer {
   max-width: 80ch;
 }
 .reading section + section,
-.sample,
-.timeline li {
+.sample {
   border-top: 1px solid #15373344;
   padding-top: 36px;
   margin-top: 36px;
 }
 .reading .guide-tabs {
   margin-top: -32px;
-}
-.timeline {
-  list-style: none;
-  padding: 0;
-}
-.timeline time {
-  color: var(--rust);
-  font-weight: 700;
 }
 table {
   width: 100%;
