@@ -97,14 +97,27 @@ const species = [
     name: "Virile crayfish",
     latin: "Faxonius virilis",
     status: "Introduced in Washington",
-    file: "virile.webp",
-    width: 1280,
-    height: 853,
-    alt: "Front view of a virile crayfish with rows of raised yellow bumps along its green claws.",
+    file: "virile-dorsal.webp",
+    width: 1024,
+    height: 768,
+    alt: "Virile crayfish viewed from above on rock, with its tail fan on the left and pale bumps along both blue claws on the right.",
     credit:
-      '<a href="https://commons.wikimedia.org/wiki/File:Virile_crayfish_(51246969233).jpg">Sam Stukel / USFWS</a> · Public domain',
-    location: "Gavins Point National Fish Hatchery, South Dakota",
-    tip: "Look along the inner edge of the palm for raised bumps. This front view shows their relief. A view from above is better for checking the rostrum and the grooves on the back.",
+      '<a href="https://commons.wikimedia.org/wiki/File:Faxonius_virilis_-_Katrina_Smith_-_450013454.jpeg">© Katrina Smith, iNaturalist</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>',
+    location: "Virile crayfish · Arizona, USA",
+    format: "WebP conversion",
+    tip: "Follow the dark marks along the segmented abdomen toward the head. On the right, look for rows of pale bumps along the inner edges of both claws. Claw color varies between animals.",
+    detail: {
+      file: "virile.webp",
+      width: 1280,
+      height: 853,
+      alt: "Front view of a virile crayfish with rows of raised yellow bumps along its green claws.",
+      credit:
+        '<a href="https://commons.wikimedia.org/wiki/File:Virile_crayfish_(51246969233).jpg">Sam Stukel / USFWS</a> · Public domain',
+      location: "Gavins Point National Fish Hatchery, South Dakota",
+      title: "Raised bumps on the claws",
+      tip: "This front view of a second animal shows how the bumps stand out from the surface of the claw. Compare those rows with the pale patch at each claw joint on a signal crayfish.",
+      sources: ["mi", "signalGuide"],
+    },
   },
   {
     key: "signal",
@@ -119,6 +132,18 @@ const species = [
       '<a href="https://commons.wikimedia.org/wiki/File:Pacifastacus_leniusculus_01_by-dpc.jpg">© David Pérez (DPC), Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>',
     location: "Signal crayfish · Burgos, Spain",
     tip: "Start at the tip of either claw. Follow the movable finger back to the palm and look for a pale patch at the hinge. In this overhead view the patches are turquoise. Check the broad claws and smooth shell as well.",
+    detail: {
+      file: "signal-claws.webp",
+      width: 960,
+      height: 871,
+      alt: "A second signal crayfish facing forward underwater. White patches mark the base of the movable finger on each claw.",
+      location: "Signal crayfish · Claw joints",
+      credit:
+        '<a href="https://commons.wikimedia.org/wiki/File:Signal_crayfish_Pacifastacus_leniusculus.JPG">Astacoides, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>',
+      title: "The signal on each claw",
+      tip: "On this animal the marks look white. Compare their position with the turquoise patches above. Reflections and viewing angle can obscure the joint, so use more than one feature to identify a crayfish.",
+      sources: ["signalGuide"],
+    },
   },
 ];
 const rows = [
@@ -242,23 +267,14 @@ const rows = [
   ],
 ];
 function specimen(s, base) {
-  return `<figure class="specimen"><img loading="lazy" src="${base}assets/${s.file}" alt="${s.alt}" width="${s.width}" height="${s.height}"><figcaption>${s.location}<br>${s.credit} · Resized WebP</figcaption></figure>`;
+  return `<figure class="specimen"><img loading="lazy" src="${base}assets/${s.file}" alt="${s.alt}" width="${s.width}" height="${s.height}"><figcaption>${s.location}<br>${s.credit} · ${s.format || "Resized WebP"}</figcaption></figure>`;
 }
 export function signalPhoto(base) {
   return specimen(species[1], base);
 }
-function signalClaws(base) {
-  const detail = {
-    file: "signal-claws.webp",
-    width: 960,
-    height: 871,
-    alt: "A second signal crayfish facing forward underwater. White patches mark the base of the movable finger on each claw.",
-    location: "Signal crayfish · Claw joints",
-    credit:
-      '<a href="https://commons.wikimedia.org/wiki/File:Signal_crayfish_Pacifastacus_leniusculus.JPG">Astacoides, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>',
-  };
-  return `<div class="paired profile claw-view">${specimen(detail, base)}<div><small>Closer look</small><h2>The signal on each claw</h2>
- <p>On this animal the marks look white. Compare their position with the turquoise patches above. Reflections and viewing angle can obscure the joint, so use more than one feature to identify a crayfish. ${cite("signalGuide")}</p></div></div>`;
+function clawView(detail, base) {
+  return `<div class="paired profile claw-view">${specimen(detail, base)}<div><small>Closer look</small><h2>${detail.title}</h2>
+ <p>${detail.tip} ${cite(...detail.sources)}</p></div></div>`;
 }
 export function guide(base) {
   const root = base + "identification/";
@@ -282,7 +298,7 @@ export function guide(base) {
       "Crayfish identification",
       "A field guide to two species in Washington’s Columbia River basin. Start with the claws, then check the shell and the projection between the eyes.",
       `${tabs(0)}<div class="paired">${species.map((s) => `<article><small>${s.status}</small><h2><a href="${root}${s.key}/">${s.name}</a></h2><i>${s.latin}</i>${specimen(s, base)}</article>`).join("")}</div>
- <p class="note">These reference photographs show different angles and scales. Neither documents a Lake Wallula catch. Color alone cannot identify either species.</p>
+ <p class="note">Both crayfish face right. Compare the claws first, then the shell and abdomen. The photos are at different scales and neither shows a Lake Wallula catch. Color alone cannot identify either species.</p>
  <h2>Compare the anatomy</h2><p>The carapace is the shell over the head and chest. Its forward projection between the eyes is the rostrum. Compare body lengths using the same endpoints. ${cite("mi")}</p>${facts([0, 1])}${caution}`,
     ],
   };
@@ -290,8 +306,8 @@ export function guide(base) {
     pages["identification/" + s.key] = [
       s.name,
       s.latin + " · " + s.status,
-      `${tabs(i + 1)}<div class="paired profile">${specimen(s, base)}<div><small>Photograph guide</small><h2>Where to look</h2><p>${s.tip} ${cite(i ? "signalGuide" : "mi")}</p></div></div>
- ${s.key === "signal" ? signalClaws(base) : ""}
+      `${tabs(i + 1)}<div class="paired profile">${specimen(s, base)}<div><small>Photograph guide</small><h2>Where to look</h2><p>${s.tip} ${cite(i ? "signalGuide" : "pa")}</p></div></div>
+ ${clawView(s.detail, base)}
  <h2>Species profile</h2><div class="single">${facts([i])}</div>${caution}<a class="more" href="${root}">Compare species</a>`,
     ];
   });
@@ -303,7 +319,7 @@ export function ecology(base, link) {
  <h2>What changes when a second crayfish moves in?</h2>
  <p>A crevice under a river rock can shelter a crayfish from the current and hungry fish. When two species need the same cover, the outcome of a contest over that crevice matters. In the Columbia, the native signal crayfish now shares parts of the river with an introduced competitor. ${cite("impacts", "richland", "lee")}</p>
  <div class="wide-study paired identity-pair">${species.map((s) => `<div>${specimen(s, base)}<h3>${s.name}</h3><i>${s.latin}</i> · ${s.status}</div>`).join("")}</div>
- <p class="fine">These reference photographs show different waters, angles and scales. Neither documents a company catch.</p>
+ <p class="fine">Both photographs show the animals from above at different scales. Neither documents a company catch.</p>
  ${link("identification", "Compare identification features")}
  <section><h2>The record in Washington</h2>
  <p>The virile crayfish is native to parts of central and eastern North America, including the Great Lakes and upper Mississippi drainage. Older records call it <i>Orconectes virilis</i>. Discarded live bait can start a new population. Once animals reproduce, connected channels offer routes to other waters. The route into this basin remains uncertain. ${cite("usv", "pa", "basin")}</p>

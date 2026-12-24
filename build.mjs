@@ -185,6 +185,7 @@ const publicFiles = new Set([
   "site.js",
   "source.txt",
   "virile.webp",
+  "virile-dorsal.webp",
   ...products.flatMap((p) => [p.media.file, p.packaging?.file].filter(Boolean)),
   ...Object.values(photos)
     .filter(Boolean)
@@ -213,12 +214,13 @@ for (const [key, [title, desc, body]] of Object.entries(pages)) {
   const shareImage =
     key === "identification/signal"
       ? "signal-claws.webp"
-      : isGuide ||
-          key === "wholesale" ||
-          key === "products" ||
-          key.startsWith("products/")
-        ? "virile.webp"
-        : hero?.file || "river.webp";
+      : isGuide
+        ? "virile-dorsal.webp"
+        : key === "wholesale" ||
+            key === "products" ||
+            key.startsWith("products/")
+          ? "virile.webp"
+          : hero?.file || "river.webp";
   const dir = "dist/" + (key && key !== "404" ? key + "/" : "");
   mkdirSync(dir, { recursive: true });
   writeFileSync(

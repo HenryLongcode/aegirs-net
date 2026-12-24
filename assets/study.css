@@ -132,7 +132,6 @@
   gap: 24px;
 }
 .identity-pair .specimen img {
-  object-fit: cover;
   margin-top: 0;
 }
 .identity-pair h3 {
