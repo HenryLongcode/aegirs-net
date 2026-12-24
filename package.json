@@ -1,5 +1,5 @@
 {
-  "name": "aegirs-net",
+  "name": "columbia-basin-crawfish-company",
   "private": true,
   "scripts": {
     "build": "node build.mjs",

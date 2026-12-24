@@ -1,4 +1,4 @@
-# Aegir’s Net
+# Columbia Basin Crawfish Company
 
 **[Informational website v1.0.0](https://github.com/HenryLongcode/aegirs-net/tree/v1.0.0)** is the completed informational release. It includes 19 pages and a custom 404. The proposed fishery has no commercial authorization to announce. All four products are unavailable. Purchasing, reservations, deposits and inventory services remain disabled.
 

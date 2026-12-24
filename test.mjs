@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { cpue, evidence } from "./evidence.mjs";
 const records = (key) =>
   JSON.parse(readFileSync("data/" + key + ".json", "utf8")).length;
+const business = JSON.parse(readFileSync("data/business.json"));
 const products = JSON.parse(readFileSync("data/products.json"));
 const markets = JSON.parse(readFileSync("data/inquiries.json"));
 const routes = products.map((p) => "products/" + p.slug + "/");
@@ -77,6 +78,16 @@ try {
     ]) {
       await page.goto(root + route);
       await page.evaluate(() => document.fonts.ready);
+      const title = await page.title();
+      assert.ok(title.endsWith(" | " + business.name));
+      assert.equal(
+        await page.locator('meta[property="og:title"]').getAttribute("content"),
+        title,
+      );
+      assert.deepEqual(await page.locator(".brand").allTextContents(), [
+        business.name,
+        business.name,
+      ]);
       if (route.startsWith("identification/")) {
         assert.equal(
           await page.locator(".specimen img").count(),
@@ -443,7 +454,7 @@ try {
       assert.equal(
         await page.locator("#email").isVisible(),
         Boolean(
-          m.email || JSON.parse(readFileSync("data/business.json")).email,
+          m.email || business.email,
         ),
       );
       await page.fill("#note", "Feedback & questions");
