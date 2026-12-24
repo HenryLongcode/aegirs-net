@@ -35,7 +35,8 @@ const nav = {
   story: "Our Story",
   fishery: "The Fishery",
   products: "Products",
-  science: "Conservation & Science",
+  science: "Science",
+  identification: "Field Guide",
   research: "Research",
   reports: "Field Reports",
   wholesale: "Wholesale",
@@ -44,7 +45,8 @@ const nav = {
 const path = (k) => base + (k ? k + "/" : "");
 const link = (k, label = nav[k], cls = "more") =>
   `<a class="${cls}" href="${path(k)}">${esc(label)}</a>`;
-const logo = `<a class="brand" href="${base}"><img width="52" height="52" src="${base}assets/mark.svg" alt=""><span>${name}</span></a>`;
+const wordmark = name.replace(/ Crawfish Company$/, " <b>Crawfish Company</b>");
+const logo = `<a class="brand" href="${base}"><img width="68" height="68" src="${base}assets/mark.svg" alt=""><span>${wordmark}</span></a>`;
 function photo(p) {
   if (!p) return "";
   if (
@@ -178,6 +180,7 @@ const publicFiles = new Set([
   "body.woff2",
   "display.woff2",
   "mark.svg",
+  "canyon.svg",
   "river.webp",
   "signal-dorsal.webp",
   "signal-claws.webp",
@@ -231,15 +234,18 @@ for (const [key, [title, desc, body]] of Object.entries(pages)) {
 ${key === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:title" content="${title} | ${name}"><meta property="og:type" content="${articles[key] ? "article" : "website"}"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url}assets/${shareImage}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}assets/mark.svg"><link rel="stylesheet" href="${base}assets/site.css">${["", "research", "science", "food-safety"].includes(key) ? `<link rel="stylesheet" href="${base}assets/study.css">` : ""}<script defer src="${base}assets/site.js"></script>${Object.hasOwn(researchPages, key) ? `<link rel="stylesheet" href="${base}assets/archive.css">` : ""}</head>
-<body${hero ? ` style="--banner:url(${base}assets/${hero.file})"` : ""}><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar">${logo}<button aria-controls="nav" aria-expanded="false" id="menu">Menu ☰</button>
+<body${hero ? ` style="--banner:url(${base}assets/${hero.file})"` : ""}><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar">${logo}<button aria-controls="nav" aria-expanded="false" id="menu">Menu</button>
 <nav id="nav" aria-label="Main">${Object.entries(nav)
       .map(
         ([k, n]) =>
-          `<a href="${path(k)}" ${k === key ? 'aria-current="page"' : (k === "products" || k === "research" || k === "reports") && key.startsWith(k + "/") ? 'aria-current="true"' : ""}>${esc(n)}</a>`,
+          `<a href="${path(k)}" ${k === key ? 'aria-current="page"' : k && key.startsWith(k + "/") ? 'aria-current="true"' : ""}>${esc(n)}</a>`,
       )
       .join("")}</nav></div></header>
-<main id="main">${Object.hasOwn(trade.pages, key) || Object.hasOwn(researchPages, key) ? body : isGuide ? `<section class="guide-head"><div class="wrap"><small><a href="${path("science")}">Conservation &amp; Science</a> / Field guide</small><h1>${title}</h1><p>${desc}</p></div></section><div class="wrap guide">${body}</div>` : key ? `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p>${riverCredit}</div></section><div class="wrap block reading">${body}</div>` : body}</main>
-<footer><div class="wrap">${logo}<p>${esc(biz.region)} · Proposed fishery · No products for sale.</p>${hasBanner ? `<p>${hero ? "Banner photograph · " + caption(hero) : "River banner · AI illustration"}. See agency guides for identification.</p>` : ""}${link("identification", "Crayfish identification")} &nbsp; ${link("food-safety", "Food safety & quality")} &nbsp; ${link("contact")}</div></footer></body></html>`,
+<main id="main">${Object.hasOwn(trade.pages, key) || Object.hasOwn(researchPages, key) ? body : isGuide ? `<section class="guide-head"><div class="wrap"><small><a href="${path("science")}">Conservation &amp; Science</a> <span aria-hidden="true">/</span> Field guide</small><h1>${title}</h1><p>${desc}</p></div></section><div class="wrap guide">${body}</div>` : key ? `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p>${riverCredit}</div></section><div class="wrap block reading">${body}</div>` : body}</main>
+<footer><div class="wrap">
+<div class="foot-row">${logo}<div class="foot-links">${link("identification", "Crayfish identification", "foot-link")}${link("food-safety", "Food safety & quality", "foot-link")}${link("contact", "Contact", "foot-link")}</div></div>
+<div class="foot-row"><p>${esc(biz.region)} · Proposed fishery · No products for sale.</p>${hasBanner ? `<p>${hero ? "Banner photograph · " + caption(hero) : "River banner · AI illustration"}. See agency guides for identification.</p>` : ""}</div>
+</div></footer></body></html>`,
   );
 }
 writeFileSync(

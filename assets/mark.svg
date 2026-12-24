@@ -1,8 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
- <circle cx="40" cy="40" r="38" fill="#0a302f" stroke="#eba36c" stroke-width="2"/>
- <circle cx="40" cy="40" r="33.5" fill="none" stroke="#eba36c" stroke-width="1" stroke-dasharray="2 2.385"/>
- <g fill="none" stroke="#f8f3df" stroke-width="3" stroke-linejoin="round">
- <path d="M10 42l8-10 9 3 13 10 13-10 9-3 8 10M11 46q7-5 15 0t14 0 14 0 15 0M15 53q6-4 13 0t13 0 13 0 11 0M22 60q4-2 9 0t10 0 10 0 7 0"/>
- </g>
- <path fill="#eba36c" d="M38 40V19l-4 2 6-12 6 12-4-2v12q8-1 8-8l-3 1 6-8 2 10-2-2q-1 9-11 11v5zm0-5q-10-2-11-11l-2 2 2-10 6 8-3-1q0 7 8 8z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Columbia Basin Crawfish Company</title>
+  <defs>
+    <clipPath id="basin"><circle cx="80" cy="80" r="72"/></clipPath>
+    <g id="side">
+      <!-- Open pincer, joint and walking legs -->
+      <path d="M46 74C32 73 23 67 27 52Q31 34 55 23Q34 47 41 54Q54 47 59 31Q69 53 55 66L72 78L68 84Z"/>
+      <path d="M70 83L47 78L27 89L47 85L68 91M67 93L46 90L30 106L47 97L69 102
+               M69 103L49 103L40 122L53 110L72 112M72 114L57 116L55 133L62 122L76 120"/>
+      <path fill="none" stroke="#ff7644" stroke-width="4" stroke-linecap="round" d="M76 62Q76 32 56 17"/>
+      <circle cx="69" cy="60" r="4"/>
+    </g>
+  </defs>
+  <circle cx="80" cy="80" r="79" fill="#0b3332"/>
+  <circle cx="80" cy="80" r="74" fill="none" stroke="#f9f4e6" stroke-width="3"/>
+  <g clip-path="url(#basin)" fill="#f9f4e6">
+    <path d="M0 46L16 50L17 63L19 55L22 57L24 70L40 82H0M160 38L147 44L146 58L144 49L141 51L139 66L133 71L132 75L119 82H160"/>
+    <path d="M0 88L160 89V93L0 94M0 101L160 100V104L0 106M0 116L160 111V115L0 121M0 132L160 123V127L0 137"/>
+  </g>
+  <g fill="#ff7644" stroke="#0b3332" stroke-width="7" stroke-linejoin="round" paint-order="stroke">
+    <use href="#side"/>
+    <use href="#side" transform="translate(160) scale(-1 1)"/>
+    <path d="M80 47L86 62Q102 71 95 96Q80 91 65 96Q58 71 74 62Z"/>
+    <path d="M65 100Q80 95 95 100L93 106Q80 102 67 106Z
+             M67 110Q80 106 93 110L91 116Q80 113 69 116Z
+             M69 120Q80 117 91 120L89 126H71Z"/>
+    <path d="M72 129L78 130L74 142Q64 142 61 136ZM82 130L88 129L99 136Q96 142 86 142ZM80 130L84 144H76Z"/>
+  </g>
 </svg>

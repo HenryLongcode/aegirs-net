@@ -153,6 +153,14 @@ try {
           1,
         );
         assert.equal(await page.locator("main .hero, main .art").count(), 0);
+        assert.equal(
+          await page.locator("#nav [aria-current]").getAttribute("href"),
+          "/aegirs-net/identification/",
+        );
+        const jump = page.locator(".guide-tabs .jump");
+        assert(await jump.isVisible());
+        assert.equal(await jump.getAttribute("href"), "#features");
+        assert.equal(await page.locator("h2#features").count(), 1);
       } else if (
         !route.startsWith("research/") &&
         !route.startsWith("products/") &&
