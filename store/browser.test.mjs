@@ -11,7 +11,7 @@ for (const [base, width] of [
   ["/aegirs-net/", 390],
 ]) {
   test(`Local storefront · ${base} · ${width}px`, async (t) => {
-    const server = serve(0, base);
+    const server = serve(0, base, undefined, { retailFixtures: true });
     t.after(() => server.close());
     await once(server, "listening");
     const origin = "http://127.0.0.1:" + server.address().port;
@@ -150,3 +150,78 @@ for (const [base, width] of [
     assert.deepEqual(errors, []);
   });
 }
+
+test("Default storefront only offers wholesale live crayfish", async (t) => {
+  const server = serve(0);
+  t.after(() => server.close());
+  await once(server, "listening");
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const url = origin + "/aegirs-net/shop/";
+  const api = await (await fetch(url + "api")).json();
+  assert.deepEqual(
+    api.products.map((p) => p.slug),
+    ["live-crayfish"],
+  );
+  assert.deepEqual(Object.keys(api.balances).sort(), [
+    "DEMO-LV-L",
+    "DEMO-LV-M",
+  ]);
+  const checkout = await fetch(url + "api", {
+    method: "POST",
+    headers: { origin, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      action: "checkout",
+      revision: api.revision,
+      lines: [{ sku: "DEMO-FR-08", qty: 1 }],
+    }),
+  });
+  assert.equal(checkout.status, 403);
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  for (const [width, hash] of [
+    [320, ""],
+    [390, "#frozen-tail-bait"],
+    [1440, "#cart"],
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(url + hash);
+    await page
+      .getByRole("heading", { name: "Live crayfish", exact: true })
+      .waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    assert.doesNotMatch(
+      await page.innerText("body"),
+      /bait|cart|attractant|illustration/i,
+    );
+    assert.equal(await page.getAttribute(".figure img", "src"), "virile.webp");
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    if (width !== 320) {
+      if (process.env.STORE_SHOTS) {
+        await page.locator(".figure img").evaluate((img) => img.decode());
+        await page.screenshot({
+          path: `docs/storefront/live-${width}.png`,
+          fullPage: true,
+        });
+      }
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      assert.deepEqual(
+        violations.map((v) => v.id),
+        [],
+      );
+    }
+  }
+  await page.fill("[name=qty]", "8.5");
+  await page.click("form button");
+  await page.getByRole("heading", { name: "Requested" }).waitFor();
+  await page.click('[href="#orders"]');
+  await page.getByRole("heading", { name: "Demo orders" }).waitFor();
+  assert.doesNotMatch(await page.innerText("body"), /bait|cart|attractant/i);
+});

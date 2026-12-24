@@ -36,7 +36,7 @@ for (const base of ["/", "/aegirs-net/"]) {
     );
     assert.ok(files.length <= 20000);
     const routes = files.filter((p) => p.endsWith(".html"));
-    assert.ok(routes.includes("404.html") && routes.length >= 21);
+    assert.ok(routes.includes("404.html") && routes.length >= 18);
     for (const file of files) {
       assert.ok(statSync(join(dist, file)).size <= 25 * 1024 * 1024);
       assert.doesNotMatch(
@@ -50,6 +50,10 @@ for (const base of ["/", "/aegirs-net/"]) {
           text,
         ),
         file,
+      );
+      assert.doesNotMatch(
+        text,
+        /frozen-tail-bait|cured-tail-bait|attractants|concept-\w+\.webp/i,
       );
       if (!file.endsWith(".html")) continue;
       const route =

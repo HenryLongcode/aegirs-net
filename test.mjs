@@ -2,6 +2,7 @@ import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import assert from "node:assert/strict";
 import { validate } from "./catalog.mjs";
+import { cleanImage } from "./content.mjs";
 import { server } from "./preview.mjs";
 import { readFileSync } from "node:fs";
 import { cpue, evidence } from "./evidence.mjs";
@@ -16,8 +17,16 @@ const photos = JSON.parse(readFileSync("data/photos.json"));
 const articleRoutes = reports.map((r) => "reports/" + r.slug + "/");
 const errors = [];
 validate(products, markets);
+assert.deepEqual(routes, ["products/live-crayfish/"]);
+assert.deepEqual(Object.keys(markets), ["seafood"]);
+for (const asset of ["signal-claws", "signal-dorsal"])
+  cleanImage(readFileSync("assets/" + asset + ".webp"));
+
 for (const change of [
   { slug: "../" },
+  { market: "bait" },
+  { media: { ...products[0].media, kind: "illustration" } },
+  { media: { ...products[0].media, file: "signal-dorsal.webp" } },
   { status: "Available" },
   { media: { file: "concept-live.webp", alt: "Test", kind: "photo" } },
   { regulatory: { available: true } },
@@ -89,10 +98,34 @@ try {
         business.name,
         business.name,
       ]);
+      assert.doesNotMatch(
+        await page.innerHTML("main"),
+        /concept-.*?\.webp|assets\/(?:signal|crayfish)\.webp|frozen-tail-bait|cured-tail-bait|attractant|bait retailers/i,
+      );
+      if (
+        ["identification/", "identification/signal/", "science/"].includes(
+          route,
+        )
+      ) {
+        const signal = page.locator('img[src$="/signal-dorsal.webp"]');
+        await signal.evaluate((img) => img.decode());
+        assert.match(await signal.getAttribute("alt"), /turquoise/);
+        if (route === "identification/signal/") {
+          await page
+            .locator('img[src$="/signal-claws.webp"]')
+            .evaluate((img) => img.decode());
+          assert.equal(
+            await page
+              .locator('.specimen a[href*="creativecommons.org"]')
+              .count(),
+            2,
+          );
+        }
+      }
       if (route.startsWith("identification/")) {
         assert.equal(
           await page.locator(".specimen img").count(),
-          route === "identification/" ? 2 : 1,
+          route === "identification/virile/" ? 1 : 2,
         );
         assert.equal(await page.locator(".trait").count(), 10);
         assert.equal(
@@ -169,17 +202,15 @@ try {
       }
       if (route === "contact/") {
         const prompts = new Set();
-        for (const topic of [
-          "bait",
-          "seafood",
-          "research",
-          "field",
-          "general",
-        ]) {
+        for (const topic of ["seafood", "research", "field", "general"]) {
           await page.selectOption("#topic", topic);
           prompts.add(await page.textContent("#prompt"));
         }
-        assert.equal(prompts.size, 5);
+        assert.equal(prompts.size, 4);
+        assert.equal(
+          await page.locator('#topic option[value="bait"]').count(),
+          0,
+        );
       }
       if (
         process.env.CAPTURE_PHASE6 &&
@@ -272,9 +303,12 @@ try {
           });
         }
         if (route === "food-safety/") {
-          await page.locator(".field-story section").last().screenshot({
-            path: "docs/v1.1/quality-" + width + ".png",
-          });
+          await page
+            .locator(".field-story section")
+            .last()
+            .screenshot({
+              path: "docs/v1.1/quality-" + width + ".png",
+            });
         }
       }
       if (route === "reports/") {
@@ -469,6 +503,17 @@ try {
         0,
       );
       if (route.startsWith("products/") || route === "wholesale/") {
+        const img = page.locator(".product-art img").first();
+        assert.equal(
+          await img.getAttribute("src"),
+          "/aegirs-net/assets/" +
+            (photos["product-live-crayfish"] || products[0].media).file,
+        );
+        if (!photos["product-live-crayfish"])
+          assert.match(
+            await page.locator(".product-art figcaption").first().textContent(),
+            /Species reference.*Stukel/,
+          );
         assert.equal(
           await page
             .locator(
@@ -552,6 +597,12 @@ try {
           v.nodes[0].failureSummary,
         ]);
     }
+    for (const slug of ["frozen-tail-bait", "cured-tail-bait", "attractants"]) {
+      const retired = await context.request.get(
+        root + "products/" + slug + "/",
+      );
+      assert.equal(retired.status(), 404);
+    }
     for (const [key, m] of Object.entries(markets)) {
       await page.goto(root + "wholesale/");
       await page.locator('a[href$="?topic=' + key + '"]').click();
@@ -559,9 +610,7 @@ try {
       assert.equal(await page.textContent("#prompt"), m.prompt);
       assert.equal(
         await page.locator("#email").isVisible(),
-        Boolean(
-          m.email || business.email,
-        ),
+        Boolean(m.email || business.email),
       );
       await page.fill("#note", "Feedback & questions");
       await page.locator("#email").evaluate((el) => {

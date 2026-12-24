@@ -3,7 +3,7 @@ import { safety } from "./safety.mjs";
 import { journal, validatePublic } from "./content.mjs";
 import { catalog, warning } from "./catalog.mjs";
 import { archive } from "./archive.mjs";
-import { guide, ecology, cite } from "./guide.mjs";
+import { guide, ecology, cite, signalPhoto } from "./guide.mjs";
 import { evidence } from "./evidence.mjs";
 import {
   readFileSync,
@@ -11,6 +11,8 @@ import {
   mkdirSync,
   cpSync,
   existsSync,
+  readdirSync,
+  rmSync,
 } from "node:fs";
 const read = (key) => JSON.parse(readFileSync("data/" + key + ".json", "utf8"));
 const biz = read("business"),
@@ -75,7 +77,6 @@ const {
 } = journal(reports, photos, { esc, link, photo });
 const wdfw =
   '<a href="https://wdfw.wa.gov/fishing/basics/crayfish">Washington Department of Fish &amp; Wildlife crayfish guide</a>';
-const art = `<figure class="plate"><img class="art" src="${base}assets/crayfish.webp" alt="Engraving-style illustration of a crayfish" width="960" height="640"><figcaption>Crayfish · AI illustration</figcaption></figure>`;
 const hero = photos.banner;
 const riverCredit = hero
   ? '<span class="location">Field photograph · Credits below</span>'
@@ -92,12 +93,12 @@ ${trade.strip}
 <small>Lake Wallula · Founder observations</small><h2>What prompted the fishery</h2>
 <p>In parts of the Lake Wallula basin, our founder saw catches dominated by invasive virile crayfish (<i>Faxonius virilis</i>). In some catches, native signal crayfish were hard to find.</p>
 <p>The two species may compete for food and shelter where they overlap. To understand how native crayfish are faring, we need to look beyond individual catches. ${cite("impacts")}</p>
-${link("science", "Conservation & science")}</div>${photo(photos.virile) || art}</div></section>
+${link("science", "Conservation & science")}</div>${photo(photos.virile) || signalPhoto(base)}</div></section>
 <section class="dark"><div class="wrap split"><div><small>The proposed fishery</small>
 <h2>What we would land</h2>
-<p>We’re exploring two ways to cover the cost of targeting invasive crayfish. Restaurants could use whole live crayfish. Bait shops could offer processed tails and attractants. We would accept a shrinking supply if removal reduces local numbers. We won’t stock or farm virile crayfish to fill an order.</p>
+<p>We’re exploring wholesale supply of whole live virile crayfish to restaurants, distributors and specialty seafood retailers. We would accept a shrinking supply if removal reduces local numbers. We won’t stock or farm virile crayfish to fill an order.</p>
 ${link("story", "Our story")} &nbsp; ${link("food-safety", "Food safety & quality")}</div>
-<div class="partners"><h3>Work with us</h3><p>We’d like to hear what matters to chefs, seafood distributors and bait retailers. ${warning}</p>${link("wholesale", "Wholesale partnerships")}</div></div></section>
+<div class="partners"><h3>Work with us</h3><p>We’d like to hear what matters to chefs, seafood distributors and specialty seafood retailers. ${warning}</p>${link("wholesale", "Wholesale partnerships")}</div></div></section>
 <section class="wrap block"><small>Latest field report</small><h2>${esc(latest.title)}</h2>${link("reports/" + latest.slug, "Read the report")} &nbsp; ${link("reports", "All field reports")}</section>`;
 const researchPages = archive({ read, base, esc, link, name });
 const pages = {
@@ -121,8 +122,8 @@ ${photo(photos.river)}
 <p>Our founder’s professional background spans biochemistry, chemistry and biological research. That training shapes how we plan to study the fishery. We want to record the effort behind every catch, including the traps that come up empty, and track each species separately.</p>
 <p>If fewer virile crayfish turn up in a trap, we still need to ask what happened to the native signals. That’s why our proposed monitoring includes both species.</p>
 <h2>An incentive to keep pulling traps</h2>
-<p>Pulling, sorting and checking traps takes time. ${name} began with the idea that a market for the invasive catch could help pay for that work. Restaurants might buy live virile crayfish, and anglers could use processed tails as bait.</p>
-<p>Regulatory barriers currently prevent us from putting the full business model into practice. Before we can pursue those markets, we need the applicable approvals for harvest, handling, processing and sales. We’ll share verified developments in our field reports.</p>
+<p>Pulling, sorting and checking traps takes time. ${name} began with the idea that a market for the invasive catch could help pay for that work. We’re exploring whether restaurants and seafood businesses could help support targeted removal by buying whole live virile crayfish.</p>
+<p>Regulatory barriers currently prevent us from putting the full business model into practice. Any wholesale supply would depend on the applicable approvals for harvest, handling, live transport and sales. We’ll share verified developments in our field reports.</p>
 ${link("reports", "Follow our progress")}`,
   ],
   fishery: [
@@ -175,11 +176,11 @@ const publicFiles = new Set([
   "reach.svg",
   "study.css",
   "body.woff2",
-  "crayfish.webp",
   "display.woff2",
   "mark.svg",
   "river.webp",
-  "signal.webp",
+  "signal-dorsal.webp",
+  "signal-claws.webp",
   "site.css",
   "site.js",
   "source.txt",
@@ -190,10 +191,34 @@ const publicFiles = new Set([
     .map((p) => p.file),
 ]);
 mkdirSync("dist/assets", { recursive: true });
+// Do not serve retired product pages or their photos after a local rebuild.
+if (existsSync("dist/products")) {
+  for (const entry of readdirSync("dist/products", { withFileTypes: true })) {
+    const key = "products/" + entry.name;
+    if (entry.isDirectory() && !Object.hasOwn(pages, key))
+      rmSync("dist/" + key + "/index.html", { force: true });
+  }
+}
+for (const file of readdirSync("dist/assets"))
+  if (file.endsWith(".webp") && !publicFiles.has(file))
+    rmSync("dist/assets/" + file);
 for (const file of publicFiles) cpSync("assets/" + file, "dist/assets/" + file);
 for (const [key, [title, desc, body]] of Object.entries(pages)) {
   const isGuide = key.startsWith("identification");
+  const hasBanner =
+    !isGuide &&
+    !Object.hasOwn(trade.pages, key) &&
+    !Object.hasOwn(researchPages, key);
   const canonical = url.origin + path(key);
+  const shareImage =
+    key === "identification/signal"
+      ? "signal-claws.webp"
+      : isGuide ||
+          key === "wholesale" ||
+          key === "products" ||
+          key.startsWith("products/")
+        ? "virile.webp"
+        : hero?.file || "river.webp";
   const dir = "dist/" + (key && key !== "404" ? key + "/" : "");
   mkdirSync(dir, { recursive: true });
   writeFileSync(
@@ -202,7 +227,7 @@ for (const [key, [title, desc, body]] of Object.entries(pages)) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | ${name}</title><meta name="description" content="${desc}">
 ${key === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
-<meta property="og:title" content="${title} | ${name}"><meta property="og:type" content="${articles[key] ? "article" : "website"}"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url}assets/${isGuide ? (key.endsWith("signal") ? "signal" : "virile") + ".webp" : hero?.file || "river.webp"}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${title} | ${name}"><meta property="og:type" content="${articles[key] ? "article" : "website"}"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url}assets/${shareImage}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}assets/mark.svg"><link rel="stylesheet" href="${base}assets/site.css">${["", "research", "science", "food-safety"].includes(key) ? `<link rel="stylesheet" href="${base}assets/study.css">` : ""}<script defer src="${base}assets/site.js"></script>${Object.hasOwn(researchPages, key) ? `<link rel="stylesheet" href="${base}assets/archive.css">` : ""}</head>
 <body${hero ? ` style="--banner:url(${base}assets/${hero.file})"` : ""}><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar">${logo}<button aria-controls="nav" aria-expanded="false" id="menu">Menu ☰</button>
 <nav id="nav" aria-label="Main">${Object.entries(nav)
@@ -212,7 +237,7 @@ ${key === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonic
       )
       .join("")}</nav></div></header>
 <main id="main">${Object.hasOwn(trade.pages, key) || Object.hasOwn(researchPages, key) ? body : isGuide ? `<section class="guide-head"><div class="wrap"><small><a href="${path("science")}">Conservation &amp; Science</a> / Field guide</small><h1>${title}</h1><p>${desc}</p></div></section><div class="wrap guide">${body}</div>` : key ? `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p>${riverCredit}</div></section><div class="wrap block reading">${body}</div>` : body}</main>
-<footer><div class="wrap">${logo}<p>${esc(biz.region)} · Proposed fishery · No products for sale.</p><p>${hero ? "Banner photograph · " + caption(hero) : "River banner · AI illustration"}${photos.virile ? "" : " · Crayfish engraving · AI illustration"}. See agency guides for identification.</p>${link("identification", "Crayfish identification")} &nbsp; ${link("food-safety", "Food safety & quality")} &nbsp; ${link("contact")}</div></footer></body></html>`,
+<footer><div class="wrap">${logo}<p>${esc(biz.region)} · Proposed fishery · No products for sale.</p>${hasBanner ? `<p>${hero ? "Banner photograph · " + caption(hero) : "River banner · AI illustration"}. See agency guides for identification.</p>` : ""}${link("identification", "Crayfish identification")} &nbsp; ${link("food-safety", "Food safety & quality")} &nbsp; ${link("contact")}</div></footer></body></html>`,
   );
 }
 writeFileSync(

@@ -1,5 +1,11 @@
 # Storefront review
 
+## Wholesale catalog
+
+The normal local demo and private buyer view open on live crayfish. The server withholds retail listings and rejects new retail checkout requests. Existing ledger history is preserved. The original synthetic retail SKUs still exist in the test harness and Sandbox initialization for compatibility. Only the offline browser tests explicitly opt into the legacy retail screens. They use text fixtures without product art.
+
+The latest local review passed all 26 storefront tests. See the default wholesale screen on [desktop](live-1440.png) or [mobile](live-390.png). Static builds under both URL prefixes contain 17 routes and a custom 404. The reference photo is [Sam Stukel’s virile crayfish](../phase3/SOURCES.md). No additional provider verification was performed for this change.
+
 ## Square Sandbox review
 
 The default storefront uses the [private Sandbox service](SQUARE.md). Read the [architecture decision and recovery procedures](ARCHITECTURE.md) before testing. Real purchasing remains disabled.
@@ -28,19 +34,15 @@ These new screenshots use the private service with a **local API fixture** in pl
 | Owner approval and lots | [1440](owner-review-1440.png) | [390](owner-review-390.png) |
 | Owner order review | [1440](owner-lots-1440.png) | [390](owner-lots-390.png) |
 
-## Original offline walkthrough
+## Wholesale demo
 
-**Local simulation only.** All amounts, quantities, grades, lots, accounts and dates are examples. No products are offered for sale. The existing product copy and AI concept artwork come from the informational site. The demo never writes to its data files.
+**Local simulation only.** All amounts, quantities, grades, lots, accounts and dates are examples. No products are offered for sale. The wholesale copy and reference photograph come from the informational site. The demo never writes to its data files.
 
 ### Run on the owner's machine
 
 1. From the repository root with Node 24, run `npm run store:demo`. It needs no credentials or package installation.
-2. Open [the shop](http://127.0.0.1:8100/aegirs-net/shop/). Use one tab. The server listens on loopback and serves only the demo, selected art and fonts. Never tunnel or expose it.
-3. Use **Orders** to reopen a simulation. The cart lives in the tab and clears on refresh. Orders and mock balances live in memory across refreshes until you stop the server with Ctrl+C. Restart to reset all fixtures. If a second tab changes the store, refresh before continuing.
-
-### Retail pickup
-
-Choose **Tail bait → Cured tail bait**. Try Scented to see an unavailable variant, then choose Dyed and add two packages. Continue shopping and add one Liquid attractant. Try changing quantities and removing a line. The two packages and one unit total **$24.45** before any tax or fees. Try Square checkout, simulate a decline and retry with success. Inspect the held and sold quantities under **Harvest lots**. Continue through preparation, handoff and a full refund. A refund does not return perishables to stock.
+2. Open [the shop](http://127.0.0.1:8100/aegirs-net/shop/). Use one tab. The server listens on loopback and serves only the demo, the reference photograph and fonts. Never tunnel or expose it.
+3. Use **Orders** to reopen a simulation. Orders and mock balances live in memory across refreshes until you stop the server with Ctrl+C. Restart to reset all fixtures. If a second tab changes the store, refresh before continuing.
 
 ### Restaurant and distributor quotes
 
@@ -50,7 +52,7 @@ Use the labeled controls to play each role. The owner issues the rate-card quote
 
 ## Implementation and limits
 
-- [Fixtures](../../store/fixtures.mjs) map public concepts to sample SKU, option label, integer USD cents, opening quantities per lot and optional minimum pounds. Use unique demo IDs, whole packages or units and half-pound increments with even cents per pound. Use an empty lot list for unavailable options. Keep real seller data out of this file.
+- [Fixtures](../../store/fixtures.mjs) provide sample SKU, option label, integer USD cents, opening quantities per lot and optional minimum pounds. Use unique demo IDs, whole packages or units and half-pound increments with even cents per pound. Use an empty lot list for unavailable options. Keep real seller data out of this file.
 - [Order rules](../../store/domain.mjs) recalculate totals, enforce valid dates in Pacific time, reject stale revisions and disallow skipped steps. Retail begins at Awaiting payment. Wholesale follows Requested → Quoted → Confirmed → Invoiced (draft) → Awaiting payment → Paid → Preparing → Ready for pickup or delivery → Fulfilled. Cancellation releases unpaid holds. Pending ACH must resolve first. Full refunds are available after payment.
 - Lots are allocated in fixture order at retail checkout or wholesale approval. A mock provider balance is compared with receipts minus sales. A mismatch blocks new allocation. Current availability subtracts open holds. Expand the lot detail to see line allocations, balance differences and remaining stock. Order history is a local test log only.
 - [Square connections and costs](SQUARE.md) describe where the mock ends. [Hosting migration](HOSTING.md) preserves static publishing. The [activation gates](ACTIVATION.md) remain open.
@@ -61,13 +63,13 @@ With the repository's existing dev dependencies installed (`npm ci` and `npx pla
 
 The storefront suite checks order rules, replay and signature handling, stock, input rejection and HTTP isolation. It exercises both paths in Chromium at 1440 and 390 pixels, checks narrow layouts at 320 pixels and runs automated axe checks on key views. Clean root and subpath builds check routes, links, the custom 404, unavailable products and exclusion of demo assets. The existing suite covers the original site at 390, 768 and 1440 pixels. Automated checks cannot certify accessibility or commercial readiness.
 
-Set `STORE_SHOTS=1` in your shell for the storefront suite to regenerate these local screenshots. Only synthetic fixtures appear.
+Set `STORE_SHOTS=1` in your shell for the storefront suite to regenerate these local screenshots. The screenshots below include the legacy retail test path. The default server opens directly to wholesale.
 
 | Screen | Desktop | Mobile |
 | --- | --- | --- |
-| Catalog | [1440](shop-1440.png) | [390](shop-390.png) |
-| Product | [1440](detail-1440.png) | [390](detail-390.png) |
-| Cart | [1440](cart-1440.png) | [390](cart-390.png) |
+| Retail fixture catalog | [1440](shop-1440.png) | [390](shop-390.png) |
+| Retail fixture product | [1440](detail-1440.png) | [390](detail-390.png) |
+| Retail fixture cart | [1440](cart-1440.png) | [390](cart-390.png) |
 | Retail handoff | [1440](checkout-1440.png) | [390](checkout-390.png) |
 | Quote request | [1440](wholesale-1440.png) | [390](wholesale-390.png) |
 | Invoice | [1440](invoice-1440.png) | [390](invoice-390.png) |

@@ -248,14 +248,20 @@ h2 {
   overflow: hidden;
 }
 .art {
-  background: #f4eddb;
+  background: white;
+}
+[data-retail][hidden] {
+  display: none;
+}
+.line:not(:has(img)) {
+  grid-template-columns: 1fr auto;
 }
 .art img,
 .line img {
   display: block;
   width: 100%;
   height: auto;
-  mix-blend-mode: multiply;
+  background: white;
   object-fit: contain;
 }
 .card .art img {
@@ -320,7 +326,7 @@ footer .wrap {
   align-items: start;
 }
 .figure img {
-  padding: 5%;
+  padding: 0;
 }
 .figure p {
   max-width: 50ch;
@@ -746,6 +752,9 @@ summary {
   }
 }
 @media (max-width: 480px) {
+  .bar:has(.bag[hidden]) .brand {
+    width: 100%;
+  }
   .bar:not(:has(.reload)) .tools {
     display: contents;
   }

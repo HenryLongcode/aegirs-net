@@ -1,8 +1,14 @@
-// All operational values here are synthetic. Public products supply only copy and art.
+// All operational values here are synthetic. Only the wholesale item is public.
 import { readFileSync } from "node:fs";
 const concepts = JSON.parse(
   readFileSync(new URL("../data/products.json", import.meta.url)),
 );
+// Keep prior retail scenarios isolated from the public catalog and its photos.
+const retailFixtures = {
+  "frozen-tail-bait": "Frozen tail bait",
+  "cured-tail-bait": "Cured tail bait",
+  attractants: "Crayfish attractants",
+};
 const templates = {
   "frozen-tail-bait": [
     ["FR-08", "Shell-on · 8 oz", 850, [6, 4]],
@@ -24,9 +30,13 @@ const templates = {
   ],
 };
 export const products = Object.entries(templates).map(([slug, variants]) => {
-  const { name, summary, description, media, regulatory } = concepts.find(
-    (p) => p.slug === slug,
-  );
+  const concept = concepts.find((p) => p.slug === slug);
+  const { name, summary, description, media, regulatory } = concept ?? {
+    name: retailFixtures[slug],
+    summary: "Retail test fixture",
+    description: "Synthetic item for testing checkout.",
+    regulatory: { prerequisites: "No sale or use authorized" },
+  };
   const unit =
     slug === "live-crayfish"
       ? "lb"

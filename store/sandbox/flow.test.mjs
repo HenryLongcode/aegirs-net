@@ -250,7 +250,7 @@ for (const width of [1440, 390])
     async (t) => {
       const f = await fixture(t),
         auth = sessions(f.store);
-      const server = serve(0, "/", auth);
+      const server = serve(0, "/", auth, { retailFixtures: true });
       await once(server, "listening");
       t.after(() => server.close());
       const root = "http://127.0.0.1:" + server.address().port + "/shop/";

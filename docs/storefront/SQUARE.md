@@ -14,7 +14,7 @@
 
 ## Walk through the storefront
 
-**Retail.** Choose one 8 oz Frozen tail bait package for **$8.50**. Open the cart, start checkout and get the hosted link. Continue only on the Square Sandbox page using [Square's official test values](https://developer.squareup.com/docs/devtools/sandbox/payments). Return and use **Check payment status**. The server retrieves the order and tender payment. A browser return has no evidentiary value. For an abandoned checkout, use the owner view to cancel and check the hold. Closing the tab cannot release stock.
+**Catalog scope.** The buyer view is wholesale only. Past retail checkout scenarios remain in the automated test fixtures. Sandbox initialization and provider tests still use their original synthetic SKU set for ledger compatibility. They have no effect on the informational catalog.
 
 **Wholesale.** Select the sample restaurant, 5.5 lb standard grade, a future date and pickup or delivery. The expected one-date quote is **$42.90**. Owner issues the quote, buyer accepts, owner approves the lots, drafts and publishes the test invoice. The default [invoice](https://developer.squareup.com/docs/invoices-api/create-publish-invoices) is shared manually. The buyer can request its hosted link. Try an unpaid cancellation on a separate order. A weekly preference creates no repeated billing.
 

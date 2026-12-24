@@ -19,7 +19,7 @@ for (const file of [
   "river.webp",
   "display.woff2",
   "body.woff2",
-  ...products.map((p) => p.media.file),
+  ...products.filter((p) => p.media).map((p) => p.media.file),
 ])
   files.set(file, new URL("../assets/" + file, import.meta.url));
 const index = readFileSync(files.get("index.html"), "utf8").replaceAll(
@@ -35,11 +35,31 @@ const mime = {
   woff2: "font/woff2",
 };
 
-export function serve(port = 8100, base = "/aegirs-net/", secure) {
+export function serve(
+  port = 8100,
+  base = "/aegirs-net/",
+  secure,
+  { retailFixtures = false } = {},
+) {
   if (!/^\/(?:[a-z0-9-]+\/)*$/.test(base))
     throw Error("Use a path such as / or /aegirs-net/");
   const prefix = base + "shop/";
   const store = secure?.service ?? createStore();
+  // Only the offline browser tests opt into historical retail scenarios.
+  function catalogView(state) {
+    if (retailFixtures) return state;
+    const active = state.products.filter((p) => p.slug === "live-crayfish");
+    const skus = new Set(active.flatMap((p) => p.variants.map((v) => v.sku)));
+    return {
+      ...state,
+      products: active,
+      balances:
+        state.balances &&
+        Object.fromEntries(
+          Object.entries(state.balances).filter(([sku]) => skus.has(sku)),
+        ),
+    };
+  }
   const server = createServer(async (req, res) => {
     const host = "127.0.0.1:" + server.address().port;
     res.setHeader(
@@ -82,7 +102,7 @@ export function serve(port = 8100, base = "/aegirs-net/", secure) {
       });
     if (req.method === "GET") {
       try {
-        return send(200, await store.read(role));
+        return send(200, catalogView(await store.read(role)));
       } catch {
         return send(503, {
           error: "Sandbox unavailable. Check the credentials and ledger.",
@@ -102,12 +122,14 @@ export function serve(port = 8100, base = "/aegirs-net/", secure) {
         if (raw.length > 2048) return send(413, { error: "Request too large" });
       }
       const command = JSON.parse(raw);
+      if (!retailFixtures && command.action === "checkout")
+        return send(403, { error: "Retail checkout is disabled." });
       if (secure && command?.action === "open") {
         if (Object.keys(command).length !== 2)
           return send(400, { error: "Invalid handoff." });
         return send(200, await store.open(command.id, role));
       }
-      send(200, await store.run(command, role));
+      send(200, catalogView(await store.run(command, role)));
     } catch (err) {
       send(400, {
         error:

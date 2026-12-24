@@ -30,20 +30,24 @@ const total = () =>
 const updateCount = () =>
   ($("#count").textContent = lines().reduce((n, l) => n + l.qty, 0));
 const errorBox = `<div role="alert" tabindex="-1" id="error"></div>`;
-const back = (target = "shop", name = "Bait shop") =>
-  `<a class="back" href="#${target}">← ${name}</a>`;
-const illustration = (p) =>
-  `<img src="${p.media.file}" alt="Concept illustration. ${esc(p.media.alt)}" width="768" height="512">`;
+const back = (
+  target = hasRetail() ? "shop" : "wholesale",
+  name = hasRetail() ? "Retail fixtures" : "Live crayfish",
+) => `<a class="back" href="#${target}">← ${name}</a>`;
+const photograph = (p) =>
+  p?.media
+    ? `<img src="${esc(p.media.file)}" alt="${esc(p.media.alt)}" width="1280" height="853">`
+    : "";
 const stock = (v) =>
   v.available ? `${v.available} available to add` : "Out of stock";
 const retail = (p) => p.unit !== "lb";
+const hasRetail = () => data.products.some(retail);
 function card(p) {
   const available = p.variants.filter((v) => v.available);
   const price = Math.min(
     ...(available.length ? available : p.variants).map((v) => v.cents),
   );
   return `<a class="card" href="#${p.slug}">
- <div class="art">${illustration(p)}</div>
  <div class="caption"><div class="eyebrow">${p.variants.some((v) => v.available) ? p.variants.length + " options" : "Out of stock"}</div>
  <h2>${esc(p.name)}</h2>
  <div class="row"><span>From <b>${money(price)}</b> / ${p.unit}</span>${arrow}</div></div></a>`;
@@ -81,9 +85,13 @@ function select(name, label, options) {
 }
 function detail(p) {
   const wholesale = !retail(p);
-  return `<div class="wrap content">${back()}
- <div class="split"><section class="figure"><div class="art">${illustration(p)}</div>
- <small>AI concept illustration · No actual inventory</small>
+  return `<div class="wrap content">${hasRetail() ? back() : ""}
+ <div class="split"><section class="figure">${
+   p.media
+     ? `<div class="art">${photograph(p)}</div>
+ <small>Virile crayfish · Species reference · ${esc(p.media.credit)}</small>`
+     : ""
+ }
  <p>${esc(p.description)}</p><p class="fine"><b>Requirements to verify</b><br>${esc(p.requirements)}</p></section>
  <section><div class="eyebrow">${wholesale ? "Seafood wholesale" : "Retail · Local pickup"}</div>
  <h1>${esc(p.name)}</h1>
@@ -158,7 +166,7 @@ function configure(p) {
   };
 }
 function empty(title, text) {
-  return `<div class="wrap content"><h1>${title}</h1><p>${text}</p><a class="button" href="#shop">Explore bait ${arrow}</a> <a class="button light" href="#wholesale">Wholesale quotes</a></div>`;
+  return `<div class="wrap content"><h1>${title}</h1><p>${text}</p>${hasRetail() ? `<a class="button" href="#shop">Retail fixtures ${arrow}</a>` : ""} <a class="button light" href="#wholesale">Wholesale quotes</a></div>`;
 }
 function basket() {
   if (!cart.size)
@@ -171,7 +179,7 @@ function basket() {
    .map(({ sku, qty }) => {
      const v = option(sku),
        p = item(sku);
-     return `<div class="line">${illustration(p)}<div><a href="#${p.slug}">${esc(p.name)}</a>
+     return `<div class="line">${photograph(p)}<div><a href="#${p.slug}">${esc(p.name)}</a>
  <small>${esc(v.label)} · ${money(v.cents)} each</small>
  <div class="row"><div class="step"><button aria-label="Decrease ${sku}" data-adjust="-1" data-sku="${sku}" ${qty <= 1 ? "disabled" : ""}>−</button>${qty}<button aria-label="Increase ${sku}" data-adjust="1" data-sku="${sku}" ${qty >= v.available ? "disabled" : ""}>+</button></div>
  <button class="text" data-adjust="0" data-sku="${sku}">Remove</button></div>
@@ -206,10 +214,7 @@ const labels = {
 };
 function orders() {
   if (!data.orders.length)
-    return empty(
-      "Demo orders",
-      "Your local checkouts and quote requests will appear here.",
-    );
+    return empty("Demo orders", "Your local requests will appear here.");
   return `<div class="wrap content">${back()}<h1>Demo orders</h1>
  ${data.orders.map((o) => `<a class="order row" href="#order/${o.id}"><div><b>${o.id} · ${o.request?.business || "Retail pickup"}</b><br>${o.state}</div><b>${money(o.total)} ${arrow}</b></a>`).join("")}</div>`;
 }
@@ -318,13 +323,13 @@ function order(o) {
  <small>One requested date only. Harvest is never guaranteed.</small>`
      : ""
  }
- ${o.lines.map((l) => `<div class="line">${illustration(item(l.sku))}<div><b>${esc(l.name)}</b><small>${esc(l.label)} · ${l.sku}</small>${l.qty} ${l.unit} × ${money(l.cents)}</div><b>${money(l.cents * l.qty)}</b></div>`).join("")}
+ ${o.lines.map((l) => `<div class="line">${photograph(item(l.sku))}<div><b>${esc(l.name)}</b><small>${esc(l.label)} · ${l.sku}</small>${l.qty} ${l.unit} × ${money(l.cents)}</div><b>${money(l.cents * l.qty)}</b></div>`).join("")}
  <div class="row total">${r && !o.invoice ? "Quote" : "Demo"} total <b>${money(o.total)}</b></div>
  <small>USD · Excludes tax and fees. ${o.invoice ? `${o.invoice.id} · ${o.invoice.status} · Due ${r.date}` : o.link || ""}</small>
  ${
    o.allocations
      ? `<details><summary>Harvest lots · ${o.stock}</summary>
- ${o.allocations.map((a) => `<p>${a.lot} · ${a.qty} ${item(a.sku).unit}</p>`).join("")}
+ ${o.allocations.map((a) => `<p>${a.lot} · ${a.qty} ${o.lines.find((l) => l.sku === a.sku).unit}</p>`).join("")}
  ${o.lines
    .map((l) => {
      const b = data.balances[l.sku];
@@ -338,11 +343,12 @@ function order(o) {
 }
 function render(focus) {
   let hash = location.hash.slice(1) || "shop";
-  if (data.role === "owner" && !hash.startsWith("order/")) hash = "orders";
+  const o = data.orders.find((o) => "order/" + o.id === hash);
+  if (!o && data.role === "owner") hash = "orders";
+  if (!o && !hasRetail() && hash !== "orders") hash = "wholesale";
   const p = data.products.find((p) =>
     retail(p) ? p.slug === hash : hash === "wholesale",
   );
-  const o = data.orders.find((o) => "order/" + o.id === hash);
   const current =
     p && !retail(p)
       ? "wholesale"
@@ -444,6 +450,8 @@ try {
   data = await response.json();
   if (!response.ok) showError(data.error);
   else {
+    for (const el of document.querySelectorAll("[data-retail]"))
+      el.hidden = !hasRetail();
     if (data.role) {
       $(".notice").textContent =
         data.mode + " · " + data.role + " · Test values only. No real sales.";
