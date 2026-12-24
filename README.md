@@ -1,8 +1,22 @@
-# Aegir’s Net
+# Columbia Basin Crawfish Company
 
-**[Informational website v1.0.0](https://github.com/HenryLongcode/aegirs-net/tree/v1.0.0)** is the completed informational release. It includes 19 pages and a custom 404. The proposed fishery has no commercial authorization to announce. All four products are unavailable. Purchasing, reservations, deposits and inventory services remain disabled.
+The [informational website](https://henrylongcode.github.io/aegirs-net/) presents a proposed Lake Wallula fishery for whole live virile crayfish. The [wholesale seafood page](https://henrylongcode.github.io/aegirs-net/wholesale/) uses 50–500 pounds per week to explore potential buyer demand. Harvest capacity, minimums, prices and delivery arrangements remain unconfirmed. No products are available. Orders, payments, reservations and inventory services remain disabled.
 
-[Live website](https://henrylongcode.github.io/aegirs-net/) · [Owner handbook](docs/phase6/HANDBOOK.md) · [Release audit and screenshots](docs/phase6/README.md) · [Deployment history](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml)
+The [rebrand](docs/journey/README.md) preserves all 19 addresses from [v1.0.0](https://github.com/HenryLongcode/aegirs-net/tree/v1.0.0) and adds [Food Safety & Quality](https://henrylongcode.github.io/aegirs-net/food-safety/). The sitemap lists 17 pages. The earlier frozen tail, cured tail and attractant links still open informational notices excluded from indexing. The custom 404 remains in place.
+
+**Next priority** — Follow the [business readiness checklist](docs/phase6/LAUNCH.md). Confirm regulatory developments and a public business inbox before announcing changes. The [wholesale inquiry](https://henrylongcode.github.io/aegirs-net/contact/?topic=seafood) is for non-binding market research and currently supports local copying only. [Processed fishing bait](https://henrylongcode.github.io/aegirs-net/products/#processed-bait) remains a possible future category subject to separate review.
+
+[Live website](https://henrylongcode.github.io/aegirs-net/) · [Owner handbook](docs/phase6/HANDBOOK.md) · [Original release audit and screenshots](docs/phase6/README.md) · [Deployment history](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml)
+
+## Public name and regulatory history
+
+Columbia Basin Crawfish Company is the public brand. The concept dates to October 2024. We originally registered the business as Aegir’s Net and put it on hold in 2025 while seeking a regulatory change. The rebrand makes no claim about legal registration under the new name. Keep the existing repository slug, URL paths and historical materials intact.
+
+[Making a Fishery Possible](docs/journey/README.md) uses the existing Field Reports timeline. Its latest milestone also appears on the homepage. Before publishing, verify the latest WDFW status and any changes to the cited rules. Follow the [milestone instructions](docs/phase3/DATA.md#public-milestones) for updates. No change of status automatically enables commerce.
+
+## The case for harvesting
+
+The [v1.1.0 review notes](docs/v1.1/README.md) cover the Hanford survey chart, conservation narrative, upstream map and Food Safety & Quality page. See [scientific sources and calculations](docs/v1.1/SOURCES.md) before changing a figure. The [catalog](docs/phase4/PRODUCTS.md) and [identification guide](docs/phase3/SOURCES.md) use credited photographs. Purchasing remains disabled.
 
 ## Operating the site
 
@@ -29,7 +43,7 @@ Open the [local preview](http://127.0.0.1:8000/aegirs-net/). Leave `SITE_URL` un
 ## Remaining operational decisions
 
 - **Contact.** The public business inbox is unset. Inquiry drafts can be copied locally. Configure only a verified role address and test delivery before announcing it.
-- **Evidence and photography.** The founder’s observations are informal. Publish standardized measurements and milestones only after verification. Replace labeled AI illustrations with rights-cleared, stripped photographs as they become available. The species guide uses separately credited reference photos.
+- **Evidence and photography.** The founder’s observations are informal. Publish standardized measurements and milestones only after verification. The remaining AI illustration is the labeled river landscape. Use credited photographs for all specimens and products. The [crawfish emblem](docs/EDITING.md#logo-and-site-artwork) is for branding only.
 - **Review.** Recheck agency guidance and source links when information changes. Check new layouts on physical phones and with screen readers. Some external publishers restrict automated link checks.
 - **Commercial launch.** The [separate checklist](docs/phase6/LAUNCH.md) covers permissions, product validation, specifications, pricing, fulfillment and a hosting migration before any transactions. No domain or paid account is required for this release.
 

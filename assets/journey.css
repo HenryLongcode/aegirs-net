@@ -1,0 +1,237 @@
+/* Field reports share the standard article width below the regulatory feature. */
+.reports {
+  max-width: 1120px;
+  padding-bottom: 64px;
+}
+.reports > #timeline ~ * {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.reports .guide-tabs {
+  margin: 0 0 clamp(32px, 4vw, 60px);
+  font-size: 18px;
+}
+.reports :is(section, #latest-milestone, #updates) {
+  scroll-margin-top: 26px;
+}
+#timeline {
+  font-size: clamp(18px, 1.43vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
+  --rule: 1px solid #0a302f40;
+  --space: clamp(32px, 4vw, 60px);
+}
+#timeline p {
+  margin: 12px 0;
+}
+#timeline small {
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.13em;
+}
+#timeline h2 {
+  font-size: clamp(46px, 5.25vw, 74px);
+  margin: 16px 0 24px;
+  line-height: 0.97;
+}
+#timeline h2 span {
+  color: var(--rust);
+}
+#timeline h3 {
+  margin: 12px 0 20px;
+  font-size: clamp(36px, 3.4vw, 48px);
+  text-wrap: balance;
+}
+#timeline h4 {
+  font:
+    800 clamp(23px, 2vw, 28px)/1.1 Barlow,
+    sans-serif;
+  margin: 6px 0;
+  text-transform: uppercase;
+}
+.journey-lead,
+.journey-record,
+.journey-close {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 6%;
+}
+.journey-lead {
+  align-items: center;
+}
+#timeline .observation-limit,
+#timeline .journey-photo p {
+  color: #425c55;
+  font-size: 16px;
+  line-height: 1.45;
+}
+#timeline .journey-photo p {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+.journey-photo img {
+  margin-top: 0;
+  aspect-ratio: auto;
+}
+#timeline .more {
+  margin-top: 8px;
+}
+.status-link {
+  font-size: 16px;
+  padding-top: 8px;
+  color: #425c55;
+}
+#timeline .status-link a {
+  margin: 0;
+}
+#timeline .journey-name {
+  font-size: 17px;
+  color: #345551;
+  margin-top: 24px;
+  padding-left: 20px;
+  border-left: 3px solid var(--rust);
+}
+.journey-record,
+.framework,
+.journey-close {
+  padding-top: var(--space);
+  margin-top: var(--space);
+  border-top: var(--rule);
+}
+.journey-record {
+  grid-template-columns: 1.4fr 1fr;
+}
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+  font-size: 18px;
+}
+.timeline li {
+  position: relative;
+  padding: 0 0 24px 30px;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  inset: 6px auto auto 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--rust);
+  border-radius: 50%;
+}
+.timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 21px auto -5px 6px;
+  width: 2px;
+  background: #a03e1f52;
+}
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+.timeline li:last-child::before {
+  background: var(--rust);
+  box-shadow: 0 0 0 5px #a03e1f21;
+}
+.event-date,
+.rule-pair strong {
+  color: var(--rust);
+  font-weight: 750;
+  font-size: 16px;
+}
+#timeline li p {
+  margin: 6px 0;
+}
+.timeline a {
+  font-size: 15px;
+  font-weight: 650;
+}
+.petition-process {
+  padding: clamp(24px, 2.8vw, 40px);
+  background: var(--green);
+  color: var(--paper);
+  font-size: 18px;
+}
+.petition-process small,
+.petition-process .sources a {
+  color: var(--orange);
+}
+#timeline .permission {
+  border-top: 1px solid #faf7ee55;
+  padding-top: 20px;
+  margin: 22px 0 0;
+  font-weight: 650;
+}
+.framework > p {
+  max-width: 72ch;
+}
+.rule-pair {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr;
+  gap: 4%;
+  padding: 26px 0;
+  border-top: var(--rule);
+  font-size: 18px;
+}
+.rule-pair:first-of-type {
+  margin-top: 30px;
+}
+.rule-pair:last-of-type {
+  padding-bottom: 0;
+}
+.rule-pair strong {
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+.rule-pair div + div strong {
+  color: #21685e;
+}
+#timeline .rule-pair p {
+  margin: 6px 0 0;
+}
+.journey-close {
+  padding: clamp(24px, 3vw, 44px);
+  background: #eeede1;
+  font-size: 18px;
+}
+.reports #monitoring {
+  margin-block: 60px;
+}
+@media (max-width: 1050px) {
+  .rule-pair {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 10px;
+  }
+  .rule-pair h4 {
+    grid-column: 1 / -1;
+  }
+  .journey-record {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+@media (max-width: 800px) {
+  .journey-lead,
+  .journey-record,
+  .journey-close,
+  .rule-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  #timeline h2 {
+    font-size: clamp(40px, 10vw, 60px);
+    text-wrap: wrap;
+  }
+  #timeline small {
+    font-size: 11px;
+  }
+  .rule-pair {
+    gap: 12px;
+  }
+  .reports .guide-tabs {
+    font-size: 16px;
+    gap: 14px;
+  }
+}

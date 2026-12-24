@@ -27,7 +27,7 @@ Edit the copies of the [seven templates](../../tools/templates) in the batch fol
 | research.csv | Cite a published source, methods, coverage and limitations. Missing publication, sampling, effort or counts may be blank. Use YYYY, YYYY-MM, a full date or a year range for sampled. Separate taxa and waters with `|`. Follow the [register](../phase5/README.md) for evidence categories and [existing IDs and taxon codes](../../data/research.json). New references stay off the map pending geographic review. |
 | photos.csv | One row per photo slot or gallery key. Follow the steps below. |
 | products.csv | Existing [product slug](../../data/products.json), date and public development note. One note per product per date. This cannot change availability or price. Use the [catalog guide](../phase4/PRODUCTS.md) for specification edits. |
-| timeline.csv | Date, type, agency, summary, public HTTPS source and verified = YES. Types are Petition submission, Acknowledgment, Agency decision or Rule change. Confirm scope and effective dates. Keep agency mail private. |
+| timeline.csv | Date, type, agency, summary, public HTTPS source and verified = YES. Types are Petition submission, Acknowledgment, Agency decision or Rule change. Confirm scope and effective dates. Keep agency mail private. See [date precision and status checks](../phase3/DATA.md#public-milestones). |
 
 Imports append records. Correct an existing item directly in its JSON file on the review branch. Preserve report slugs so old links still work. Reports sort newest first, with file order breaking ties. Historical observations stay in observations.json. Follow the [sampling rules](../phase3/DATA.md) for catch rates. Never use a casual account as a standardized sample.
 
@@ -35,8 +35,8 @@ Imports append records. Correct an existing item directly in its JSON file on th
 
 Use an original photograph cleared for public commercial use. Review the background for faces, paperwork, boat numbers, precise locations and identifiable landmarks. Obtain permission privately. Place the approved JPEG, PNG or WebP in the external batch folder and put only its filename in original. Supply descriptive alt text, caption, public credit, license and species. Use “Unidentified” or “Not applicable” where appropriate. Leave date or HTTPS source empty if unavailable. Keep original permissions and specimen determinations privately.
 
-- Use `banner` for a wide landscape, `river` for Our Story or `virile` for the home illustration. Other slots are signal, traps, catch, fieldwork and processing. Confirm Faxonius virilis or Pacifastacus leniusculus before using the corresponding species slot. The separately licensed identification guide stays unchanged.
-- Use `product-` followed by an existing slug for a genuine product image. Keep development status visible. Use a fresh descriptive key for each gallery image and list it in the report. For an occupied slot, explicitly retire the old entry by setting it to null on the branch before importing a replacement. Keep any photo still used by another report.
+- Use `banner` for a wide landscape, `river` for Our Story or `virile` for a reviewed virile photograph in the homepage observation section. Other slots are signal, traps, catch, fieldwork and processing. Confirm Faxonius virilis or Pacifastacus leniusculus before using the corresponding species slot. The separately licensed identification guide stays unchanged.
+- Use `product-live-crayfish` for a verified photograph of whole virile crayfish. The default reference image is from USFWS. Keep development status visible. Use a fresh descriptive key for each gallery image and list it in the report. For an occupied slot, explicitly retire the old entry by setting it to null on the branch before importing a replacement. Keep any photo still used by another report.
 - Chromium applies orientation, resizes to at most 1600 pixels on the long edge and writes only a compressed WebP pixel frame under 600 KB. Inspect the resulting crop, caption, contrast and details on both screen sizes. Metadata removal cannot hide information visible in the scene. Never replace the bundled AI files in place.
 
 ## 3. Review locally
@@ -49,9 +49,11 @@ Inspect the proposed JSON and stripped photos in the printed external review fol
 
 Run `npm test`, then `npm start`. Open the [local site](http://127.0.0.1:8000/aegirs-net/). Check the affected pages, citations, mobile menu, inaccessible or outdated links, captions and unavailable product labels. Stop with Ctrl+C before running tests again.
 
-For contact, set `email` in [business.json](../../data/business.json) only to a verified public role inbox. Seafood and bait topics can override it in [inquiries.json](../../data/inquiries.json). Scientific, field and general messages use the default. Empty addresses leave copy-only drafts. Verify recipient and subject in your mail app without sending. Never put passwords or personal addresses in Git.
+For contact, set `email` in [business.json](../../data/business.json) only to a verified public role inbox. The seafood topic can override it in [inquiries.json](../../data/inquiries.json). Scientific, field and general messages use the default. Empty addresses leave copy-only drafts. Verify recipient and subject in your mail app without sending. Never put passwords or personal addresses in Git.
 
 ## 4. Publish and verify
+
+Before any release, compare the current [petition register](https://wdfw.wa.gov/about/regulations/petitions), [archive](https://wdfw.wa.gov/about/regulations/archived-petitions) and [rulemaking docket](https://wdfw.wa.gov/about/regulations/development) with the latest owner-approved account. Follow the [review notes](../journey/README.md) if a date, decision or rule has changed.
 
 Check `git status --short`. Stage each reviewed JSON file and generated photo by exact path with `git add --`. Avoid blanket staging. Run `npm run check` for routine content changes. It rejects unexpected staged files and checks the build. Inspect `git diff --cached`, including every filename and the commit identity. Use a public-safe name and GitHub no-reply address. A draft PR is also public.
 

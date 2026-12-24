@@ -24,7 +24,12 @@ Keep lost or damaged traps and their catches out of both the denominator and num
 
 ## Public milestones
 
-Add objects to data/timeline.json after verifying an event against a public agency record. Use date (YYYY-MM-DD of the event), type, agency, summary, source (public HTTPS URL) and verified (boolean true). Supported types are Petition submission, Acknowledgment, Agency decision and Rule change. Clarify the affected activity, scope and effective date when relevant. Use one entry per date, type, agency and source. Record denials as decisions too. Keep private correspondence outside the repository. Receipt alone establishes no authority to operate.
+[data/timeline.json](../../data/timeline.json) powers the single chronological timeline in Field Reports. The homepage status, Field Reports lead link and last marker follow the latest record. Check each after a change. File order breaks ties. Keep the same public anchor at `/reports/#timeline`.
+
+- For a new public agency event, use the existing `timeline.csv` import with event date (YYYY-MM-DD), type, agency, a brief public summary, the public HTTPS source, `verified=YES` and `release=PUBLIC`. Supported types are Petition submission, Acknowledgment, Agency decision and Rule change. Cite the public agency register or decision. Keep signed petitions and correspondence out of Git.
+- For receipt without a known acknowledgment date, use the existing `Acknowledgment` object with `asOf` and `status` instead of `date`. This dates the status check only. Update the date, plain-language status, summary and source together after verifying them. Never substitute the filing date for the date of the reply.
+- The three company history entries come from the owner's approved summary. Use `source` equal to `Company history` and `verified` equal to true only for Business concept, Development paused and Agency discussions. Use YYYY or YYYY-MM and an optional later `through` month. Do not convert year-only records to January 1.
+- For a decision, append a dated record and keep earlier statements in the past tense. Specify what the agency decided, including a denial. Record any later rule and effective date separately. Check the [regulatory review notes](../journey/README.md) before publishing.
 
 ## Editorial review
 
