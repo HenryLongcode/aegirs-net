@@ -1,6 +1,6 @@
 # Editing the product catalog
 
-The public catalog focuses on whole live virile crayfish for seafood buyers. The [catalog data](../../data/products.json) controls the homepage, catalog, details and buyer links. [Build checks](../../catalog.mjs) keep the catalog limited to `live-crayfish` and the `seafood` inquiry path. The earlier retail concepts and their illustrations have been retired.
+The public catalog focuses on whole live virile crayfish for seafood buyers. The [catalog data](../../data/products.json) controls the catalog, product details and wholesale status. [Build checks](../../catalog.mjs) keep the catalog limited to `live-crayfish` and the `seafood` inquiry path. The earlier retail concepts and their illustrations have been retired.
 
 ## Update the proposal
 
@@ -32,6 +32,8 @@ Use the [owner photo workflow](../phase6/HANDBOOK.md) and the `product-live-cray
 The default `reference` image is [Sam Stukel’s USFWS photograph](../phase3/SOURCES.md) of a virile crayfish. Preserve the reference label. It cannot establish stock, grade, origin or harvest. The native signal crayfish appears only in educational contexts.
 
 ## Wholesale inquiries
+
+The [wholesale page](../../catalog.mjs) uses 50–500 lb per week as a planning range for potential buyer demand. Keep it separate from inventory, order limits and harvest estimates. Leave the product’s order quantities, pricing, schedule and delivery restrictions unset until verified. Confirm that any edits preserve the unavailable label and the copy-only draft when no role inbox is configured.
 
 Edit the seafood label, topic, text and prompt in [data/inquiries.json](../../data/inquiries.json). The wholesale page links to a local draft with this topic preselected.
 

@@ -6,7 +6,7 @@ const labels = {
 };
 const stages = ["Proposed", "In development", "Research concept", "On hold"];
 export const warning =
-  "Live crayfish are unavailable. Wholesale supply is subject to regulatory approval. We accept no orders, deposits, reservations, purchase commitments or live transport requests.";
+  "Wholesale supply is subject to regulatory approval. We accept no orders, reservations, deposits, purchase commitments or live transport requests.";
 function required(value) {
   assert(typeof value === "string" && value.trim(), "Missing catalog text");
 }
@@ -160,27 +160,47 @@ export function catalog(
   const feature = `<article class="offering">${media(live.media)}
  <div>${status(live)}<h2>${esc(live.name)}</h2><p class="taxon"><a href="${base}identification/virile/">${esc(live.species)}</a></p>
  <p>${esc(live.summary)}</p>
- <div class="actions"><a class="btn arrow" href="${url(live)}">View specifications</a>${link("wholesale", "Wholesale inquiries")}</div>
+ <div class="actions"><a class="btn arrow" href="${url(live)}">View specifications</a>${link("wholesale", "Wholesale seafood")}</div>
  </div></article>`;
-  const strip = `<section class="wrap range"><small>Seafood wholesale</small>
- ${feature}<p class="notice">${warning}</p></section>`;
+  const audience = `<div class="audience">
+    <p><strong>Buying for home?</strong> We don’t sell directly to consumers.</p>
+    <p><strong>Looking for fishing bait?</strong> We offer no live or processed bait. <a href="${base}reports/#bait-rules">Read the bait rules</a>.</p>
+  </div>`;
   const pages = {
     products: [
-      "Wholesale live crayfish",
+      "Live Crawfish",
       `Explore proposed wholesale supply of live virile crayfish from ${name}. No orders are being accepted.`,
-      `<section class="wrap range catalog"><small>Seafood wholesale</small><h1>Product catalog</h1>
- ${feature}<p class="notice">${warning}</p></section>`,
+      `<section class="wrap range catalog"><small>Lake Wallula · Washington</small><h1>Wholesale catalog</h1>
+ ${feature}<p class="notice">${warning}</p>${audience}</section>`,
     ],
     wholesale: [
-      "Wholesale",
-      "Wholesale inquiries about live virile crayfish for restaurants, distributors and specialty seafood retailers.",
-      `<section class="guide-head"><div class="wrap"><small>Live crayfish</small><h1>Wholesale partnerships</h1>
- <p>Help shape our proposed wholesale program for live virile crayfish from the Columbia River basin.</p></div></section>
- <div class="wrap"><p class="notice">${warning}</p>
- <section class="partner"><div><small>${esc(market.topic)}</small><h2>${esc(market.label)}</h2><p>${esc(market.text)}</p>${inquiry(live.market, "Prepare a seafood inquiry")}</div>
- <div class="related">${media(live.media)}<a class="more" href="${url(live)}">Live crayfish specifications</a></div></section>
+      "Wholesale Seafood",
+      "Proposed live crawfish supply for restaurants and seafood businesses in the Columbia River basin. Planning only. No orders or reservations.",
+      `<section class="seafood"><div class="wrap split">
+ <div><small>Lake Wallula · Washington</small><h1>Wholesale seafood</h1>
+ <p>We propose harvesting whole live virile crayfish from the Columbia River for ${esc(market.label.toLowerCase())}.</p>
+ ${status(live)}
+ <div class="actions"><a class="btn arrow" href="${base}wholesale/#weekly-demand">Weekly planning</a><a href="${url(live)}">Specifications</a></div></div>
+ ${media(live.media)}
+ </div></section>
+ <div class="wrap">
+ <p class="notice">${warning}</p>
+ <section class="planning" id="weekly-demand" aria-labelledby="planning-title">
+ <div><small>Buyer planning only</small><h2 id="planning-title">50–500 lb <span>per week</span></h2>
+ <p>We’re using this range to plan for the weekly needs of restaurants and seafood buyers. We can’t guarantee supply. Prices, minimums and delivery schedules remain undecided.</p>
+ <p>Even with permission to fish, catches could vary by season and decline as removal continues. We won’t stock or farm crayfish to meet demand.</p>
+ <a class="more" href="${base}reports/#timeline">Our regulatory journey</a></div>
+ <div><h2>What your kitchen needs</h2>
+ <dl>
+ <dt>Volume and timing</dt><dd>How many pounds would you use in a typical week? Could you adjust the menu after a smaller catch?</dd>
+ <dt>Size and condition</dt><dd>${esc(market.text)}</dd>
+ <dt>Receiving and traceability</dt><dd>When can your team receive a delivery? Which harvest, lot and handling records would you need?</dd>
+ </dl>
+ ${inquiry(live.market, "Draft a seafood inquiry")}
+ ${market.email || email ? "" : "<p class='draft-note'>Copy your notes for later. We don’t have a public inbox yet.</p>"}
+ </div></section>
  ${photo(photos.processing)}
- <div class="trade"><h2>Supply and stewardship</h2><p>We would source only from authorized removal of invasive virile crayfish. We won’t cultivate them to meet demand or promise steady volumes. Monitoring native crayfish would remain part of any supply plan.</p>${link("science", "Our approach")} ${link("food-safety", "Food safety & quality")}</div></div>`,
+ <div class="trade">${link("food-safety", "Food safety & quality")}${link("fishery", "Proposed harvest methods")}</div></div>`,
     ],
   };
   for (const p of products) {
@@ -209,7 +229,7 @@ export function catalog(
    .join("")}</dl>
  <h3>Still to determine</h3><ul class="pending">${pending.map((k) => `<li>${esc(k)}</li>`).join("")}</ul></section>
  <aside><small>Before any sale</small><h2>Regulatory prerequisites</h2>
- <p>We need to verify the applicable permissions for the following activities. No authorization is claimed.</p><p><b>${esc(p.regulatory.prerequisites)}.</b></p>${link("reports", "Regulatory updates")}${p.market === "seafood" ? `<p>${link("food-safety", "Food safety & quality")}</p>` : ""}
+ <p>We need to verify the applicable permissions for the following activities. No authorization is claimed.</p><p><b>${esc(p.regulatory.prerequisites)}.</b></p><a class="more" href="${base}reports/#timeline">Our regulatory journey</a>${p.market === "seafood" ? `<p>${link("food-safety", "Food safety & quality")}</p>` : ""}
  <hr><h2>Trade feedback</h2><p>${esc(p.question)}</p>${inquiry(p.market, "Prepare an inquiry")}</aside></div>
  ${
    p.updates?.length
@@ -220,7 +240,7 @@ export function catalog(
      : ""
  }
  ${p.packaging ? media(p.packaging) : ""}
- <div class="trade">${link("wholesale", "Wholesale partnerships")}</div></div>`,
+ <div class="trade">${link("wholesale", "Wholesale seafood")}</div></div>`,
     ];
   }
   const options = Object.entries(markets)
@@ -229,5 +249,5 @@ export function catalog(
         `<option value="${k}" data-prompt="${esc(m.prompt)}" data-email="${esc(m.email || "")}">${esc(m.topic)}</option>`,
     )
     .join("");
-  return { pages, strip, options };
+  return { pages, options };
 }

@@ -118,7 +118,7 @@ footer .brand b {
   color: var(--orange);
 }
 nav {
-  gap: clamp(15px, 9vw - 103px, 24px);
+  gap: clamp(22px, 2.5vw, 40px);
   font-size: 17px;
   font-weight: 650;
 }
@@ -178,7 +178,7 @@ button {
     #102f37;
 }
 .hero .wrap {
-  min-height: clamp(585px, 45vw, 730px);
+  min-height: clamp(550px, 42vw, 680px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -205,7 +205,7 @@ small:before {
   background: currentColor;
 }
 .hero small,
-.dark small {
+.seafood small {
   color: #ffac72;
 }
 h1 span {
@@ -291,15 +291,52 @@ figcaption,
 .photo {
   margin: 24px 0;
 }
-.partners {
-  border-left: 1px solid #e1b99080;
-  padding: 16px 0 16px 12%;
+/* The status line and Field Reports share a dated milestone. */
+.hero .availability {
+  font-weight: 700;
+  font-size: clamp(16px, 1.24vw, 19px);
+  margin-top: 14px;
 }
-.partners h3 {
-  margin-top: 0;
+.journey-band, .seafood {
+  color: var(--paper);
+  background: var(--green);
 }
-.split,
-.grid {
+.journey-band .wrap, .last-update {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+.journey-band .wrap {
+  justify-content: space-between;
+  padding: 22px 0;
+}
+.journey-band .more {
+  color: var(--orange);
+}
+.last-update {
+  text-decoration: none;
+  font-size: 17px;
+}
+.last-update strong::before {
+  content: "";
+  display: inline-block;
+  width: .5em;
+  height: .5em;
+  border-radius: 50%;
+  background: var(--orange);
+  margin: 0 .6em .1em 0;
+}
+.last-update span {
+  color: #c4d2c9;
+}
+.last-update:hover strong {
+  text-decoration: underline;
+}
+.mission .actions, .catch-story .actions {
+  margin-top: 24px;
+}
+.split {
   display: grid;
   gap: 6%;
   align-items: center;
@@ -348,24 +385,8 @@ p {
   padding: 5px 0;
   letter-spacing: 1px;
 }
-.dark,
 footer {
-  background: #103438;
   color: var(--paper);
-}
-.dark .more,
-footer .more {
-  color: #ffb589;
-}
-.grid {
-  grid-template-columns: repeat(3, 1fr);
-  align-items: start;
-  gap: 38px;
-  margin-bottom: 28px;
-}
-.grid article {
-  border-top: 2px solid;
-  padding: 25px 0;
 }
 article img {
   max-width: 100%;
@@ -510,10 +531,6 @@ footer {
   nav a:last-child {
     margin-top: 6px;
   }
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
   .hero {
     background-position: 60% center;
   }
@@ -525,11 +542,6 @@ footer {
   }
   h1 {
     font-size: 8.7vw;
-  }
-  .partners {
-    border-left: 0;
-    border-top: 1px solid #e1b99080;
-    padding: 36px 0 0;
   }
   .hero {
     background-image:
@@ -561,7 +573,27 @@ footer {
   }
   .foot-links {
     display: grid;
-    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 12px 16px;
+  }
+  .foot-links a:last-child {
+    grid-column: 1 / -1;
+  }
+  .last-update {
+    display: block;
+    font-size: 16px;
+  }
+  .last-update span {
+    display: block;
+    padding-left: 1.1em;
+  }
+  .hero:not(.inner) h1 {
+    font-size: 11.45vw;
+  }
+  .hero:not(.inner) .btn {
+    flex: auto;
+    white-space: nowrap;
   }
   .hero {
     background-position: 69% center;
@@ -570,7 +602,7 @@ footer {
       var(--banner, url(river.webp));
   }
   .hero .wrap {
-    min-height: 625px;
+    min-height: 565px;
     justify-content: flex-end;
     padding: 125px 0 80px;
   }
@@ -758,6 +790,7 @@ footer {
 }
 .species-pair h2 a {
   display: inline-flex;
+  padding-right: .12em; /* Allow for the rotated arrow. */
   gap: .35em;
   align-items: center;
   text-decoration: none;
@@ -1054,7 +1087,6 @@ th {
   margin: 15px 0 0;
 }
 .offering,
-.partner,
 .lead,
 .details {
   display: grid;
@@ -1110,8 +1142,7 @@ th {
   margin: 28px 0;
   font-weight: 600;
 }
-.details h2,
-.partner h2 {
+.details h2 {
   font-size: clamp(36px, 3.4vw, 55px);
   margin: 12px 0;
 }
@@ -1139,14 +1170,88 @@ th {
 .trade p {
   margin: 0;
 }
-.partner {
-  padding: 44px 0;
-  align-items: center;
-  gap: 6%;
-  border-top: 1px solid #10383155;
+/* Wholesale seafood */
+.seafood .split {
+  padding: clamp(30px, 4vw, 64px) 0;
 }
-.related .more {
-  margin-top: 18px;
+.seafood h1 {
+  font-size: clamp(44px, 5.2vw, 86px);
+  text-wrap: balance;
+}
+.seafood p {
+  max-width: 44ch;
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+.seafood .stage span {
+  color: var(--orange);
+}
+.seafood .stage strong {
+  color: var(--green);
+  background: var(--paper);
+}
+.seafood .actions {
+  margin-top: 30px;
+  column-gap: 20px;
+  font-weight: 650;
+}
+.seafood .product-art img {
+  border: 0;
+}
+.planning, .audience {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 8%;
+}
+.audience p {
+  margin: 0;
+}
+.audience strong {
+  display: block;
+}
+.planning {
+  padding: clamp(22px, 3vw, 46px) 0 50px;
+}
+.planning h2 {
+  font-size: clamp(34px, 3vw, 46px);
+  margin: 0 0 22px;
+}
+#planning-title {
+  font-size: clamp(56px, 6.4vw, 98px);
+  margin: 18px 0 24px;
+}
+#planning-title span {
+  display: block;
+  font-size: .52em;
+  color: var(--rust);
+}
+.planning dt {
+  border-top: 1px solid #10383155;
+  font-weight: 750;
+  padding-top: 14px;
+}
+.planning dd {
+  margin: 3px 0 16px;
+}
+.draft-note {
+  font-size: 16px;
+  margin: 10px 0 0;
+}
+@media (max-width: 800px) {
+  .audience, .planning {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .planning {
+    padding: 16px 0 32px;
+    gap: 42px;
+  }
+  .seafood .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .seafood .product-art {
+    max-width: 480px;
+  }
 }
 .detail .back {
   font-weight: 700;
@@ -1236,7 +1341,6 @@ th {
     padding: 24px;
   }
   .offering,
-  .partner,
   .lead,
   .details {
     gap: 25px;
@@ -1251,7 +1355,6 @@ th {
     padding: 34px 0;
   }
   .offering,
-  .partner,
   .lead,
   .details {
     grid-template-columns: 1fr;
@@ -1263,9 +1366,6 @@ th {
   }
   .offering .actions {
     margin-top: 20px;
-  }
-  .partner {
-    padding: 32px 0;
   }
   .details dl div {
     font-size: 16px;
@@ -1286,7 +1386,6 @@ th {
 }
 
 @media (max-width: 370px) {
-  .partner h2,
   .details aside h2 {
     font-size: 30px;
   }

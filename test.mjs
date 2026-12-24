@@ -9,6 +9,7 @@ import { cpue, evidence } from "./evidence.mjs";
 const records = (key) =>
   JSON.parse(readFileSync("data/" + key + ".json", "utf8")).length;
 const business = JSON.parse(readFileSync("data/business.json"));
+assert.equal(business.name, "Columbia Basin Crawfish Company");
 const products = JSON.parse(readFileSync("data/products.json"));
 const markets = JSON.parse(readFileSync("data/inquiries.json"));
 const routes = products.map((p) => "products/" + p.slug + "/");
@@ -132,6 +133,15 @@ try {
         await page.getAttribute("meta[property='og:site_name']", "content"),
         business.name,
       );
+      for (const selector of [
+        "meta[name=description]",
+        "meta[property='og:description']",
+      ]) {
+        const description = await page.getAttribute(selector, "content");
+        assert(description);
+        assert.doesNotMatch(description, /aegir['’]s net/i);
+      }
+      assert.doesNotMatch(title, /aegir['’]s net/i);
       if (route === "story/") {
         assert.match(
           await page.innerText("main"),
@@ -205,6 +215,10 @@ try {
         assert.equal(await page.locator("main .hero, main .art").count(), 0);
         assert.equal(
           await page.locator("#nav [aria-current]").getAttribute("href"),
+          "/aegirs-net/research/",
+        );
+        assert.equal(
+          await page.getAttribute("footer a[href$='/identification/']", "href"),
           "/aegirs-net/identification/",
         );
         const jump = page.locator(".guide-tabs .jump");
@@ -233,7 +247,36 @@ try {
       if (!route) {
         assert.equal(
           await page.locator("h1").textContent(),
-          "A proposed fishery at Lake Wallula.",
+          "Live crawfish for restaurants.",
+        );
+        assert.match(
+          await page.textContent(".availability"),
+          /not accepting orders/,
+        );
+        assert.equal(
+          await page.getAttribute(".buttons a:first-child", "href"),
+          "/aegirs-net/wholesale/",
+        );
+        assert.equal(
+          await page.getAttribute(".journey-band .more", "href"),
+          "/aegirs-net/reports/#timeline",
+        );
+        const newest = milestones
+          .toSorted((a, b) =>
+            (a.date ?? a.asOf).localeCompare(b.date ?? b.asOf),
+          )
+          .at(-1);
+        assert.equal(
+          await page.getAttribute(".last-update", "href"),
+          "/aegirs-net/reports/#latest-milestone",
+        );
+        assert.equal(
+          await page.textContent(".last-update strong"),
+          newest.status || newest.type,
+        );
+        assert.equal(
+          await page.getAttribute(".last-update time", "datetime"),
+          newest.asOf ?? newest.date,
         );
         for (const path of [
           "fishery",
@@ -242,6 +285,7 @@ try {
           "products",
           "wholesale",
           "reports",
+          "research",
         ]) {
           assert(
             await page
@@ -412,6 +456,20 @@ try {
           "Making a Fishery Possible.",
         );
         assert.equal(await journey.locator(".rule-pair").count(), 4);
+        assert.match(
+          await journey.locator("#bait-rules").textContent(),
+          /offer no bait products/,
+        );
+        // Later agency updates can supersede a dated status check.
+        if (milestones.some((e) => e.asOf === "2026-12-24")) {
+          const receipt = journey
+            .locator(".timeline li")
+            .filter({ has: page.locator('time[datetime="2026-12-24"]') });
+          assert.match(
+            await receipt.first().textContent(),
+            /January 29, 2027 is the deadline for WDFW to respond\. That date grants no approval/,
+          );
+        }
         assert.equal(await journey.locator("#latest-milestone").count(), 1);
         assert.equal(await page.locator("main .location").count(), 0);
         assert.equal(
@@ -461,6 +519,18 @@ try {
       if (route.startsWith("research/")) {
         const count = records("research") + records("occurrences");
         if (route === "research/") {
+          assert.equal(
+            await page.getAttribute('.archive a[href*="monitoring"]', "href"),
+            "/aegirs-net/reports/#monitoring",
+          );
+          assert.equal(
+            await page
+              .locator(
+                ".archive a[href$='/identification/'], .archive a[href$='/science/']",
+              )
+              .count(),
+            2,
+          );
           const visible = page.locator(".record:visible");
           assert.equal(await visible.count(), count);
           assert.equal(await page.locator(".selectors select").count(), 6);
@@ -660,7 +730,40 @@ try {
           await page.locator(".product-art img").count(),
           await page.locator(".product-art figcaption").count(),
         );
+        if (route === "wholesale/") {
+          assert.equal(await page.textContent(".stage strong"), "Unavailable");
+          assert.equal(
+            await page.textContent("#planning-title"),
+            "50–500 lb per week",
+          );
+          assert.match(
+            await page.textContent("#weekly-demand"),
+            /Buyer planning only.*can’t guarantee supply/s,
+          );
+          assert.equal(
+            await page.getAttribute(".seafood a.btn", "href"),
+            "/aegirs-net/wholesale/#weekly-demand",
+          );
+          assert.equal(
+            await page.getAttribute(".seafood a[href*='/products/']", "href"),
+            "/aegirs-net/" + routes[0],
+          );
+          assert.equal(
+            await page
+              .locator("#weekly-demand a[href$='/reports/#timeline']")
+              .count(),
+            1,
+          );
+        }
         if (route === "products/") {
+          assert.match(
+            await page.textContent(".audience"),
+            /don’t sell directly to consumers/,
+          );
+          assert.equal(
+            await page.getAttribute(".audience a", "href"),
+            "/aegirs-net/reports/#bait-rules",
+          );
           assert.equal(
             await page.getByText("Unavailable", { exact: true }).count(),
             products.length,

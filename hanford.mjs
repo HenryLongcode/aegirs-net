@@ -36,8 +36,7 @@ export function catchChart(link) {
  <div><small>Hanford survey · August 2025</small>
  <h2 id="survey-title">${total} crayfish. <span>Only ${signal} were native.</span></h2>
  <p>Crews set baited traps along the Hanford Reach of the Columbia River and above Priest Rapids Dam. More than three quarters of the catch were invasive virile crayfish.</p>
- <p>Could selling the invasive catch help pay for its removal, even if catches fall?</p>
- ${link("science", "The case for harvesting")}</div>
+ <div class="actions">${link("science", "The case for harvesting")}${link("research", "Research archive")}</div></div>
  <figure class="catch-chart"><div class="catch-plot">
  <div class="catch-legend"><span><b>${virile}</b> Virile crayfish <strong>${percentage(virile)}</strong></span><span><b>${signal}</b> Signal crayfish <strong>${percentage(signal)}</strong></span></div>
  <div class="catch-marks" aria-hidden="true">${marks}</div>

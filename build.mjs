@@ -3,7 +3,8 @@ import { safety } from "./safety.mjs";
 import { journal, validatePublic } from "./content.mjs";
 import { catalog, warning } from "./catalog.mjs";
 import { archive } from "./archive.mjs";
-import { guide, ecology, cite, signalPhoto } from "./guide.mjs";
+import { milestones } from "./journey.mjs";
+import { guide, ecology, virilePhoto } from "./guide.mjs";
 import { evidence } from "./evidence.mjs";
 import {
   readFileSync,
@@ -17,7 +18,8 @@ import {
 const read = (key) => JSON.parse(readFileSync("data/" + key + ".json", "utf8"));
 const biz = read("business"),
   products = read("products"),
-  reports = read("reports");
+  reports = read("reports"),
+  timeline = read("timeline");
 const photos = read("photos");
 validatePublic(read);
 const url = new URL(process.env.SITE_URL || biz.url);
@@ -34,14 +36,24 @@ const nav = {
   "": "Home",
   story: "Our Story",
   fishery: "The Fishery",
-  products: "Products",
+  products: "Live Crawfish",
   science: "Science",
   identification: "Field Guide",
   research: "Research",
   reports: "Field Reports",
-  wholesale: "Wholesale",
+  wholesale: "Wholesale Seafood",
   contact: "Contact",
 };
+const primary = [
+  "",
+  "products",
+  "fishery",
+  "story",
+  "research",
+  "contact",
+  "wholesale",
+];
+const resources = ["science", "identification", "reports", "research"];
 const path = (k) => base + (k ? k + "/" : "");
 const link = (k, label = nav[k], cls = "more") =>
   `<a class="${cls}" href="${path(k)}">${esc(label)}</a>`;
@@ -73,11 +85,13 @@ const trade = catalog(products, read("inquiries"), {
   email: biz.email,
 });
 const journeyLink = `<a class="more" href="${base}reports/#timeline">Making a fishery possible</a>`;
-const {
-  pages: articles,
-  log,
-  latest,
-} = journal(reports, photos, { esc, link, photo, journeyLink });
+const { pages: articles, log } = journal(reports, photos, {
+  esc,
+  link,
+  photo,
+  journeyLink,
+});
+const { latest } = milestones(timeline);
 const wdfw =
   '<a href="https://wdfw.wa.gov/fishing/basics/crayfish">Washington Department of Fish &amp; Wildlife crayfish guide</a>';
 const hero = photos.banner;
@@ -85,32 +99,31 @@ const riverCredit = hero
   ? '<span class="location">Field photograph · Credits below</span>'
   : '<span class="location">Lake Wallula · AI illustration</span>';
 const home = `<section class="hero"><div class="wrap">
-<small>Wholesale crawfish &nbsp; / &nbsp; Washington</small>
-<h1>A proposed fishery <span>at Lake Wallula.</span></h1>
-<p>${name} is exploring wholesale supply of live virile crayfish from the Columbia River. We want to test whether sales to restaurants could help pay for sustained removal of this invasive species. No crayfish are available for sale.</p>
-<div class="buttons">${link("products", "Explore Products", "btn arrow")}${link("fishery", "The Fishery", "btn outline")}</div>
+<small>Proposed fishery &nbsp; / &nbsp; Lake Wallula, WA</small>
+<h1>Live crawfish <span>for restaurants.</span></h1>
+<p>We’re developing a fishery for invasive virile crayfish on the Columbia River. Selling the catch to local kitchens could help pay for continued removal.</p>
+<p class="availability">We’re not accepting orders or reservations.</p>
+<div class="buttons">${link("wholesale", "Wholesale seafood", "btn arrow")}${link("products", "View catalog", "btn outline")}</div>
 ${riverCredit}</div></section>
-${catchChart(link)}
-${trade.strip}
+<div class="journey-band"><div class="wrap">
+<a class="more" href="${base}reports/#timeline">Our regulatory journey</a>
+${latest ? `<a class="last-update" href="${base}reports/#latest-milestone"><strong>${latest.title}</strong><span>${latest.stamp}</span></a>` : ""}
+</div></div>
 <section class="mission"><div class="wrap split"><div>
-<small>Lake Wallula · Founder observations</small><h2>What prompted the fishery</h2>
-<p>In parts of the Lake Wallula basin, our founder saw catches dominated by invasive virile crayfish (<i>Faxonius virilis</i>). In some catches, native signal crayfish were hard to find.</p>
-<p>The two species may compete for food and shelter where they overlap. To understand how native crayfish are faring, we need to look beyond individual catches. ${cite("impacts")}</p>
-${link("science", "Conservation & science")}</div>${photo(photos.virile) || signalPhoto(base)}</div></section>
-<section class="dark"><div class="wrap split"><div><small>The proposed fishery</small>
-<h2>What we would land</h2>
-<p>We’re exploring wholesale supply of whole live virile crayfish to restaurants, distributors and specialty seafood retailers. We would accept a shrinking supply if removal reduces local numbers. We won’t stock or farm virile crayfish to fill an order.</p>
-${link("story", "Our story")} &nbsp; ${link("food-safety", "Food safety & quality")}</div>
-<div class="partners"><h3>Work with us</h3><p>We’d like to hear what matters to chefs, seafood distributors and specialty seafood retailers. ${warning}</p>${link("wholesale", "Wholesale partnerships")}</div></div></section>
-<section class="wrap block"><small>Latest field report</small><h2>${esc(latest.title)}</h2>${link("reports/" + latest.slug, "Read the report")} &nbsp; ${link("reports", "All field reports")} &nbsp; ${journeyLink}</section>`;
+<small>The proposed catch</small><h2>Why virile crayfish?</h2>
+<p>In parts of Lake Wallula, our founder saw mostly invasive virile crayfish in some catches. Native signal crayfish were uncommon in those traps.</p>
+<p>Can we target the invasive crayfish while protecting native signals? We plan to track both species, record the time each trap spends in the water and count empty traps too.</p>
+<div class="actions">${link("fishery", "The fishery")}${link("story", "Our story")}${link("reports", "Field reports")}</div>
+</div>${photo(photos.virile) || virilePhoto(base)}</div></section>
+${catchChart(link)}`;
 const researchPages = archive({ read, base, esc, link, name });
 const pages = {
   ...researchPages,
   ...articles,
   ...guide(base),
   "": [
-    "Wholesale Crawfish at Lake Wallula",
-    "A proposed wholesale fishery for invasive virile crayfish at Lake Wallula in southeastern Washington. No sales or orders are available.",
+    "Live Crawfish for Restaurants at Lake Wallula",
+    "A proposed wholesale fishery for live virile crayfish at Lake Wallula in southeastern Washington. No sales or orders are available.",
     home,
   ],
   story: [
@@ -151,13 +164,7 @@ ${journeyLink}`,
   reports: [
     "Field Reports",
     "Follow the rulemaking petition, monitoring plans and field notes for our proposed Lake Wallula fishery.",
-    evidence(
-      read("samples"),
-      read("timeline"),
-      read("observations"),
-      base,
-      name,
-    ) +
+    evidence(read("samples"), timeline, read("observations"), base, name) +
       photo(photos.catch) +
       log,
   ],
@@ -218,6 +225,8 @@ for (const file of readdirSync("dist/assets"))
     rmSync("dist/assets/" + file);
 for (const file of publicFiles) cpSync("assets/" + file, "dist/assets/" + file);
 for (const [key, [title, desc, body]] of Object.entries(pages)) {
+  const section = key.split("/")[0];
+  const active = resources.includes(section) ? "research" : section;
   const isGuide = key.startsWith("identification");
   const isReports = key === "reports";
   const hasBanner =
@@ -256,15 +265,15 @@ ${key === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonic
 <meta property="og:site_name" content="${name}"><meta property="og:title" content="${title} | ${name}"><meta property="og:type" content="${articles[key] ? "article" : "website"}"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url}assets/${shareImage}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}assets/mark.svg"><link rel="stylesheet" href="${base}assets/site.css">${["", "research", "science", "food-safety"].includes(key) ? `<link rel="stylesheet" href="${base}assets/study.css">` : ""}${isReports ? `<link rel="stylesheet" href="${base}assets/journey.css">` : ""}<script defer src="${base}assets/site.js"></script>${Object.hasOwn(researchPages, key) ? `<link rel="stylesheet" href="${base}assets/archive.css">` : ""}</head>
 <body${hero ? ` style="--banner:url(${base}assets/${hero.file})"` : ""}><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar">${logo}<button aria-controls="nav" aria-expanded="false" id="menu">Menu</button>
-<nav id="nav" aria-label="Main">${Object.entries(nav)
+<nav id="nav" aria-label="Main">${primary
       .map(
-        ([k, n]) =>
-          `<a href="${path(k)}" ${k === key ? 'aria-current="page"' : k && key.startsWith(k + "/") ? 'aria-current="true"' : ""}>${esc(n)}</a>`,
+        (k) =>
+          `<a href="${path(k)}" ${k === key ? 'aria-current="page"' : k === active ? 'aria-current="true"' : ""}>${esc(nav[k])}</a>`,
       )
       .join("")}</nav></div></header>
 <main id="main">${content}</main>
 <footer><div class="wrap">
-<div class="foot-row">${logo}<div class="foot-links">${link("identification", "Crayfish identification", "foot-link")}${link("food-safety", "Food safety & quality", "foot-link")}${link("contact", "Contact", "foot-link")}</div></div>
+<div class="foot-row">${logo}<div class="foot-links" role="navigation" aria-label="Resources">${resources.map((k) => link(k, nav[k], "foot-link")).join("")}${link("food-safety", "Food safety & quality", "foot-link")}</div></div>
 <div class="foot-row"><p>${esc(biz.region)} · Proposed fishery · No products for sale.</p>${hasBanner ? `<p>${hero ? "Banner photograph · " + caption(hero) : "River banner · AI illustration"}. See agency guides for identification.</p>` : ""}</div>
 </div></footer></body></html>`,
   );

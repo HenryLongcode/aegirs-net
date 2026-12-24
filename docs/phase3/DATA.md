@@ -24,7 +24,7 @@ Keep lost or damaged traps and their catches out of both the denominator and num
 
 ## Public milestones
 
-[data/timeline.json](../../data/timeline.json) powers the single chronological timeline in Field Reports. The lead link and last marker follow the latest record. File order breaks ties. Keep the same public anchor at `/reports/#timeline`.
+[data/timeline.json](../../data/timeline.json) powers the single chronological timeline in Field Reports. The homepage status, Field Reports lead link and last marker follow the latest record. Check each after a change. File order breaks ties. Keep the same public anchor at `/reports/#timeline`.
 
 - For a new public agency event, use the existing `timeline.csv` import with event date (YYYY-MM-DD), type, agency, a brief public summary, the public HTTPS source, `verified=YES` and `release=PUBLIC`. Supported types are Petition submission, Acknowledgment, Agency decision and Rule change. Cite the public agency register or decision. Keep signed petitions and correspondence out of Git.
 - For receipt without a known acknowledgment date, use the existing `Acknowledgment` object with `asOf` and `status` instead of `date`. This dates the status check only. Update the date, plain-language status, summary and source together after verifying them. Never substitute the filing date for the date of the reply.

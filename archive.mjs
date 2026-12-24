@@ -193,7 +193,7 @@ export function archive({ read, base, esc, link, name }) {
   const description =
     "Explore crayfish surveys, museum collections and public sightings from the Hanford Reach to Lake Wallula and connected waters.";
   const research = `${head("Research archive", description)}<div class="wrap archive">
- <div class="guide-tabs"><a href="#hanford">Hanford survey</a><a href="#records">Source records</a><a href="${base}research/regulations/">Regulatory archive</a><a href="${base}reports/">Company monitoring</a></div>
+ <div class="guide-tabs" role="navigation" aria-label="Research resources"><a href="#hanford">Hanford survey</a><a href="#records">Source records</a><a href="${base}research/regulations/">Regulatory archive</a><a href="${base}reports/#monitoring">Monitoring</a><a href="${base}identification/">Field guide</a><a href="${base}science/">Science</a></div>
  ${map}
  ${surveyMap(base, true)}
  <section id="records"><small>Public evidence</small><h2>Search the archive</h2>
@@ -205,7 +205,7 @@ export function archive({ read, base, esc, link, name }) {
  <p>Evidence quality describes what a source can support. A voucher links to preserved material. A sighting records a reported detection. A field study describes its methods. Genus-only observations cannot establish species. Context references may lack any sampling event.</p><p>USGS sightings and museum lots may describe the same animals. Record totals are counts of sources. We do not sum animals, calculate catch rates or infer trends across these studies. Search also recognizes Orconectes virilis and Astacus klamathensis.</p></details>
  ${section("Research and agency sources", studies)}${section("Public occurrence records", occurrences)}
  </section>
- <div class="trade">${link("identification", "Compare species")}${link("reports", "Founder observations and monitoring")}</div></div>
+ <div class="trade">${link("reports", "Field reports")}<a class="more" href="${base}contact/?topic=research">Research inquiries</a></div></div>
  <script defer src="${base}assets/archive.js"></script>`;
   const intro =
     `Public Washington rules, filings and guidance relevant to crayfish management. These documents confer no permission on ${name}.`;

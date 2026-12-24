@@ -1,9 +1,9 @@
 {
   "seafood": {
-    "label": "Restaurants, distributors and seafood retailers",
+    "label": "Restaurants, seafood distributors and specialty retailers",
     "topic": "Seafood partnerships",
-    "text": "What size grades work for your kitchen or seafood counter? We’d like to learn how your team checks incoming live crayfish and what records you need from a supplier.",
-    "prompt": "Tell us about your kitchen or seafood business, preferred grading criteria and supplier documentation.",
+    "text": "Which sizes work on your menu or at your seafood counter? How do you check the condition of a live delivery?",
+    "prompt": "For planning only, describe typical weekly demand in pounds, seasonal changes, size preferences, receiving windows and records you need. Please omit private details and order requests.",
     "email": null
   }
 }

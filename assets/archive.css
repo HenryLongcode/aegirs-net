@@ -7,6 +7,13 @@
 .archive .guide-tabs {
   margin-bottom: 28px;
 }
+@media (max-width: 1050px) {
+  .archive .guide-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 12px;
+  }
+}
 .atlas {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -290,8 +297,8 @@
 }
 @media (max-width: 760px) {
   .archive .guide-tabs {
-    justify-content: flex-start;
-    gap: 0 20px;
+    grid-template-columns: auto 1fr;
+    justify-items: start;
   }
   .pin {
     min-width: 26px;

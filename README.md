@@ -1,14 +1,16 @@
 # Columbia Basin Crawfish Company
 
-**[Informational website v1.0.0](https://github.com/HenryLongcode/aegirs-net/tree/v1.0.0)** is the completed informational release. It includes 19 pages and a custom 404. The proposed fishery has no commercial authorization to announce. The current draft focuses exclusively on proposed wholesale live virile crayfish. None are available for sale. Purchasing, reservations, deposits and inventory services remain disabled.
+This draft presents a proposed Lake Wallula fishery for whole live virile crayfish. The [wholesale seafood page](http://127.0.0.1:8000/aegirs-net/wholesale/) uses 50–500 pounds per week to explore potential buyer demand. Harvest capacity, minimums, prices and delivery arrangements remain unconfirmed. No products are available. Orders, payments, reservations and inventory services remain disabled.
+
+The [published informational release v1.0.0](https://github.com/HenryLongcode/aegirs-net/tree/v1.0.0) includes 19 pages and a custom 404. The [rebrand review](docs/journey/README.md) covers the proposed changes and desktop and mobile previews.
 
 [Live website](https://henrylongcode.github.io/aegirs-net/) · [Owner handbook](docs/phase6/HANDBOOK.md) · [Release audit and screenshots](docs/phase6/README.md) · [Deployment history](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml)
 
 ## Public name and regulatory history
 
-Columbia Basin Crawfish Company is the public brand. The original business was registered as Aegir’s Net. Its concept dates to October 2024. The rebrand makes no claim about legal registration under the new name. Keep the existing repository slug, URL paths and historical materials intact.
+Columbia Basin Crawfish Company is the public brand. The concept dates to October 2024. We originally registered the business as Aegir’s Net and put it on hold in 2025 while seeking a regulatory change. The rebrand makes no claim about legal registration under the new name. Keep the existing repository slug, URL paths and historical materials intact.
 
-[Making a Fishery Possible](docs/journey/README.md) uses the existing Field Reports timeline. Before publishing, verify the latest WDFW status and any changes to the cited rules. Follow the [milestone instructions](docs/phase3/DATA.md#public-milestones) for updates. No change of status automatically enables commerce.
+[Making a Fishery Possible](docs/journey/README.md) uses the existing Field Reports timeline. Its latest milestone also appears on the homepage. Before publishing, verify the latest WDFW status and any changes to the cited rules. Follow the [milestone instructions](docs/phase3/DATA.md#public-milestones) for updates. No change of status automatically enables commerce.
 
 ## The case for harvesting
 

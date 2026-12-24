@@ -33,7 +33,7 @@ function plain(value) {
   return value.replaceAll("&", "&amp;");
 }
 
-function milestones(records) {
+export function milestones(records) {
   if (!records.length)
     return {
       list: '<p class="note">No verified milestones have been posted.</p>',
@@ -189,7 +189,11 @@ export function journey(records, origin, base, name) {
     <p>State law restricts possession, introduction and trade in prohibited species unless a rule, permit or department authorization allows it. A market for live crayfish would need a way to keep animals under control from the trap to the kitchen.${cite("77.135.040")}</p>
     ${comparison
       .map(
-        ([topic, law, request]) => `<div class="rule-pair"><h4>${topic}</h4>
+        ([
+          topic,
+          law,
+          request,
+        ]) => `<div class="rule-pair"${topic === "Fishing bait" ? ' id="bait-rules"' : ""}><h4>${topic}</h4>
       <div><strong>Current law</strong><p>${law}</p></div>
       <div><strong>Proposed approach</strong><p>${request}</p></div>
     </div>`,
