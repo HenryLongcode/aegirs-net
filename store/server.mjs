@@ -4,6 +4,13 @@ import { pathToFileURL } from "node:url";
 import { createStore } from "./domain.mjs";
 import { products } from "./fixtures.mjs";
 
+const { name } = JSON.parse(
+  readFileSync(new URL("../data/business.json", import.meta.url), "utf8"),
+);
+const company = name
+  .replaceAll("&", "&amp;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;");
 const files = new Map();
 for (const file of ["index.html", "app.js", "shop.css"])
   files.set(file, new URL("./web/" + file, import.meta.url));
@@ -15,6 +22,10 @@ for (const file of [
   ...products.map((p) => p.media.file),
 ])
   files.set(file, new URL("../assets/" + file, import.meta.url));
+const index = readFileSync(files.get("index.html"), "utf8").replaceAll(
+  "{{company}}",
+  () => company,
+);
 const mime = {
   html: "text/html",
   css: "text/css",
@@ -60,7 +71,7 @@ export function serve(port = 8100, base = "/aegirs-net/", secure) {
     if (req.method === "GET" && files.has(path))
       return send(
         200,
-        readFileSync(files.get(path)),
+        path === "index.html" ? index : readFileSync(files.get(path)),
         mime[path.split(".").pop()],
       );
     if (path !== "api") return send(404, { error: "Unknown path" });

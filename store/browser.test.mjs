@@ -4,6 +4,7 @@ import { once } from "node:events";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import { serve } from "./server.mjs";
+import business from "../data/business.json" with { type: "json" };
 
 for (const [base, width] of [
   ["/", 1440],
@@ -32,6 +33,12 @@ for (const [base, width] of [
       await page
         .getByRole("heading", { level: 1, name: text, exact: true })
         .waitFor();
+      assert.equal(await page.textContent(".brand span"), business.name);
+      assert.equal(
+        await page.textContent("footer span:first-child"),
+        business.name,
+      );
+      assert.ok((await page.title()).includes(business.name));
       await page.evaluate(async () => {
         await document.fonts.ready;
         await Promise.all([...document.images].map((img) => img.decode()));

@@ -120,7 +120,15 @@ h2 {
   margin: 0;
 }
 .brand {
-  gap: 12px;
+  font-size: 27px;
+  gap: 10px;
+}
+.brand span {
+  max-width: 7.5em;
+  text-wrap: balance;
+}
+.brand span::first-line {
+  letter-spacing: 0.098em;
 }
 header a,
 .card,
@@ -514,10 +522,7 @@ summary {
   font-weight: 650;
   margin-block: 12px;
 }
-@media (max-width: 950px) {
-  .wrap {
-    width: 92%;
-  }
+@media (max-width: 1150px) {
   .bar,
   nav,
   .tools {
@@ -525,8 +530,13 @@ summary {
     font-size: 16px;
   }
   .brand {
-    font-size: 28px;
+    font-size: 23px;
     gap: 8px;
+  }
+}
+@media (max-width: 950px) {
+  .wrap {
+    width: 92%;
   }
   .grid {
     gap: 14px;
@@ -550,7 +560,7 @@ summary {
     display: none;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 850px) {
   .bar {
     flex-wrap: wrap;
     gap: 0;
@@ -566,6 +576,8 @@ summary {
     padding: 12px 0 18px;
     gap: 26px;
   }
+}
+@media (max-width: 760px) {
   .notice {
     font-size: 13px;
   }
@@ -679,9 +691,6 @@ summary {
   .bag svg {
     display: none;
   }
-  .brand {
-    font-size: 23px;
-  }
   .categories a {
     padding-inline: 9px;
     font-size: 15px;
@@ -736,7 +745,25 @@ summary {
     padding-bottom: 12px;
   }
 }
-@media (max-width: 400px) {
+@media (max-width: 480px) {
+  .bar:not(:has(.reload)) .tools {
+    display: contents;
+  }
+  .bar:not(:has(.reload)) .bag {
+    margin-left: auto;
+  }
+  .bar:not(:has(.reload)) nav {
+    width: auto;
+    gap: 14px;
+  }
+  .bar:not(:has(.reload)) .tools > a:first-child {
+    order: 4;
+    margin-left: auto;
+    padding: 12px 0 18px;
+  }
+  .bar .brand {
+    font-size: clamp(18px, 5.5vw, 23px);
+  }
   .bar:has(.reload) .tools {
     order: 4;
     width: 100%;

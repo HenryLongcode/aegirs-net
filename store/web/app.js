@@ -1,5 +1,6 @@
 const $ = (s) => document.querySelector(s),
-  main = $("main");
+  main = $("main"),
+  company = $(".brand span").textContent;
 const money = (c) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
     c / 100,
@@ -368,7 +369,7 @@ function render(focus) {
               ? orders()
               : shop(["tails", "scents"].includes(hash) ? hash : "shop");
   if (p) configure(p);
-  document.title = $("h1").textContent + " · Aegir’s Net demo";
+  document.title = $("h1").textContent + " · " + company + " demo";
   if (focus) {
     ($(focus) || main).focus({ preventScroll: true });
   } else {

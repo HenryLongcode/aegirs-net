@@ -73,6 +73,7 @@ small {
 }
 .bar {
   justify-content: space-between;
+  gap: 18px;
   min-height: 88px;
   width: 91%;
 }
@@ -88,10 +89,16 @@ h3 {
 }
 .brand {
   gap: 10px;
-  font-size: 32px;
+  font-size: 27px;
   text-decoration: none;
   width: fit-content;
-  white-space: nowrap;
+}
+.brand span {
+  max-width: 7.5em;
+  text-wrap: balance;
+}
+.brand span::first-line {
+  letter-spacing: 0.098em;
 }
 nav {
   gap: clamp(12px, 1.38vw, 26px);
@@ -409,6 +416,18 @@ footer {
 footer img {
   border-radius: 50%;
 }
+@media (min-width: 1161px) and (max-width: 1320px) {
+  .brand {
+    font-size: 24px;
+  }
+  nav {
+    font-size: 15px;
+    gap: 12px;
+  }
+  nav a:last-child {
+    padding-inline: 16px;
+  }
+}
 @media (max-width: 1160px) {
   .bar {
     min-height: 76px;
@@ -469,7 +488,7 @@ footer img {
 }
 @media (max-width: 580px) {
   .brand {
-    font-size: 25px;
+    font-size: clamp(18px, 6vw, 24px);
     gap: 7px;
   }
   .brand img {
@@ -480,7 +499,8 @@ footer img {
     min-height: 68px;
   }
   #menu {
-    padding: 9px 14px;
+    padding: 9px 12px;
+    white-space: nowrap;
   }
   .hero {
     background-position: 69% center;
