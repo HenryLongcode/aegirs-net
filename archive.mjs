@@ -69,7 +69,7 @@ const period = (r) =>
       ];
 const mark = (kind, year) =>
   `<span aria-hidden="true" class="symbol ${kind} ${+year < 2010 ? "historic" : ""}"></span>`;
-export function archive({ read, base, esc, link }) {
+export function archive({ read, base, esc, link, name }) {
   const studies = read("research"),
     occurrences = read("occurrences"),
     rules = read("regulations");
@@ -199,7 +199,7 @@ export function archive({ read, base, esc, link }) {
  <div class="trade">${link("identification", "Compare species")}${link("reports", "Founder observations and monitoring")}</div></div>
  <script defer src="${base}assets/archive.js"></script>`;
   const intro =
-    "Public Washington rules, filings and guidance relevant to crayfish management. These documents confer no permission on Aegir’s Net.";
+    `Public Washington rules, filings and guidance relevant to crayfish management. These documents confer no permission on ${name}.`;
   const regulations = `${head("Regulatory archive", intro)}<div class="wrap reading block">${link("research", "Research archive")}<h2>Washington public records</h2>
  ${rules.map((r) => `<article><small>${esc(r.kind)} · ${esc(r.date || "Undated")}</small><h3>${esc(r.name)}</h3><p>${esc(r.summary)}</p><a href="${esc(r.url)}">${esc(r.citation)} ↗</a></article>`).join("")}
  <p class="notice">This selection covers Washington only. Consult the responsible agency for current requirements. No company petition outcome is inferred.</p><a class="more" href="${base}reports/#timeline">Company milestones</a></div>`;
