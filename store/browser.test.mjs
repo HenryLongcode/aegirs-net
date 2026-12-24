@@ -124,6 +124,10 @@ for (const [base, width] of [
     await at("Invoiced", null, false);
     await action("publish");
     await at("Awaiting payment", "invoice");
+    assert.equal(
+      await page.textContent(".invoice-brand"),
+      business.name + " · Test invoice",
+    );
     assert.equal(await page.textContent(".total b"), "$66.30");
     await action("ach");
     await page.getByText("ACH · PENDING").waitFor();

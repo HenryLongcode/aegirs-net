@@ -10,7 +10,8 @@ const { name } = JSON.parse(
 const company = name
   .replaceAll("&", "&amp;")
   .replaceAll("<", "&lt;")
-  .replaceAll(">", "&gt;");
+  .replaceAll(">", "&gt;")
+  .replaceAll('"', "&quot;");
 const files = new Map();
 for (const file of ["index.html", "app.js", "shop.css"])
   files.set(file, new URL("./web/" + file, import.meta.url));
@@ -22,10 +23,13 @@ for (const file of [
   ...products.filter((p) => p.media).map((p) => p.media.file),
 ])
   files.set(file, new URL("../assets/" + file, import.meta.url));
-const index = readFileSync(files.get("index.html"), "utf8").replaceAll(
-  "{{company}}",
-  () => company,
+const wordmark = company.replace(
+  / Crawfish Company$/,
+  " <b>Crawfish Company</b>",
 );
+const index = readFileSync(files.get("index.html"), "utf8")
+  .replaceAll("{{company}}", () => company)
+  .replaceAll("{{wordmark}}", () => wordmark);
 const mime = {
   html: "text/html",
   css: "text/css",

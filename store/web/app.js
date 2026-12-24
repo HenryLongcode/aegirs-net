@@ -325,6 +325,7 @@ function order(o) {
  }
  ${o.lines.map((l) => `<div class="line">${photograph(item(l.sku))}<div><b>${esc(l.name)}</b><small>${esc(l.label)} · ${l.sku}</small>${l.qty} ${l.unit} × ${money(l.cents)}</div><b>${money(l.cents * l.qty)}</b></div>`).join("")}
  <div class="row total">${r && !o.invoice ? "Quote" : "Demo"} total <b>${money(o.total)}</b></div>
+ ${o.invoice ? `<p class="invoice-brand">${esc(company)} · Test invoice</p>` : ""}
  <small>USD · Excludes tax and fees. ${o.invoice ? `${o.invoice.id} · ${o.invoice.status} · Due ${r.date}` : o.link || ""}</small>
  ${
    o.allocations

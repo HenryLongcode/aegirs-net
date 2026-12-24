@@ -4,6 +4,12 @@
 
 [Live website](https://henrylongcode.github.io/aegirs-net/) · [Owner handbook](docs/phase6/HANDBOOK.md) · [Release audit and screenshots](docs/phase6/README.md) · [Deployment history](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml)
 
+## Public name and regulatory history
+
+Columbia Basin Crawfish Company is the public brand. The original business was registered as Aegir’s Net. Its concept dates to October 2024. The rebrand makes no claim about legal registration under the new name. Keep the existing repository slug, URL paths and historical materials intact.
+
+[Making a Fishery Possible](docs/journey/README.md) uses the existing Field Reports timeline. Before publishing, verify the latest WDFW status and any changes to the cited rules. Follow the [milestone instructions](docs/phase3/DATA.md#public-milestones) for updates. No change of status automatically enables commerce.
+
 ## The case for harvesting
 
 The [v1.1.0 review notes](docs/v1.1/README.md) cover the proposed Hanford survey chart, conservation narrative, upstream map and Food Safety & Quality page. See [scientific sources and calculations](docs/v1.1/SOURCES.md) before changing a figure. The current draft adds the food safety page and retires three retail pages, leaving 17 public routes and the custom 404. The [catalog](docs/phase4/PRODUCTS.md) and [identification guide](docs/phase3/SOURCES.md) use credited photographs. Purchasing remains disabled.

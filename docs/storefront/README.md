@@ -1,5 +1,13 @@
 # Storefront review
 
+## Columbia Basin Crawfish Company
+
+The local storefront, order views and new test invoice titles use the display name in [business.json](../../data/business.json). The [invoice title](https://developer.squareup.com/reference/square/objects/Invoice) is sent on creation. A brand change does not rewrite prior invoices, change a Square seller profile, register a trade name or authorize sales. Verify the legal seller name, trade name, location and receipt details separately before any future launch.
+
+Keep the existing repository path and local credential and ledger directories intact. Changing those paths could disconnect an existing test setup. Never commit a seller profile, token, ledger or payment record.
+
+[Wholesale preview](../brand/wholesale-1440.png) · [Test invoice](../brand/test-invoice-1440.png) · [Phone preview](../brand/test-invoice-390.png). These screenshots show the local simulator with fictional account and pricing data.
+
 ## Wholesale catalog
 
 The normal local demo and private buyer view open on live crayfish. The server withholds retail listings and rejects new retail checkout requests. Existing ledger history is preserved. The original synthetic retail SKUs still exist in the test harness and Sandbox initialization for compatibility. Only the offline browser tests explicitly opt into the legacy retail screens. They use text fixtures without product art.

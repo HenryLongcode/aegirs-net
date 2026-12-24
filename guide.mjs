@@ -269,6 +269,9 @@ const rows = [
 function specimen(s, base) {
   return `<figure class="specimen"><img loading="lazy" src="${base}assets/${s.file}" alt="${s.alt}" width="${s.width}" height="${s.height}"><figcaption>${s.location}<br>${s.credit} · ${s.format || "Resized WebP"}</figcaption></figure>`;
 }
+export function virilePhoto(base) {
+  return specimen(species[0], base);
+}
 export function signalPhoto(base) {
   return specimen(species[1], base);
 }

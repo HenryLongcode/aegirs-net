@@ -9,6 +9,7 @@ import {
   squareOrder,
 } from "./square.mjs";
 import { serve } from "./server.mjs";
+import business from "../data/business.json" with { type: "json" };
 
 const lb = "DEMO-LV-M",
   pack = "DEMO-FR-08",
@@ -121,6 +122,7 @@ test("Business request, accepted quote, owner gate, draft then published invoice
   const draft = submit("approve");
   assert.equal(draft.state, "Invoiced");
   assert.equal(draft.invoice.status, "DRAFT");
+  assert.equal(draft.invoice.title, business.name + " · Test invoice");
   assert.equal(draft.invoice.primary_recipient.customer_id, "MOCK-B");
   assert.deepEqual(draft.invoice.accepted_payment_methods, {
     card: true,
