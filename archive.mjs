@@ -211,7 +211,7 @@ export function archive({ read, base, esc, link, name }) {
     `Public Washington rules, filings and guidance relevant to crayfish management. These documents confer no permission on ${name}.`;
   const regulations = `${head("Regulatory archive", intro)}<div class="wrap reading block">${link("research", "Research archive")}<h2>Washington public records</h2>
  ${rules.map((r) => `<article><small>${esc(r.kind)} · ${esc(r.date || "Undated")}</small><h3>${esc(r.name)}</h3><p>${esc(r.summary)}</p><a href="${esc(r.url)}">${esc(r.citation)} ↗</a></article>`).join("")}
- <p class="notice">This selection covers Washington only. Consult the responsible agency for current requirements. No company petition outcome is inferred.</p><a class="more" href="${base}reports/#timeline">Company milestones</a></div>`;
+ <p class="notice">This selection covers Washington only. Consult the responsible agency for current requirements. No company petition outcome is inferred.</p><a class="more" href="${base}reports/#timeline">Making a fishery possible</a></div>`;
   return {
     research: ["Research archive", description, research],
     "research/regulations": ["Regulatory archive", intro, regulations],

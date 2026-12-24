@@ -72,11 +72,12 @@ const trade = catalog(products, read("inquiries"), {
   name,
   email: biz.email,
 });
+const journeyLink = `<a class="more" href="${base}reports/#timeline">Making a fishery possible</a>`;
 const {
   pages: articles,
   log,
   latest,
-} = journal(reports, photos, { esc, link, photo });
+} = journal(reports, photos, { esc, link, photo, journeyLink });
 const wdfw =
   '<a href="https://wdfw.wa.gov/fishing/basics/crayfish">Washington Department of Fish &amp; Wildlife crayfish guide</a>';
 const hero = photos.banner;
@@ -84,9 +85,9 @@ const riverCredit = hero
   ? '<span class="location">Field photograph · Credits below</span>'
   : '<span class="location">Lake Wallula · AI illustration</span>';
 const home = `<section class="hero"><div class="wrap">
-<small>Columbia River Basin &nbsp; / &nbsp; Washington</small>
-<h1>Harvest the invasive. <span>Protect the native.</span></h1>
-<p>${name} is developing a targeted crayfish fishery in the Columbia River basin, with the goal of turning invasive virile crayfish into useful commercial products while reducing pressure on native crayfish populations.</p>
+<small>Wholesale crawfish &nbsp; / &nbsp; Washington</small>
+<h1>A proposed fishery <span>at Lake Wallula.</span></h1>
+<p>${name} is exploring wholesale supply of live virile crayfish from the Columbia River. We want to test whether sales to restaurants could help pay for sustained removal of this invasive species. No crayfish are available for sale.</p>
 <div class="buttons">${link("products", "Explore Products", "btn arrow")}${link("fishery", "The Fishery", "btn outline")}</div>
 ${riverCredit}</div></section>
 ${catchChart(link)}
@@ -101,15 +102,15 @@ ${link("science", "Conservation & science")}</div>${photo(photos.virile) || sign
 <p>We’re exploring wholesale supply of whole live virile crayfish to restaurants, distributors and specialty seafood retailers. We would accept a shrinking supply if removal reduces local numbers. We won’t stock or farm virile crayfish to fill an order.</p>
 ${link("story", "Our story")} &nbsp; ${link("food-safety", "Food safety & quality")}</div>
 <div class="partners"><h3>Work with us</h3><p>We’d like to hear what matters to chefs, seafood distributors and specialty seafood retailers. ${warning}</p>${link("wholesale", "Wholesale partnerships")}</div></div></section>
-<section class="wrap block"><small>Latest field report</small><h2>${esc(latest.title)}</h2>${link("reports/" + latest.slug, "Read the report")} &nbsp; ${link("reports", "All field reports")}</section>`;
+<section class="wrap block"><small>Latest field report</small><h2>${esc(latest.title)}</h2>${link("reports/" + latest.slug, "Read the report")} &nbsp; ${link("reports", "All field reports")} &nbsp; ${journeyLink}</section>`;
 const researchPages = archive({ read, base, esc, link, name });
 const pages = {
   ...researchPages,
   ...articles,
   ...guide(base),
   "": [
-    "Columbia River Crayfish",
-    "A proposed invasive crayfish fishery at Lake Wallula in southeastern Washington.",
+    "Wholesale Crawfish at Lake Wallula",
+    "A proposed wholesale fishery for invasive virile crayfish at Lake Wallula in southeastern Washington. No sales or orders are available.",
     home,
   ],
   story: [
@@ -125,8 +126,10 @@ ${photo(photos.river)}
 <p>If fewer virile crayfish turn up in a trap, we still need to ask what happened to the native signals. That’s why our proposed monitoring includes both species.</p>
 <h2>An incentive to keep pulling traps</h2>
 <p>Pulling, sorting and checking traps takes time. ${name} began with the idea that a market for the invasive catch could help pay for that work. We’re exploring whether restaurants and seafood businesses could help support targeted removal by buying whole live virile crayfish.</p>
-<p>Regulatory barriers currently prevent us from putting the full business model into practice. Any wholesale supply would depend on the applicable approvals for harvest, handling, live transport and sales. We’ll share verified developments in our field reports.</p>
-${link("reports", "Follow our progress")}`,
+<h2>From Aegir’s Net to ${name}</h2>
+<p>The idea took shape in October 2024. We originally registered the business as Aegir’s Net. In 2025 we put the business on hold while seeking a change in how Washington regulates virile crayfish.</p>
+<p>We later adopted ${name} as our public brand. The proposed fishery still depends on permission to harvest, handle, move and sell the catch.</p>
+${journeyLink}`,
   ],
   fishery: [
     "The Fishery",
@@ -136,7 +139,7 @@ ${link("reports", "Follow our progress")}`,
  ${photo(photos.traps)}
  <h2>At the trap</h2><p>If authorized, we plan to use marked, retrievable baited pots. Each lift would get its own record, including empty traps, unintended catches and damaged gear. We would check species before counting any animal toward the target catch.</p>
  ${photo(photos.fieldwork)}
- <h2>When identification is uncertain</h2><p>${link("identification", "Compare crayfish species")}</p><p>Keep uncertain sightings separate in the log and seek expert review of photographs. Never move live crayfish between waters. Consult the ${wdfw} for identification resources and current rules. Recreational guidance does not authorize commercial activity.</p>${link("reports", "See field reports")}`,
+ <h2>When identification is uncertain</h2><p>${link("identification", "Compare crayfish species")}</p><p>Keep uncertain sightings separate in the log and seek expert review of photographs. Never move live crayfish between waters. Consult the ${wdfw} for identification resources and current rules. Recreational guidance does not authorize commercial activity.</p>${journeyLink}`,
   ],
   ...trade.pages,
   "food-safety": safety(link, esc, name),
@@ -147,8 +150,14 @@ ${link("reports", "Follow our progress")}`,
   ],
   reports: [
     "Field Reports",
-    "Project notes, monitoring plans and regulatory updates from the Columbia River basin.",
-    evidence(read("samples"), read("timeline"), read("observations")) +
+    "Follow the rulemaking petition, monitoring plans and field notes for our proposed Lake Wallula fishery.",
+    evidence(
+      read("samples"),
+      read("timeline"),
+      read("observations"),
+      base,
+      name,
+    ) +
       photo(photos.catch) +
       log,
   ],
@@ -181,6 +190,7 @@ const publicFiles = new Set([
   "display.woff2",
   "mark.svg",
   "canyon.svg",
+  "journey.css",
   "river.webp",
   "signal-dorsal.webp",
   "signal-claws.webp",
@@ -209,15 +219,26 @@ for (const file of readdirSync("dist/assets"))
 for (const file of publicFiles) cpSync("assets/" + file, "dist/assets/" + file);
 for (const [key, [title, desc, body]] of Object.entries(pages)) {
   const isGuide = key.startsWith("identification");
+  const isReports = key === "reports";
   const hasBanner =
     !isGuide &&
+    !isReports &&
     !Object.hasOwn(trade.pages, key) &&
     !Object.hasOwn(researchPages, key);
+  let content = body;
+  if (isGuide || isReports) {
+    const label = isReports
+      ? "Columbia River basin"
+      : `<a href="${path("science")}">Conservation &amp; Science</a> <span aria-hidden="true">/</span> Field guide`;
+    content = `<section class="guide-head"><div class="wrap"><small>${label}</small><h1>${title}</h1><p>${desc}</p></div></section><div class="wrap ${isReports ? "reading reports" : "guide"}">${body}</div>`;
+  } else if (key && hasBanner) {
+    content = `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p>${riverCredit}</div></section><div class="wrap block reading">${body}</div>`;
+  }
   const canonical = url.origin + path(key);
   const shareImage =
     key === "identification/signal"
       ? "signal-claws.webp"
-      : isGuide
+      : isGuide || isReports
         ? "virile-dorsal.webp"
         : key === "wholesale" ||
             key === "products" ||
@@ -232,8 +253,8 @@ for (const [key, [title, desc, body]] of Object.entries(pages)) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | ${name}</title><meta name="description" content="${desc}">
 ${key === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
-<meta property="og:title" content="${title} | ${name}"><meta property="og:type" content="${articles[key] ? "article" : "website"}"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url}assets/${shareImage}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${base}assets/mark.svg"><link rel="stylesheet" href="${base}assets/site.css">${["", "research", "science", "food-safety"].includes(key) ? `<link rel="stylesheet" href="${base}assets/study.css">` : ""}<script defer src="${base}assets/site.js"></script>${Object.hasOwn(researchPages, key) ? `<link rel="stylesheet" href="${base}assets/archive.css">` : ""}</head>
+<meta property="og:site_name" content="${name}"><meta property="og:title" content="${title} | ${name}"><meta property="og:type" content="${articles[key] ? "article" : "website"}"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url}assets/${shareImage}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${base}assets/mark.svg"><link rel="stylesheet" href="${base}assets/site.css">${["", "research", "science", "food-safety"].includes(key) ? `<link rel="stylesheet" href="${base}assets/study.css">` : ""}${isReports ? `<link rel="stylesheet" href="${base}assets/journey.css">` : ""}<script defer src="${base}assets/site.js"></script>${Object.hasOwn(researchPages, key) ? `<link rel="stylesheet" href="${base}assets/archive.css">` : ""}</head>
 <body${hero ? ` style="--banner:url(${base}assets/${hero.file})"` : ""}><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar">${logo}<button aria-controls="nav" aria-expanded="false" id="menu">Menu</button>
 <nav id="nav" aria-label="Main">${Object.entries(nav)
       .map(
@@ -241,7 +262,7 @@ ${key === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonic
           `<a href="${path(k)}" ${k === key ? 'aria-current="page"' : k && key.startsWith(k + "/") ? 'aria-current="true"' : ""}>${esc(n)}</a>`,
       )
       .join("")}</nav></div></header>
-<main id="main">${Object.hasOwn(trade.pages, key) || Object.hasOwn(researchPages, key) ? body : isGuide ? `<section class="guide-head"><div class="wrap"><small><a href="${path("science")}">Conservation &amp; Science</a> <span aria-hidden="true">/</span> Field guide</small><h1>${title}</h1><p>${desc}</p></div></section><div class="wrap guide">${body}</div>` : key ? `<section class="hero inner"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${desc}</p>${riverCredit}</div></section><div class="wrap block reading">${body}</div>` : body}</main>
+<main id="main">${content}</main>
 <footer><div class="wrap">
 <div class="foot-row">${logo}<div class="foot-links">${link("identification", "Crayfish identification", "foot-link")}${link("food-safety", "Food safety & quality", "foot-link")}${link("contact", "Contact", "foot-link")}</div></div>
 <div class="foot-row"><p>${esc(biz.region)} · Proposed fishery · No products for sale.</p>${hasBanner ? `<p>${hero ? "Banner photograph · " + caption(hero) : "River banner · AI illustration"}. See agency guides for identification.</p>` : ""}</div>

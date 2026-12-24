@@ -1,12 +1,7 @@
 import { cite } from "./guide.mjs";
+import { journey } from "./journey.mjs";
 import assert from "node:assert/strict";
 const groups = ["virile", "signal", "uncertain"];
-const events = [
-  "Petition submission",
-  "Acknowledgment",
-  "Agency decision",
-  "Rule change",
-];
 function fields(record, keys) {
   assert.deepEqual(
     Object.keys(record).sort(),
@@ -110,50 +105,36 @@ function sample(s) {
  ${groups.map((g, i) => `<div>${g}<span aria-hidden="true"><i style="width:${peak ? (rates[i] / peak) * 100 : 0}%"></i></span>${format(rates[i])}</div>`).join("")}</figure>
  ${measures.length ? table("Individuals · dash means unmeasured", ["ID", "Group", "Carapace (mm)", "Total (mm)"], measures) : ""}</article>`;
 }
-function milestone(e) {
-  fields(e, "date type agency summary source verified");
-  date(e.date);
-  assert(
-    events.includes(e.type) && e.verified === true,
-    "Verify the event and its type",
-  );
-  const url = new URL(e.source);
-  assert(
-    url.protocol === "https:" && !url.username && !url.password,
-    "Use a public HTTPS source",
-  );
-  return `<li><time datetime="${e.date}">${e.date}</time><h3>${e.type}</h3><p>${text(e.summary)}</p><a href="${url.href.replaceAll("&", "&amp;")}">${text(e.agency)} · Public record</a></li>`;
-}
 function latest(records, render) {
   return [...records]
     .sort((a, b) => b.date.localeCompare(a.date))
     .map(render)
     .join("");
 }
-export function evidence(samples, timeline, observations = []) {
+export function evidence(
+  samples,
+  timeline,
+  observations = [],
+  base = "../",
+  name = "",
+) {
   assert(Array.isArray(samples) && Array.isArray(timeline));
   uniqueIds(samples);
   // Flag identical submissions even when copied under a different ID.
   rejectDuplicates(samples, ({ id, individuals, ...data }) =>
     JSON.stringify(Object.entries(data).sort()),
   );
-  rejectDuplicates(timeline, (e) =>
-    JSON.stringify([
-      e.date,
-      e.type,
-      e.agency?.trim().toLowerCase(),
-      new URL(e.source).href,
-    ]),
-  );
-  return `<div class="guide-tabs"><a href="#monitoring">Monitoring</a><a href="#timeline">Timeline</a><a href="#updates">Updates</a></div>
- <section><small>Historical observation</small><h2>What prompted the proposal</h2>
- ${observations.map((o) => `<p>${text(o.summary)} ${text(o.limitations)}</p>`).join("")}</section>
+  const origin = observations
+    .map(
+      (o) =>
+        `<p>${text(o.summary)}</p><p class="observation-limit">${text(o.limitations)}</p>`,
+    )
+    .join("");
+  return `<div class="guide-tabs" role="navigation" aria-label="Field reports"><a href="#timeline">Timeline</a><a href="#monitoring">Monitoring</a><a href="#updates">Updates</a></div>
+ ${journey(timeline, origin, base, name)}
  <section id="monitoring"><small>Standardized measurements</small><h2>Catch and effort</h2>
  <p>For each group, catch per unit effort (CPUE) equals the number caught divided by total trap-hours. Multiply the number of valid traps by their shared soak time in hours to get total trap-hours. Empty traps count toward effort. We keep uncertain identifications separate.</p>
  ${latest(samples, sample) || '<p class="note">No standardized samples have been published. Catch tables and charts will appear with reviewed measurements.</p>'}
  <h3>What we can conclude</h3><p>We have no population trend or recovery finding to report. Compare only similar gear, bait, soak times, habitats and seasons. A higher catch rate could reflect differences in capture probability. ${cite("gear")}</p></section>
- <section id="timeline"><small>Public records</small><h2>Company regulatory timeline</h2><p><a href="../research/regulations/">Public rules and agency guidance</a></p>
- <p>We list submissions, acknowledgments, agency decisions and rule changes only when we can link to a verified public record. An acknowledgment confirms receipt only.</p>
- ${timeline.length ? `<ol class="timeline">${latest(timeline, milestone)}</ol>` : '<p class="note">No verified company milestones have been posted. Commercial activities remain subject to approval.</p>'}</section>
  <h2 id="updates">Project updates</h2>`;
 }

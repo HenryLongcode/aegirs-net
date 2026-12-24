@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "date": "2024-10",
+    "type": "Business concept",
+    "summary": "The idea for Aegir’s Net took shape in the Columbia River basin. We wanted to find a commercial use for invasive virile crayfish.",
+    "source": "Company history",
+    "verified": true
+  },
+  {
+    "date": "2025",
+    "type": "Development paused",
+    "summary": "We put commercial development on hold. The proposed live fishery depended on a change in how Washington regulates virile crayfish.",
+    "source": "Company history",
+    "verified": true
+  },
+  {
+    "date": "2026-09",
+    "through": "2026-11",
+    "type": "Agency discussions",
+    "summary": "We resumed discussions with the Washington Department of Fish and Wildlife (WDFW) about commercial removal, how the state classifies virile crayfish and how to prevent the spread of animals and disease.",
+    "source": "Company history",
+    "verified": true
+  },
+  {
+    "date": "2026-11-30",
+    "type": "Petition submission",
+    "agency": "WDFW",
+    "summary": "We submitted a formal rulemaking petition asking WDFW to consider a separate framework for virile crayfish. WDFW lists November 30 as the date it received the petition.",
+    "source": "https://wdfw.wa.gov/about/regulations/petitions",
+    "verified": true
+  },
+  {
+    "asOf": "2026-12-24",
+    "type": "Acknowledgment",
+    "agency": "WDFW",
+    "summary": "WDFW had acknowledged receipt and told us staff were reviewing the petition. We do not have the exact acknowledgment date. The public register showed a pending request with a response due January 29, 2027. We had no confirmed decision.",
+    "source": "https://wdfw.wa.gov/about/regulations/petitions",
+    "verified": true,
+    "status": "Awaiting a WDFW decision"
+  }
+]

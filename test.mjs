@@ -53,6 +53,44 @@ for (const invalid of [
 assert.throws(() => evidence([{ coordinates: null }], []));
 assert.throws(() => evidence([], [{ verified: false }]));
 assert.doesNotMatch(evidence([], []), /<table|<li>|class="rates"/);
+// Exercise updates in memory only. Never write test events to the public datasets.
+const milestones = JSON.parse(readFileSync("data/timeline.json"));
+const history = milestones.find((e) => e.type === "Agency discussions");
+const filing = milestones.find((e) => e.type === "Petition submission");
+const snapshot = {
+  asOf: "2026-12-24",
+  type: "Acknowledgment",
+  agency: "Test agency",
+  source: "https://example.invalid/register",
+  verified: true,
+  status: "Test status",
+  summary: "Test receipt",
+};
+for (const invalid of [
+  { ...history, through: "2026-08" },
+  { ...history, date: "2026-13" },
+  { ...snapshot, date: snapshot.asOf },
+  { ...snapshot, type: "Agency decision" },
+  { ...filing, verified: false },
+  { ...filing, date: "2026-11-31" },
+  { ...filing, source: "Company history" },
+  { ...filing, source: "https://example.org/petitions/sample.pdf" },
+  { ...filing, summary: "test@example.invalid" },
+  { ...filing, notes: "excluded" },
+])
+  assert.throws(() => evidence([], [invalid]));
+assert.throws(() => evidence([], [filing, filing]), /Duplicate/);
+const update = {
+  ...filing,
+  date: "2099-03-01",
+  type: "Agency decision",
+  source: "https://example.invalid/decision",
+  summary: "Test decision",
+};
+const future = evidence([], [update, snapshot, filing]);
+assert.match(future, /href="#latest-milestone">Agency decision/);
+assert(future.indexOf(filing.summary) < future.indexOf(snapshot.summary));
+assert(future.indexOf(snapshot.summary) < future.indexOf(update.summary));
 let browser;
 try {
   browser = await chromium.launch();
@@ -90,6 +128,18 @@ try {
       await page.evaluate(() => document.fonts.ready);
       const title = await page.title();
       assert.ok(title.endsWith(" | " + business.name));
+      assert.equal(
+        await page.getAttribute("meta[property='og:site_name']", "content"),
+        business.name,
+      );
+      if (route === "story/") {
+        assert.match(
+          await page.innerText("main"),
+          /originally registered the business as Aegir’s Net/,
+        );
+      } else if (route !== "reports/") {
+        assert.doesNotMatch(await page.innerText("body"), /aegir['’]s net/i);
+      }
       assert.equal(
         await page.locator('meta[property="og:title"]').getAttribute("content"),
         title,
@@ -164,7 +214,8 @@ try {
       } else if (
         !route.startsWith("research/") &&
         !route.startsWith("products/") &&
-        route !== "wholesale/"
+        route !== "wholesale/" &&
+        route !== "reports/"
       )
         assert.equal(
           await page.locator(".location").textContent(),
@@ -182,7 +233,7 @@ try {
       if (!route) {
         assert.equal(
           await page.locator("h1").textContent(),
-          "Harvest the invasive. Protect the native.",
+          "A proposed fishery at Lake Wallula.",
         );
         for (const path of [
           "fishery",
@@ -355,6 +406,57 @@ try {
           records("timeline"),
         );
         assert.equal(await page.locator("#monitoring,#timeline").count(), 2);
+        const journey = page.locator("#timeline");
+        assert.equal(
+          await journey.locator("h2").textContent(),
+          "Making a Fishery Possible.",
+        );
+        assert.equal(await journey.locator(".rule-pair").count(), 4);
+        assert.equal(await journey.locator("#latest-milestone").count(), 1);
+        assert.equal(await page.locator("main .location").count(), 0);
+        assert.equal(
+          await journey.locator(".specimen img").getAttribute("src"),
+          "/aegirs-net/assets/virile-dorsal.webp",
+        );
+        const dates = await journey
+          .locator(".event-date time:first-of-type")
+          .evaluateAll((times) => times.map((t) => t.dateTime));
+        assert.deepEqual(dates, milestones.map((e) => e.date ?? e.asOf).sort());
+        for (const record of milestones.filter((e) => e.asOf)) {
+          const stamp = journey.locator(".event-date").filter({
+            has: page.locator(`time[datetime="${record.asOf}"]`),
+          });
+          assert.match(await stamp.first().textContent(), /^As of /);
+        }
+        assert.equal(
+          await journey.locator(".status-link a").textContent(),
+          await journey.locator("#latest-milestone h4").textContent(),
+        );
+        assert.equal(
+          await journey.locator('a[href*="/petitions/"][href*=".pdf"]').count(),
+          0,
+        );
+        for (const code of [
+          "220-640-050",
+          "220-640-100",
+          "220-640-120",
+          "220-340-700",
+          "220-310-070",
+          "34.05.330",
+          "77.135.030",
+        ]) {
+          assert(await journey.locator('a[href$="cite=' + code + '"]').count());
+        }
+        await journey.locator(".status-link a").click();
+        assert(
+          await journey
+            .locator("#latest-milestone")
+            .evaluate((el) => el.getBoundingClientRect().top < innerHeight),
+        );
+        await page.evaluate(() => {
+          history.replaceState(null, "", location.pathname);
+          scrollTo(0, 0);
+        });
       }
       if (route.startsWith("research/")) {
         const count = records("research") + records("occurrences");
