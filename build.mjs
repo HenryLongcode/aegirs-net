@@ -42,7 +42,7 @@ const nav = {
 const path = (k) => base + (k ? k + "/" : "");
 const link = (k, label = nav[k], cls = "more") =>
   `<a class="${cls}" href="${path(k)}">${esc(label)}</a>`;
-const logo = `<a class="brand" href="${base}"><img width="52" height="52" src="${base}assets/mark.svg" alt="">${name}</a>`;
+const logo = `<a class="brand" href="${base}"><img width="52" height="52" src="${base}assets/mark.svg" alt=""><span>${name}</span></a>`;
 function photo(p) {
   if (!p) return "";
   if (
@@ -65,6 +65,7 @@ const trade = catalog(products, read("inquiries"), {
   link,
   photo,
   photos,
+  name,
   email: biz.email,
 });
 const {
@@ -82,7 +83,7 @@ const riverCredit = hero
 const home = `<section class="hero"><div class="wrap">
 <small>Columbia River Basin &nbsp; / &nbsp; Washington</small>
 <h1>Harvest the invasive. <span>Protect the native.</span></h1>
-<p>Aegir’s Net is developing a targeted crayfish fishery in the Columbia River basin, with the goal of turning invasive virile crayfish into useful commercial products while reducing pressure on native crayfish populations.</p>
+<p>${name} is developing a targeted crayfish fishery in the Columbia River basin, with the goal of turning invasive virile crayfish into useful commercial products while reducing pressure on native crayfish populations.</p>
 <div class="buttons">${link("products", "Explore Products", "btn arrow")}${link("fishery", "The Fishery", "btn outline")}</div>
 ${riverCredit}</div></section>
 ${catchChart(link)}
@@ -98,7 +99,7 @@ ${link("science", "Conservation & science")}</div>${photo(photos.virile) || art}
 ${link("story", "Our story")} &nbsp; ${link("food-safety", "Food safety & quality")}</div>
 <div class="partners"><h3>Work with us</h3><p>We’d like to hear what matters to chefs, seafood distributors and bait retailers. ${warning}</p>${link("wholesale", "Wholesale partnerships")}</div></div></section>
 <section class="wrap block"><small>Latest field report</small><h2>${esc(latest.title)}</h2>${link("reports/" + latest.slug, "Read the report")} &nbsp; ${link("reports", "All field reports")}</section>`;
-const researchPages = archive({ read, base, esc, link });
+const researchPages = archive({ read, base, esc, link, name });
 const pages = {
   ...researchPages,
   ...articles,
@@ -120,7 +121,7 @@ ${photo(photos.river)}
 <p>Our founder’s professional background spans biochemistry, chemistry and biological research. That training shapes how we plan to study the fishery. We want to record the effort behind every catch, including the traps that come up empty, and track each species separately.</p>
 <p>If fewer virile crayfish turn up in a trap, we still need to ask what happened to the native signals. That’s why our proposed monitoring includes both species.</p>
 <h2>An incentive to keep pulling traps</h2>
-<p>Pulling, sorting and checking traps takes time. Aegir’s Net began with the idea that a market for the invasive catch could help pay for that work. Restaurants might buy live virile crayfish, and anglers could use processed tails as bait.</p>
+<p>Pulling, sorting and checking traps takes time. ${name} began with the idea that a market for the invasive catch could help pay for that work. Restaurants might buy live virile crayfish, and anglers could use processed tails as bait.</p>
 <p>Regulatory barriers currently prevent us from putting the full business model into practice. Before we can pursue those markets, we need the applicable approvals for harvest, handling, processing and sales. We’ll share verified developments in our field reports.</p>
 ${link("reports", "Follow our progress")}`,
   ],
@@ -135,7 +136,7 @@ ${link("reports", "Follow our progress")}`,
  <h2>When identification is uncertain</h2><p>${link("identification", "Compare crayfish species")}</p><p>Keep uncertain sightings separate in the log and seek expert review of photographs. Never move live crayfish between waters. Consult the ${wdfw} for identification resources and current rules. Recreational guidance does not authorize commercial activity.</p>${link("reports", "See field reports")}`,
   ],
   ...trade.pages,
-  "food-safety": safety(link, esc),
+  "food-safety": safety(link, esc, name),
   science: [
     "The case for harvesting",
     "What the Hanford survey tells us about the invasion and why we want to test targeted removal at Lake Wallula.",

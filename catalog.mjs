@@ -120,7 +120,7 @@ export function validate(products, markets) {
 export function catalog(
   products,
   markets,
-  { base, esc, link, photo, photos, email },
+  { base, esc, link, photo, photos, name, email },
 ) {
   products = products.map((p) => {
     const shot = photos["product-" + p.slug];
@@ -159,11 +159,11 @@ export function catalog(
  <div class="teasers">${products.map((p) => `<a href="${url(p)}">${media(p.media)}<h3>${esc(p.name)}</h3></a>`).join("")}</div>
  <p class="notice">${warning}</p></section>`;
   const head = (title, copy) =>
-    `<section class="guide-head"><div class="wrap"><small>Aegir’s Net · Columbia River Basin</small><h1>${title}</h1><p>${copy}</p></div></section>`;
+    `<section class="guide-head"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${copy}</p></div></section>`;
   const pages = {
     products: [
       "Products",
-      "Explore proposed live crayfish, recreational bait and attractants from Aegir’s Net.",
+      `Explore proposed live crayfish, recreational bait and attractants from ${name}.`,
       `${head("Product catalog", "Whole crayfish for seafood buyers. Shell-on tails and attractant concepts for bait and tackle shops.")}
  <div class="wrap"><p class="notice">${warning}</p><div class="catalog">${products.map(card).join("")}</div>
  <div class="trade"><h2>Evaluating a supplier?</h2>${link("wholesale", "Wholesale partnerships")}</div></div>`,

@@ -22,7 +22,7 @@ export const composites = [
   ["2025-08-28", "Upstream reference pool", "<147", "<466", "ND"],
 ];
 
-export function safety(link, esc) {
+export function safety(link, esc, name) {
   const readings = composites
     .map(
       ([date, area, ...values]) =>
@@ -35,7 +35,7 @@ export function safety(link, esc) {
     `<article class="field-story">
  <small>For chefs and seafood buyers</small><h2>Can you eat virile crayfish?</h2>
  <p>Yes. Virile crayfish (<i>Faxonius virilis</i>) are eaten in the United States. The species name alone cannot establish whether a particular catch is safe. That depends on the water, the tissue served and the way the catch was handled. ${cite("virileRisk")}</p>
- <aside class="field-note"><small>Current status</small><h3>No seafood is available</h3><p>Aegir’s Net has not completed independent product testing. We have no commercial authorization to announce and accept no orders. The measurements below come from a separate environmental study.</p></aside>
+ <aside class="field-note"><small>Current status</small><h3>No seafood is available</h3><p>${name} has not completed independent product testing. We have no commercial authorization to announce and accept no orders. The measurements below come from a separate environmental study.</p></aside>
  <section><h2>What went into the sample?</h2>
  <p>The Washington Department of Health publishes waterbody and species guidance, including advice for fish from the Hanford Reach. Fish meal recommendations cannot establish a serving limit for crayfish. <span class="sources"><a href="${doh}">Washington DOH · advisory publications</a> · <a href="https://doh.wa.gov/sites/default/files/legacy/Documents/Pubs/334-410.pdf">Hanford fish advice</a></span></p>
  <div class="tissue-pair"><div><h3>Whole animals</h3><p>Hanford researchers combined and homogenized entire crayfish. Some composites pooled sites up to about 11 river miles apart. A composite cannot identify exposure for a single animal, species or trap.</p></div>
