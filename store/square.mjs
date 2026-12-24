@@ -2,6 +2,7 @@
 // Sandbox transport lives only in the private Node service.
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { accounts, variants } from "./fixtures.mjs";
+import business from "../data/business.json" with { type: "json" };
 
 export const endpoints = {
   catalog: "/catalog/list?types=ITEM_VARIATION",
@@ -33,6 +34,7 @@ export function squareOrder(location, lines, customer_id) {
 }
 export function invoiceRequest(order, customer_id, due_date, ach = true) {
   return {
+    title: `${business.name} · Test invoice`,
     location_id: order.location_id,
     order_id: order.id,
     primary_recipient: { customer_id },

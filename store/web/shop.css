@@ -124,11 +124,34 @@ h2 {
   gap: 10px;
 }
 .brand span {
-  max-width: 7.5em;
-  text-wrap: balance;
+  display: grid;
+  gap: 0.18em;
+  padding-bottom: 0.12em;
+  letter-spacing: 0.015em;
 }
-.brand span::first-line {
-  letter-spacing: 0.098em;
+.brand b {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  color: var(--orange);
+  font:
+    800 0.42em/1.2 Source,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.12em;
+}
+.brand b::before,
+.brand b::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+}
+.invoice-brand {
+  text-wrap: balance;
+  font-size: clamp(15px, 1.5vw, 17px);
+  font-weight: 700;
+  margin: 10px 0 2px;
 }
 header a,
 .card,

@@ -1,4 +1,5 @@
 import test from "node:test";
+import business from "../../data/business.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -182,6 +183,10 @@ test("Fixture · buyer cannot publish, invoice cancellation releases holds and p
     await assert.rejects(f.run(owner, "accept"));
     await f.run(buyer, "accept");
     await f.run(owner, "approve");
+    assert.equal(
+      Object.values(f.api.invoices).at(-1).title,
+      business.name + " · Test invoice",
+    );
     await assert.rejects(f.run(buyer, "publish"));
     const view = await f.run(owner, "publish");
     const o = view.orders[0];
