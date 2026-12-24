@@ -1,7 +1,7 @@
 const menu = document.querySelector("#menu");
 function toggle(open) {
   menu.setAttribute("aria-expanded", String(open));
-  menu.textContent = open ? "Close ×" : "Menu ☰";
+  menu.textContent = open ? "Close" : "Menu";
 }
 menu.onclick = () => toggle(menu.getAttribute("aria-expanded") === "false");
 document.addEventListener("keydown", (event) => {

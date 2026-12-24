@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>{{company}} · Local storefront</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="shop.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="notice">
+        <strong>Local demo</strong> Sample prices &amp; stock. No real orders or
+        payments.
+      </div>
+      <div class="wrap bar">
+        <a class="brand" href="#shop">
+          <img width="50" height="50" src="mark.svg" alt="" />
+          <span>{{company}}</span>
+        </a>
+        <nav aria-label="Shop">
+          <a href="#shop" data-retail hidden>Retail fixtures</a
+          ><a href="#wholesale">Seafood wholesale</a>
+        </nav>
+        <div class="tools">
+          <a href="#orders">Orders</a
+          ><a class="bag" href="#cart" data-retail hidden
+            ><svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16l1 14H3zM8 9V6a4 4 0 0 1 8 0v3" /></svg
+            >Cart <span id="count">0</span></a
+          >
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><p class="wrap">Loading local shop…</p></main>
+    <footer>
+      <div class="wrap">
+        <span>{{company}}</span
+        ><span
+          >Species reference photo by Sam Stukel / USFWS · Public domain · No
+          real sales.</span
+        >
+      </div>
+    </footer>
+  </body>
+</html>
