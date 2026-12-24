@@ -7,11 +7,11 @@ This section lives at `/reports/#timeline`. The [timeline data](../../data/timel
 | Visitor | Check | Desktop and mobile |
 | --- | --- | --- |
 | Restaurant buyer | Follow Wholesale Seafood to the weekly planning notes, specifications and local seafood draft. The 50–500 lb range describes potential buyer demand. Supply is unavailable. | [Desktop](wholesale-1440.png) · [Phone](wholesale-390.png) |
-| Bait shop | Follow Live Crawfish to the bait explanation and the comparison of current rules with the proposal. The company offers no bait. | [Desktop](catalog-1440.png) · [Phone](catalog-390.png) |
+| Bait shop | Follow Live Crawfish to the bait explanation and the comparison of current rules with the proposal. Processed fishing bait is a possible future category. No bait is for sale. | [Desktop](catalog-1440.png) · [Phone](catalog-390.png) |
 | Consumer | Check the homepage availability message and the catalog’s retail answer. Follow the regulatory journey or open the dated status directly. | [Desktop](home-1440.png) · [Phone](home-390.png) |
 | Researcher | Open Research for the archive, field guide, monitoring, science and public regulatory records. The Hanford survey remains separate from informal Lake Wallula observations. | [Desktop](research-1440.png) · [Phone](research-390.png) |
 
-Run `npm test` with the preview stopped. Check the timeline and role-specific inquiry drafts with `npm start`. The page header, footer, titles and sharing metadata use the public brand. Retain the original registered name in the company history. Keep the historical documents, repository name and existing URL paths unchanged.
+Keep all 19 original page addresses working and check the additional food safety page. Only the 17 indexable pages should appear in the sitemap. The three older product addresses serve notices without ordering controls. Run `npm test` with the preview stopped. Check the timeline and role-specific inquiry drafts with `npm start`. The page header, footer, titles and sharing metadata use the public brand. Retain the original registered name in the company history. Keep the historical documents, repository name and existing URL paths unchanged.
 
 ## Evidence checked December 24, 2026
 

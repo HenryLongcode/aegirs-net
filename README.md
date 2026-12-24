@@ -1,10 +1,12 @@
 # Columbia Basin Crawfish Company
 
-This draft presents a proposed Lake Wallula fishery for whole live virile crayfish. The [wholesale seafood page](http://127.0.0.1:8000/aegirs-net/wholesale/) uses 50–500 pounds per week to explore potential buyer demand. Harvest capacity, minimums, prices and delivery arrangements remain unconfirmed. No products are available. Orders, payments, reservations and inventory services remain disabled.
+The [informational website](https://henrylongcode.github.io/aegirs-net/) presents a proposed Lake Wallula fishery for whole live virile crayfish. The [wholesale seafood page](https://henrylongcode.github.io/aegirs-net/wholesale/) uses 50–500 pounds per week to explore potential buyer demand. Harvest capacity, minimums, prices and delivery arrangements remain unconfirmed. No products are available. Orders, payments, reservations and inventory services remain disabled.
 
-The [published informational release v1.0.0](https://github.com/HenryLongcode/aegirs-net/tree/v1.0.0) includes 19 pages and a custom 404. The [rebrand review](docs/journey/README.md) covers the proposed changes and desktop and mobile previews.
+The [rebrand](docs/journey/README.md) preserves all 19 addresses from [v1.0.0](https://github.com/HenryLongcode/aegirs-net/tree/v1.0.0) and adds [Food Safety & Quality](https://henrylongcode.github.io/aegirs-net/food-safety/). The sitemap lists 17 pages. The earlier frozen tail, cured tail and attractant links still open informational notices excluded from indexing. The custom 404 remains in place.
 
-[Live website](https://henrylongcode.github.io/aegirs-net/) · [Owner handbook](docs/phase6/HANDBOOK.md) · [Release audit and screenshots](docs/phase6/README.md) · [Deployment history](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml)
+**Next priority** — Follow the [business readiness checklist](docs/phase6/LAUNCH.md). Confirm regulatory developments and a public business inbox before announcing changes. The [wholesale inquiry](https://henrylongcode.github.io/aegirs-net/contact/?topic=seafood) is for non-binding market research and currently supports local copying only. [Processed fishing bait](https://henrylongcode.github.io/aegirs-net/products/#processed-bait) remains a possible future category subject to separate review.
+
+[Live website](https://henrylongcode.github.io/aegirs-net/) · [Owner handbook](docs/phase6/HANDBOOK.md) · [Original release audit and screenshots](docs/phase6/README.md) · [Deployment history](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml)
 
 ## Public name and regulatory history
 
@@ -14,7 +16,7 @@ Columbia Basin Crawfish Company is the public brand. The concept dates to Octobe
 
 ## The case for harvesting
 
-The [v1.1.0 review notes](docs/v1.1/README.md) cover the proposed Hanford survey chart, conservation narrative, upstream map and Food Safety & Quality page. See [scientific sources and calculations](docs/v1.1/SOURCES.md) before changing a figure. The current draft adds the food safety page and retires three retail pages, leaving 17 public routes and the custom 404. The [catalog](docs/phase4/PRODUCTS.md) and [identification guide](docs/phase3/SOURCES.md) use credited photographs. Purchasing remains disabled.
+The [v1.1.0 review notes](docs/v1.1/README.md) cover the Hanford survey chart, conservation narrative, upstream map and Food Safety & Quality page. See [scientific sources and calculations](docs/v1.1/SOURCES.md) before changing a figure. The [catalog](docs/phase4/PRODUCTS.md) and [identification guide](docs/phase3/SOURCES.md) use credited photographs. Purchasing remains disabled.
 
 ## Operating the site
 

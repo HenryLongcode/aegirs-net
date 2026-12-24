@@ -171,11 +171,12 @@ ${journeyLink}`,
   contact: [
     "Contact",
     esc(biz.region) +
-      " · Questions about the project, research and wholesale partnerships are welcome.",
+      " · Questions about the proposed fishery, scientific research and future wholesale needs are welcome.",
     `
- <h2>Prepare an inquiry</h2><p>${warning}</p>
- <label for="topic">Topic</label><select id="topic"><option value="general" data-prompt="Ask about the project or request public information. Please omit private details.">General inquiry</option>${trade.options}<option value="research" data-prompt="Share a public citation, identification question or proposed collaboration. Please omit unpublished results and precise locations.">Scientific and conservation inquiry</option><option value="field" data-prompt="Describe only the general waterbody, date and identification uncertainty. Please omit exact locations.">Field observation</option></select>
- <p id="prompt"></p><p id="local">We’re not receiving messages for this topic yet. You can copy your draft for later. Nothing is sent or stored by this site.</p>
+ <h2>Prepare an inquiry</h2><p>Wholesale questions help us understand potential demand. They create no commitment for either party.</p><p>${warning}</p>
+ <p hidden id="past-bait">We offer no bait for sale. <a href="${base}products/#processed-bait">Read about processed fishing bait</a>.</p>
+ <label for="topic">Topic</label><select id="topic"><option value="general" data-prompt="Ask about the project or request public information. Please omit private details.">General inquiry</option>${trade.options}<option value="research" data-prompt="Share a public citation, identification question or proposed collaboration. Please omit unpublished results and precise locations.">Scientific inquiry</option><option value="field" data-prompt="Describe only the general waterbody, date and identification uncertainty. Please omit exact locations.">Field observation</option></select>
+ <p id="prompt" aria-live="polite"></p><p id="local">A public inbox for this topic isn’t available yet. Copy your draft for later. This site does not send or store messages.</p>
  <a hidden id="email" data-default="${esc(biz.email)}"></a>
  <label for="note">Message</label><textarea id="note" aria-describedby="prompt" rows="5"></textarea><button class="btn" id="copy">Copy draft</button><p role="status" id="status"></p>`,
   ],
@@ -186,6 +187,8 @@ ${journeyLink}`,
   ],
 };
 mkdirSync("dist", { recursive: true });
+// Preserve links to former concepts without advertising them in search results.
+const noIndex = new Set(["404", ...trade.legacy]);
 const publicFiles = new Set([
   "archive.css",
   "archive.js",
@@ -261,7 +264,7 @@ for (const [key, [title, desc, body]] of Object.entries(pages)) {
     `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | ${name}</title><meta name="description" content="${desc}">
-${key === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
+${noIndex.has(key) ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:site_name" content="${name}"><meta property="og:title" content="${title} | ${name}"><meta property="og:type" content="${articles[key] ? "article" : "website"}"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url}assets/${shareImage}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}assets/mark.svg"><link rel="stylesheet" href="${base}assets/site.css">${["", "research", "science", "food-safety"].includes(key) ? `<link rel="stylesheet" href="${base}assets/study.css">` : ""}${isReports ? `<link rel="stylesheet" href="${base}assets/journey.css">` : ""}<script defer src="${base}assets/site.js"></script>${Object.hasOwn(researchPages, key) ? `<link rel="stylesheet" href="${base}assets/archive.css">` : ""}</head>
 <body${hero ? ` style="--banner:url(${base}assets/${hero.file})"` : ""}><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar">${logo}<button aria-controls="nav" aria-expanded="false" id="menu">Menu</button>
@@ -287,7 +290,7 @@ writeFileSync(
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(
     pages,
   )
-    .filter((k) => k !== "404")
+    .filter((k) => !noIndex.has(k))
     .map((k) => `<url><loc>${url.origin + path(k)}</loc></url>`)
     .join("")}</urlset>`,
 );

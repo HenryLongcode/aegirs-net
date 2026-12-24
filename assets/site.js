@@ -19,6 +19,8 @@ if (copy) {
     topic = document.querySelector("#topic"),
     email = document.querySelector("#email");
   const requested = new URLSearchParams(location.search).get("topic");
+  // Keep old bait inquiry links useful without reopening a retail channel.
+  if (requested === "bait") document.querySelector("#past-bait").hidden = false;
   if (Array.from(topic.options).some((o) => o.value === requested))
     topic.value = requested;
   function update() {

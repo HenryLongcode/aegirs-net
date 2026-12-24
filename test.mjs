@@ -13,6 +13,9 @@ assert.equal(business.name, "Columbia Basin Crawfish Company");
 const products = JSON.parse(readFileSync("data/products.json"));
 const markets = JSON.parse(readFileSync("data/inquiries.json"));
 const routes = products.map((p) => "products/" + p.slug + "/");
+const previous = ["frozen-tail-bait", "cured-tail-bait", "attractants"].map(
+  (slug) => "products/" + slug + "/",
+);
 const reports = JSON.parse(readFileSync("data/reports.json"));
 const photos = JSON.parse(readFileSync("data/photos.json"));
 const articleRoutes = reports.map((r) => "reports/" + r.slug + "/");
@@ -110,6 +113,7 @@ try {
       "",
       "products/",
       ...routes,
+      ...previous,
       "story/",
       "fishery/",
       "science/",
@@ -125,7 +129,8 @@ try {
       "contact/",
       "missing/deep/",
     ]) {
-      await page.goto(root + route);
+      const response = await page.goto(root + route);
+      assert.equal(response.status(), route.startsWith("missing") ? 404 : 200);
       await page.evaluate(() => document.fonts.ready);
       const title = await page.title();
       assert.ok(title.endsWith(" | " + business.name));
@@ -160,7 +165,7 @@ try {
       ]);
       assert.doesNotMatch(
         await page.innerHTML("main"),
-        /concept-.*?\.webp|assets\/(?:signal|crayfish)\.webp|frozen-tail-bait|cured-tail-bait|attractant|bait retailers/i,
+        /concept-.*?\.webp|assets\/(?:signal|crayfish)\.webp|href="[^"]*(?:frozen-tail-bait|cured-tail-bait|attractant)|bait retailers/i,
       );
       if (
         ["identification/", "identification/signal/", "science/"].includes(
@@ -295,7 +300,13 @@ try {
           );
         }
       }
-      if (!route.startsWith("missing")) {
+      if (previous.includes(route) || route.startsWith("missing")) {
+        assert.equal(
+          await page.getAttribute('meta[name="robots"]', "content"),
+          "noindex",
+        );
+        assert.equal(await page.locator("link[rel=canonical]").count(), 0);
+      } else {
         assert.equal(
           await page.getAttribute("link[rel=canonical]", "href"),
           "http://localhost:8000/aegirs-net/" + route,
@@ -702,7 +713,25 @@ try {
         await page.locator("form,input[type=submit],a[href*=checkout]").count(),
         0,
       );
-      if (route.startsWith("products/") || route === "wholesale/") {
+      if (previous.includes(route)) {
+        assert.equal(await page.locator("h1").count(), 1);
+        assert.match(
+          await page.textContent("main"),
+          /unavailable.*no orders.*Processed fishing bait.*no bait for sale/is,
+        );
+        assert.equal(
+          await page
+            .locator(
+              "main form,main button,main input,main select,main .product-art,main a[href*='contact'],main a:not([href^='/aegirs-net/'])",
+            )
+            .count(),
+          0,
+        );
+        assert.equal(
+          await page.getAttribute("main a[href$='#bait-rules']", "href"),
+          "/aegirs-net/reports/#bait-rules",
+        );
+      } else if (route.startsWith("products/") || route === "wholesale/") {
         const img = page.locator(".product-art img").first();
         assert.equal(
           await img.getAttribute("src"),
@@ -756,6 +785,10 @@ try {
           );
         }
         if (route === "products/") {
+          assert.match(
+            await page.textContent("#processed-bait"),
+            /Processed fishing bait is a possible future category.*no bait for sale/,
+          );
           assert.match(
             await page.textContent(".audience"),
             /don’t sell directly to consumers/,
@@ -830,17 +863,30 @@ try {
           v.nodes[0].failureSummary,
         ]);
     }
-    for (const slug of ["frozen-tail-bait", "cured-tail-bait", "attractants"]) {
-      const retired = await context.request.get(
-        root + "products/" + slug + "/",
-      );
-      assert.equal(retired.status(), 404);
-    }
+    const sitemap = await (
+      await context.request.get(root + "sitemap.xml")
+    ).text();
+    for (const prior of previous) assert(!sitemap.includes(prior));
+    assert(sitemap.includes("products/live-crayfish/"));
+    await page.goto(root + "contact/?topic=bait");
+    assert.equal(await page.inputValue("#topic"), "general");
+    assert(await page.locator("#past-bait").isVisible());
+    assert.equal(
+      await page.getAttribute("#past-bait a", "href"),
+      "/aegirs-net/products/#processed-bait",
+    );
     for (const [key, m] of Object.entries(markets)) {
       await page.goto(root + "wholesale/");
       await page.locator('a[href$="?topic=' + key + '"]').click();
       assert.equal(await page.inputValue("#topic"), key);
       assert.equal(await page.textContent("#prompt"), m.prompt);
+      assert.match(m.prompt, /non-binding market research/i);
+      assert.equal(
+        await page.locator("#local").isVisible(),
+        !Boolean(m.email || business.email),
+      );
+      if (!m.email && !business.email)
+        assert.equal(await page.getAttribute("#email", "href"), null);
       assert.equal(
         await page.locator("#email").isVisible(),
         Boolean(m.email || business.email),
@@ -849,6 +895,17 @@ try {
       await page.locator("#email").evaluate((el) => {
         el.dataset.default = "test@example.invalid";
       });
+      // Exercise a future role inbox entirely in this tab without sending mail.
+      await page.locator('#topic option[value="seafood"]').evaluate((el) => {
+        el.dataset.email = "research@example.invalid";
+      });
+      await page.selectOption("#topic", key);
+      const draft = new URL(await page.getAttribute("#email", "href"));
+      assert.equal(draft.protocol, "mailto:");
+      assert.equal(draft.pathname, "research@example.invalid");
+      assert.equal(draft.searchParams.get("subject"), m.topic);
+      assert.equal(draft.searchParams.get("body"), "Feedback & questions");
+      assert.equal(await page.locator("#local").isVisible(), false);
       await page.selectOption("#topic", "general");
       assert.equal(
         await page.getAttribute("#email", "href"),

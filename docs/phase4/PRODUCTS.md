@@ -1,6 +1,6 @@
 # Editing the product catalog
 
-The public catalog focuses on whole live virile crayfish for seafood buyers. The [catalog data](../../data/products.json) controls the catalog, product details and wholesale status. [Build checks](../../catalog.mjs) keep the catalog limited to `live-crayfish` and the `seafood` inquiry path. The earlier retail concepts and their illustrations have been retired.
+The public catalog focuses on whole live virile crayfish for seafood buyers. The [catalog data](../../data/products.json) controls the catalog, product details and wholesale status. [Build checks](../../catalog.mjs) keep the catalog limited to `live-crayfish` and the `seafood` inquiry path. Processed fishing bait remains a potential future category under `products/#processed-bait`. It has no SKU, price, sales inquiry or inventory. The old `products/frozen-tail-bait/`, `products/cured-tail-bait/` and `products/attractants/` addresses display non-indexed notices. Keep these addresses working without adding the old concepts to the product data. The previous bait inquiry URL opens general information and links to the current bait explanation.
 
 ## Update the proposal
 
@@ -35,6 +35,6 @@ The default `reference` image is [Sam Stukel’s USFWS photograph](../phase3/SOU
 
 The [wholesale page](../../catalog.mjs) uses 50–500 lb per week as a planning range for potential buyer demand. Keep it separate from inventory, order limits and harvest estimates. Leave the product’s order quantities, pricing, schedule and delivery restrictions unset until verified. Confirm that any edits preserve the unavailable label and the copy-only draft when no role inbox is configured.
 
-Edit the seafood label, topic, text and prompt in [data/inquiries.json](../../data/inquiries.json). The wholesale page links to a local draft with this topic preselected.
+Edit the seafood label, topic, text and prompt in [data/inquiries.json](../../data/inquiries.json). The wholesale page links to a local draft with the non-binding market research topic preselected. See the [business readiness checklist](../phase6/LAUNCH.md) before configuring a public inbox.
 
 Set email to a verified public role address to enable a link that opens the visitor’s email app. Otherwise leave it null to inherit the public address from data/business.json. When both are empty, visitors can copy drafts only. No draft is submitted, logged or saved by the website. Never use this mechanism to collect orders, deposits, reservations or transport arrangements.

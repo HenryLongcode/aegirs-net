@@ -155,7 +155,7 @@ const comparison = [
   [
     "Fishing bait",
     `The prohibited-species rule bars both live and dead use as bait. The general freshwater bait exceptions do not override that ban.${cite("220-640-120", "220-310-070")}`,
-    "The petition does not seek live bait use. Dead or processed bait would need separate evaluation under bait and biosecurity rules. We offer no bait products.",
+    "The petition does not seek live bait use. Processed fishing bait remains a possible future category. Dead or processed bait would need separate evaluation under bait and biosecurity rules. We offer no bait products.",
   ],
 ];
 

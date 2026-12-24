@@ -162,9 +162,10 @@ export function catalog(
  <p>${esc(live.summary)}</p>
  <div class="actions"><a class="btn arrow" href="${url(live)}">View specifications</a>${link("wholesale", "Wholesale seafood")}</div>
  </div></article>`;
+  const bait = `Processed fishing bait is a possible future category. Washington prohibits using live or dead virile crayfish as bait. Any processed product would need a separate regulatory and safety review. We offer no bait for sale. <a href="${base}reports/#bait-rules">Read the bait rules</a>.`;
   const audience = `<div class="audience">
     <p><strong>Buying for home?</strong> We don’t sell directly to consumers.</p>
-    <p><strong>Looking for fishing bait?</strong> We offer no live or processed bait. <a href="${base}reports/#bait-rules">Read the bait rules</a>.</p>
+    <p id="processed-bait"><strong>Looking for fishing bait?</strong> ${bait}</p>
   </div>`;
   const pages = {
     products: [
@@ -196,7 +197,8 @@ export function catalog(
  <dt>Size and condition</dt><dd>${esc(market.text)}</dd>
  <dt>Receiving and traceability</dt><dd>When can your team receive a delivery? Which harvest, lot and handling records would you need?</dd>
  </dl>
- ${inquiry(live.market, "Draft a seafood inquiry")}
+ <p>We’re gathering market research only. Sharing your needs creates no obligation to buy or supply crawfish.</p>
+ ${inquiry(live.market, "Draft a non-binding inquiry")}
  ${market.email || email ? "" : "<p class='draft-note'>Copy your notes for later. We don’t have a public inbox yet.</p>"}
  </div></section>
  ${photo(photos.processing)}
@@ -249,5 +251,23 @@ export function catalog(
         `<option value="${k}" data-prompt="${esc(m.prompt)}" data-email="${esc(m.email || "")}">${esc(m.topic)}</option>`,
     )
     .join("");
-  return { pages, options };
+  // These existing public addresses are informational only. They have no
+  // catalog entry, SKU, purchase controls or market research link.
+  const legacy = {
+    "products/frozen-tail-bait": "Frozen tail bait",
+    "products/cured-tail-bait": "Cured tail bait",
+    "products/attractants": "Crayfish attractants",
+  };
+  for (const [key, title] of Object.entries(legacy)) {
+    const desc =
+      "We explored this idea early in the project. It is unavailable. We accept no orders or reservations.";
+    pages[key] = [
+      title,
+      desc,
+      `<section class="guide-head"><div class="wrap"><small>Previous concept · Unavailable</small><h1>${title}</h1><p>${desc}</p></div></section>
+      <section class="wrap block reading"><h2>Where bait stands</h2>
+      <p>${bait}</p>${link("products", "Current catalog")}</section>`,
+    ];
+  }
+  return { pages, options, legacy: Object.keys(legacy) };
 }

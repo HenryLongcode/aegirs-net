@@ -1,9 +1,9 @@
 {
   "seafood": {
     "label": "Restaurants, seafood distributors and specialty retailers",
-    "topic": "Seafood partnerships",
+    "topic": "Wholesale market research",
     "text": "Which sizes work on your menu or at your seafood counter? How do you check the condition of a live delivery?",
-    "prompt": "For planning only, describe typical weekly demand in pounds, seasonal changes, size preferences, receiving windows and records you need. Please omit private details and order requests.",
+    "prompt": "Share your business type, typical weekly use in pounds, seasonal changes, size preferences and receiving needs. This is non-binding market research. Please omit private details and order requests.",
     "email": null
   }
 }

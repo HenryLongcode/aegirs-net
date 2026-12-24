@@ -423,6 +423,9 @@ label {
   margin: 24px 0 6px;
   font-weight: 700;
 }
+#email {
+  overflow-wrap: anywhere;
+}
 textarea,
 select {
   display: block;
