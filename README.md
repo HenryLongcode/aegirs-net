@@ -1,12 +1,12 @@
 # Columbia Basin Crawfish Company
 
-**[Informational website v1.0.0](https://github.com/HenryLongcode/aegirs-net/tree/v1.0.0)** is the completed informational release. It includes 19 pages and a custom 404. The proposed fishery has no commercial authorization to announce. All four products are unavailable. Purchasing, reservations, deposits and inventory services remain disabled.
+**[Informational website v1.0.0](https://github.com/HenryLongcode/aegirs-net/tree/v1.0.0)** is the completed informational release. It includes 19 pages and a custom 404. The proposed fishery has no commercial authorization to announce. The current draft focuses exclusively on proposed wholesale live virile crayfish. None are available for sale. Purchasing, reservations, deposits and inventory services remain disabled.
 
 [Live website](https://henrylongcode.github.io/aegirs-net/) · [Owner handbook](docs/phase6/HANDBOOK.md) · [Release audit and screenshots](docs/phase6/README.md) · [Deployment history](https://github.com/HenryLongcode/aegirs-net/actions/workflows/pages.yml)
 
 ## The case for harvesting
 
-The [v1.1.0 review notes](docs/v1.1/README.md) cover the proposed Hanford survey chart, conservation narrative, upstream map and Food Safety & Quality page. See [scientific sources and calculations](docs/v1.1/SOURCES.md) before changing a figure. This revision adds one page to the 19-page v1.0.0 baseline. It keeps purchasing disabled.
+The [v1.1.0 review notes](docs/v1.1/README.md) cover the proposed Hanford survey chart, conservation narrative, upstream map and Food Safety & Quality page. See [scientific sources and calculations](docs/v1.1/SOURCES.md) before changing a figure. The current draft adds the food safety page and retires three retail pages, leaving 17 public routes and the custom 404. The [catalog](docs/phase4/PRODUCTS.md) and [identification guide](docs/phase3/SOURCES.md) use credited photographs. Purchasing remains disabled.
 
 ## Operating the site
 
@@ -33,7 +33,7 @@ Open the [local preview](http://127.0.0.1:8000/aegirs-net/). Leave `SITE_URL` un
 ## Remaining operational decisions
 
 - **Contact.** The public business inbox is unset. Inquiry drafts can be copied locally. Configure only a verified role address and test delivery before announcing it.
-- **Evidence and photography.** The founder’s observations are informal. Publish standardized measurements and milestones only after verification. Replace labeled AI illustrations with rights-cleared, stripped photographs as they become available. The species guide uses separately credited reference photos.
+- **Evidence and photography.** The founder’s observations are informal. Publish standardized measurements and milestones only after verification. The remaining AI illustration is the labeled river landscape. Use credited photographs for all specimens and products. The [crawfish emblem](docs/EDITING.md#logo-and-site-artwork) is for branding only.
 - **Review.** Recheck agency guidance and source links when information changes. Check new layouts on physical phones and with screen readers. Some external publishers restrict automated link checks.
 - **Commercial launch.** The [separate checklist](docs/phase6/LAUNCH.md) covers permissions, product validation, specifications, pricing, fulfillment and a hosting migration before any transactions. No domain or paid account is required for this release.
 
