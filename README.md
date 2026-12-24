@@ -33,7 +33,7 @@ Open the [local preview](http://127.0.0.1:8000/aegirs-net/). Leave `SITE_URL` un
 ## Remaining operational decisions
 
 - **Contact.** The public business inbox is unset. Inquiry drafts can be copied locally. Configure only a verified role address and test delivery before announcing it.
-- **Evidence and photography.** The founder’s observations are informal. Publish standardized measurements and milestones only after verification. The remaining AI illustration is the labeled river landscape. Keep all crayfish imagery photographic and preserve source and license details.
+- **Evidence and photography.** The founder’s observations are informal. Publish standardized measurements and milestones only after verification. The remaining AI illustration is the labeled river landscape. Use credited photographs for all specimens and products. The [crawfish emblem](docs/EDITING.md#logo-and-site-artwork) is for branding only.
 - **Review.** Recheck agency guidance and source links when information changes. Check new layouts on physical phones and with screen readers. Some external publishers restrict automated link checks.
 - **Commercial launch.** The [separate checklist](docs/phase6/LAUNCH.md) covers permissions, product validation, specifications, pricing, fulfillment and a hosting migration before any transactions. No domain or paid account is required for this release.
 

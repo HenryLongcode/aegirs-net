@@ -279,7 +279,9 @@ function clawView(detail, base) {
 export function guide(base) {
   const root = base + "identification/";
   const tabs = (active) =>
-    `<div class="guide-tabs">${["Compare", "Virile", "Signal"].map((label, i) => `<a href="${root}${i ? species[i - 1].key + "/" : ""}" ${i === active ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</div>`;
+    `<div class="guide-tabs" role="navigation" aria-label="Species guide">
+    ${["Compare", "Virile", "Signal"].map((label, i) => `<a href="${root}${i ? species[i - 1].key + "/" : ""}" ${i === active ? 'aria-current="page"' : ""}>${label}<span>${i ? " crayfish" : " species"}</span></a>`).join("")}
+    <a class="jump" href="#features">${active ? "Profile" : "Anatomy"}</a></div>`;
   const facts = (indices) =>
     rows
       .map(
@@ -296,10 +298,10 @@ export function guide(base) {
   const pages = {
     identification: [
       "Crayfish identification",
-      "A field guide to two species in Washington’s Columbia River basin. Start with the claws, then check the shell and the projection between the eyes.",
-      `${tabs(0)}<div class="paired">${species.map((s) => `<article><small>${s.status}</small><h2><a href="${root}${s.key}/">${s.name}</a></h2><i>${s.latin}</i>${specimen(s, base)}</article>`).join("")}</div>
+      "Compare virile and signal crayfish in Washington’s Columbia River basin. Start with the claws, then check the shell and the projection between the eyes.",
+      `${tabs(0)}<div class="paired species-pair">${species.map((s) => `<article class="${s.key}"><small>${s.status}</small><h2><a href="${root}${s.key}/">${s.name}</a></h2><i>${s.latin}</i>${specimen(s, base)}</article>`).join("")}</div>
  <p class="note">Both crayfish face right. Compare the claws first, then the shell and abdomen. The photos are at different scales and neither shows a Lake Wallula catch. Color alone cannot identify either species.</p>
- <h2>Compare the anatomy</h2><p>The carapace is the shell over the head and chest. Its forward projection between the eyes is the rostrum. Compare body lengths using the same endpoints. ${cite("mi")}</p>${facts([0, 1])}${caution}`,
+ <h2 id="features">Compare the anatomy</h2><p>The carapace is the shell over the head and chest. Its forward projection between the eyes is the rostrum. Compare body lengths using the same endpoints. ${cite("mi")}</p>${facts([0, 1])}${caution}`,
     ],
   };
   species.forEach((s, i) => {
@@ -308,7 +310,7 @@ export function guide(base) {
       s.latin + " · " + s.status,
       `${tabs(i + 1)}<div class="paired profile">${specimen(s, base)}<div><small>Photograph guide</small><h2>Where to look</h2><p>${s.tip} ${cite(i ? "signalGuide" : "pa")}</p></div></div>
  ${clawView(s.detail, base)}
- <h2>Species profile</h2><div class="single">${facts([i])}</div>${caution}<a class="more" href="${root}">Compare species</a>`,
+ <h2 id="features">Species profile</h2><div class="single">${facts([i])}</div>${caution}<a class="more" href="${root}">Compare species</a>`,
     ];
   });
   return pages;

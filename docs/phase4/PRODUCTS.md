@@ -27,7 +27,7 @@ The last three restrictions apply to products and variants. The build fails if t
 
 ## Photographs
 
-Use the [owner photo workflow](../phase6/HANDBOOK.md) and the `product-live-crayfish` slot to replace the reference with a verified photograph. Check identification, permission for commercial reuse, caption, credit and location privacy before import. Only real photographs may show crayfish. Leave packaging null unless a reviewed photograph exists.
+Use the [owner photo workflow](../phase6/HANDBOOK.md) and the `product-live-crayfish` slot to replace the reference with a verified photograph. Check identification, permission for commercial reuse, caption, credit and location privacy before import. Use only real photographs to show specimens and products. Leave packaging null unless a reviewed photograph exists.
 
 The default `reference` image is [Sam Stukel’s USFWS photograph](../phase3/SOURCES.md) of a virile crayfish. Preserve the reference label. It cannot establish stock, grade, origin or harvest. The native signal crayfish appears only in educational contexts.
 
