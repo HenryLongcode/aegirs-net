@@ -1,14 +1,12 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 const labels = {
-  illustration: "AI concept illustration",
+  reference: "Virile crayfish · Species reference",
   photo: "Product photograph",
-  packaging: "Packaging concept",
-  aiPackaging: "AI packaging concept",
 };
 const stages = ["Proposed", "In development", "Research concept", "On hold"];
 export const warning =
-  "All products are proposed and subject to regulatory approval. We accept no orders, deposits, reservations, purchase commitments or live transport requests.";
+  "Live crayfish are unavailable. Wholesale supply is subject to regulatory approval. We accept no orders, deposits, reservations, purchase commitments or live transport requests.";
 function required(value) {
   assert(typeof value === "string" && value.trim(), "Missing catalog text");
 }
@@ -27,11 +25,25 @@ function checkMedia(media) {
     "Missing catalog image",
   );
   required(media.alt);
+  required(media.credit);
+  assert(
+    media.kind === "reference"
+      ? media.file === "virile.webp"
+      : /^photo-[a-f0-9]{20}\.webp$/.test(media.file),
+    "Use a credited virile reference or an approved product photograph",
+  );
 }
 export function validate(products, markets) {
   const slugs = new Set(),
     skus = new Set();
-  assert(products.length > 0);
+  assert.equal(
+    products.length,
+    1,
+    "Only the wholesale live crayfish proposal is active",
+  );
+  assert.equal(products[0].slug, "live-crayfish");
+  assert.equal(products[0].market, "seafood");
+  assert.deepEqual(Object.keys(markets), ["seafood"]);
   for (const [key, m] of Object.entries(markets)) {
     assert(/^[a-z][a-z0-9-]*$/.test(key));
     for (const value of [m.label, m.text, m.prompt, m.topic]) required(value);
@@ -59,19 +71,9 @@ export function validate(products, markets) {
     );
     required(p.regulatory.prerequisites);
     checkMedia(p.media);
-    if (p.media.file.startsWith("concept-"))
-      assert.equal(
-        p.media.kind,
-        "illustration",
-        "Retain the AI label on the supplied artwork",
-      );
     if (p.packaging) {
-      assert(
-        !p.packaging.file.startsWith("concept-"),
-        "Use separate packaging artwork",
-      );
       checkMedia(p.packaging);
-      assert(["packaging", "aiPackaging", "photo"].includes(p.packaging.kind));
+      assert.equal(p.packaging.kind, "photo");
     }
     assert(Array.isArray(p.variants));
     assert(
@@ -148,48 +150,37 @@ export function catalog(
   address(email || null);
   const url = (p) => base + "products/" + p.slug + "/";
   const media = (m) =>
-    `<figure class="product-art ${m.kind}"><img src="${base}assets/${m.file}" alt="${esc(m.alt)}"><figcaption>${labels[m.kind]}${m.credit ? " · " + esc(m.credit) : ""}</figcaption></figure>`;
+    `<figure class="product-art ${m.kind}"><img src="${base}assets/${m.file}" alt="${esc(m.alt)}"${m.kind === "reference" ? ' width="1280" height="853"' : ""}><figcaption>${labels[m.kind]} · ${esc(m.credit)}</figcaption></figure>`;
   const status = (p) =>
     `<div class="stage"><span>${esc(p.status)}</span><strong>Unavailable</strong></div>`;
   const inquiry = (key, label) =>
     `<a class="more" href="${base}contact/?topic=${key}">${esc(label)}</a>`;
-  const card = (p) =>
-    `<article class="item">${media(p.media)}${status(p)}<h2><a href="${url(p)}">${esc(p.name)}</a></h2><p>${esc(p.summary)}</p><a class="more" href="${url(p)}" aria-label="View details for ${esc(p.name)}">View details</a></article>`;
-  const strip = `<section class="wrap range"><div class="range-title"><div><small>In development</small><h2>Proposed products</h2></div>${link("products", "View catalog")}</div>
- <div class="teasers">${products.map((p) => `<a href="${url(p)}">${media(p.media)}<h3>${esc(p.name)}</h3></a>`).join("")}</div>
- <p class="notice">${warning}</p></section>`;
-  const head = (title, copy) =>
-    `<section class="guide-head"><div class="wrap"><small>${name}</small><h1>${title}</h1><p>${copy}</p></div></section>`;
+  const [live] = products;
+  const market = markets[live.market];
+  const feature = `<article class="offering">${media(live.media)}
+ <div>${status(live)}<h2>${esc(live.name)}</h2><p class="taxon"><a href="${base}identification/virile/">${esc(live.species)}</a></p>
+ <p>${esc(live.summary)}</p>
+ <div class="actions"><a class="btn arrow" href="${url(live)}">View specifications</a>${link("wholesale", "Wholesale inquiries")}</div>
+ </div></article>`;
+  const strip = `<section class="wrap range"><small>Seafood wholesale</small>
+ ${feature}<p class="notice">${warning}</p></section>`;
   const pages = {
     products: [
-      "Products",
-      `Explore proposed live crayfish, recreational bait and attractants from ${name}.`,
-      `${head("Product catalog", "Whole crayfish for seafood buyers. Shell-on tails and attractant concepts for bait and tackle shops.")}
- <div class="wrap"><p class="notice">${warning}</p><div class="catalog">${products.map(card).join("")}</div>
- <div class="trade"><h2>Evaluating a supplier?</h2>${link("wholesale", "Wholesale partnerships")}</div></div>`,
+      "Wholesale live crayfish",
+      `Explore proposed wholesale supply of live virile crayfish from ${name}. No orders are being accepted.`,
+      `<section class="wrap range catalog"><small>Seafood wholesale</small><h1>Product catalog</h1>
+ ${feature}<p class="notice">${warning}</p></section>`,
     ],
     wholesale: [
       "Wholesale",
-      "Product development inquiries for restaurants, seafood distributors and bait retailers.",
-      `${head("Wholesale partnerships", "Help shape the specifications for a proposed Columbia River fishery. We welcome trade feedback while we assess feasibility and regulatory requirements.")}
+      "Wholesale inquiries about live virile crayfish for restaurants, distributors and specialty seafood retailers.",
+      `<section class="guide-head"><div class="wrap"><small>Live crayfish</small><h1>Wholesale partnerships</h1>
+ <p>Help shape our proposed wholesale program for live virile crayfish from the Columbia River basin.</p></div></section>
  <div class="wrap"><p class="notice">${warning}</p>
- ${Object.entries(markets)
-   .map(
-     ([
-       key,
-       m,
-     ]) => `<section class="partner"><div><small>${esc(m.topic)}</small><h2>${esc(m.label)}</h2><p>${esc(m.text)}</p>${inquiry(key, "Prepare a " + (key === "seafood" ? "seafood" : "bait") + " inquiry")}</div>
- <div class="related">${products
-   .filter((p) => p.market === key)
-   .map(
-     (p) =>
-       `<a href="${url(p)}">${media(p.media)}<span>${esc(p.name)}</span></a>`,
-   )
-   .join("")}</div></section>`,
-   )
-   .join("")}
- ${photo(photos.processing)}<p>${link("food-safety", "Food safety & quality")}</p>
- <div class="trade"><h2>Supply and stewardship</h2><p>We would source only from authorized removal of invasive virile crayfish. We won’t cultivate them to meet demand or promise steady volumes. Monitoring native crayfish would remain part of any supply plan.</p>${link("science", "Our approach")}</div></div>`,
+ <section class="partner"><div><small>${esc(market.topic)}</small><h2>${esc(market.label)}</h2><p>${esc(market.text)}</p>${inquiry(live.market, "Prepare a seafood inquiry")}</div>
+ <div class="related">${media(live.media)}<a class="more" href="${url(live)}">Live crayfish specifications</a></div></section>
+ ${photo(photos.processing)}
+ <div class="trade"><h2>Supply and stewardship</h2><p>We would source only from authorized removal of invasive virile crayfish. We won’t cultivate them to meet demand or promise steady volumes. Monitoring native crayfish would remain part of any supply plan.</p>${link("science", "Our approach")} ${link("food-safety", "Food safety & quality")}</div></div>`,
     ],
   };
   for (const p of products) {

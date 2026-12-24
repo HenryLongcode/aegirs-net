@@ -35,8 +35,8 @@ Imports append records. Correct an existing item directly in its JSON file on th
 
 Use an original photograph cleared for public commercial use. Review the background for faces, paperwork, boat numbers, precise locations and identifiable landmarks. Obtain permission privately. Place the approved JPEG, PNG or WebP in the external batch folder and put only its filename in original. Supply descriptive alt text, caption, public credit, license and species. Use “Unidentified” or “Not applicable” where appropriate. Leave date or HTTPS source empty if unavailable. Keep original permissions and specimen determinations privately.
 
-- Use `banner` for a wide landscape, `river` for Our Story or `virile` for the home illustration. Other slots are signal, traps, catch, fieldwork and processing. Confirm Faxonius virilis or Pacifastacus leniusculus before using the corresponding species slot. The separately licensed identification guide stays unchanged.
-- Use `product-` followed by an existing slug for a genuine product image. Keep development status visible. Use a fresh descriptive key for each gallery image and list it in the report. For an occupied slot, explicitly retire the old entry by setting it to null on the branch before importing a replacement. Keep any photo still used by another report.
+- Use `banner` for a wide landscape, `river` for Our Story or `virile` for a reviewed virile photograph in the homepage observation section. Other slots are signal, traps, catch, fieldwork and processing. Confirm Faxonius virilis or Pacifastacus leniusculus before using the corresponding species slot. The separately licensed identification guide stays unchanged.
+- Use `product-live-crayfish` for a verified photograph of whole virile crayfish. The default reference image is from USFWS. Keep development status visible. Use a fresh descriptive key for each gallery image and list it in the report. For an occupied slot, explicitly retire the old entry by setting it to null on the branch before importing a replacement. Keep any photo still used by another report.
 - Chromium applies orientation, resizes to at most 1600 pixels on the long edge and writes only a compressed WebP pixel frame under 600 KB. Inspect the resulting crop, caption, contrast and details on both screen sizes. Metadata removal cannot hide information visible in the scene. Never replace the bundled AI files in place.
 
 ## 3. Review locally
@@ -49,7 +49,7 @@ Inspect the proposed JSON and stripped photos in the printed external review fol
 
 Run `npm test`, then `npm start`. Open the [local site](http://127.0.0.1:8000/aegirs-net/). Check the affected pages, citations, mobile menu, inaccessible or outdated links, captions and unavailable product labels. Stop with Ctrl+C before running tests again.
 
-For contact, set `email` in [business.json](../../data/business.json) only to a verified public role inbox. Seafood and bait topics can override it in [inquiries.json](../../data/inquiries.json). Scientific, field and general messages use the default. Empty addresses leave copy-only drafts. Verify recipient and subject in your mail app without sending. Never put passwords or personal addresses in Git.
+For contact, set `email` in [business.json](../../data/business.json) only to a verified public role inbox. The seafood topic can override it in [inquiries.json](../../data/inquiries.json). Scientific, field and general messages use the default. Empty addresses leave copy-only drafts. Verify recipient and subject in your mail app without sending. Never put passwords or personal addresses in Git.
 
 ## 4. Publish and verify
 

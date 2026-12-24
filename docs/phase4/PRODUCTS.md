@@ -1,20 +1,19 @@
 # Editing the product catalog
 
-The source for all product pages, homepage illustrations, buyer links and catalog cards is [data/products.json](../../data/products.json). [catalog.mjs](../../catalog.mjs) validates it at build time. These are public files, including on unmerged branches. Keep confidential data, personal addresses, API keys and negotiations out of the repository.
+The public catalog focuses on whole live virile crayfish for seafood buyers. The [catalog data](../../data/products.json) controls the homepage, catalog, details and buyer links. [Build checks](../../catalog.mjs) keep the catalog limited to `live-crayfish` and the `seafood` inquiry path. The earlier retail concepts and their illustrations have been retired.
 
-## Add a proposed product
+## Update the proposal
 
-1. Duplicate the closest complete product object in the array. Put a comma between objects. Keep unknown fields as JSON null without quotes.
-2. Set a unique lowercase slug using letters, digits and single hyphens. The generated URL ends in /products/your-slug/. Keep existing slugs stable to preserve links. The array order controls the catalog.
-3. Set name, species, summary, description and a question for potential partners. Use seafood or bait as market. The status must be Proposed, In development, Research concept or On hold. These are editorial labels. Every product displays Unavailable.
-4. Add a labeled image as described below. Enter proposed details in specifications, then update regulatory.prerequisites with the activities requiring review. Leave regulatory.available false.
-5. From a clean checkout run npm run build. Run npm test after stopping the local preview. Check the new catalog card, inquiry link and detail page with npm start. Review the output on a phone before requesting approval. The test suite discovers the new product route automatically.
+1. Edit the existing name, summary, description or buyer question. Keep `live-crayfish` as the slug to preserve incoming links. Retain the species *Faxonius virilis*.
+2. Enter verified specifications and list the permissions still needed under `regulatory.prerequisites`. Leave `regulatory.available` false. The development status is an editorial label, and the page always displays Unavailable.
+3. Keep unknown fields null. Never put confidential terms or private records into this repository.
+4. Run `npm test` with the preview stopped. Use `npm start` to check the homepage, product details, wholesale page and inquiry draft on desktop and mobile. Review changes before publishing.
 
 ## Specifications and variants
 
-Each specifications key becomes a visible label. Use plain text for reviewed information. Null values appear under “Still to determine.” Use the existing live entry for grade, quantity and handling fields, or the frozen entry for preparation, package size, storage and application fields. Avoid unverified safety, shelf life, performance or shipping claims. Use the top-level fields for species, package weight, season and deliveryRestrictions. Do not repeat them in specifications.
+Each specifications key becomes a visible label. Use plain text for reviewed information. Null values appear under “Still to determine.” Use the live entry for grades, quantities and handling requirements. Avoid unverified safety, shelf life, performance or shipping claims. Use the top-level fields for species, package weight, season and deliveryRestrictions. Do not repeat them in specifications.
 
-The variants array accepts a name and the five operational fields below for each alternative. Copy an entry from cured-tail-bait and clear any unique identifiers first. Variant names appear as concepts. No selection, quantity entry or purchase is possible.
+The variants array accepts a name and the five operational fields below for each alternative. Variant names appear as concepts. No selection, quantity entry or purchase is possible.
 
 | Operational field | Behavior on Pages |
 | --- | --- |
@@ -26,21 +25,14 @@ The variants array accepts a name and the five operational fields below for each
 
 The last three restrictions apply to products and variants. The build fails if those values are populated. There is no sales toggle. Before any transactional work, verify permissions by activity and jurisdiction, move off Pages to hosting suitable for commerce and review the future integration. A future external service must enforce shipping and product restrictions. Store secrets only on that service.
 
-## Photographs and artwork
+## Photographs
 
-Use the [owner photo workflow](../phase6/HANDBOOK.md) with a product- key for an authentic primary photograph. That slot takes priority over media. Reserve manual file changes for rights-cleared, stripped WebP artwork. Remove metadata and check backgrounds for private details. Use media for the primary image and packaging for an optional secondary image on the product page. Both use file, alt, kind and optional credit. Choose the accurate kind.
+Use the [owner photo workflow](../phase6/HANDBOOK.md) and the `product-live-crayfish` slot to replace the reference with a verified photograph. Check identification, permission for commercial reuse, caption, credit and location privacy before import. Only real photographs may show crayfish. Leave packaging null unless a reviewed photograph exists.
 
-| Kind | Visible caption |
-| --- | --- |
-| illustration | AI concept illustration |
-| photo | Product photograph |
-| packaging | Packaging concept |
-| aiPackaging | AI packaging concept |
-
-Use photo only for a real product photograph. Use packaging or aiPackaging for mockups. The four supplied concept-*.webp files are AI illustrations generated for this project. Keep their labels and use different filenames for replacements. They are not inventory, field observations, packaging proofs or identification references. The species guide retains its separate credited photographs.
+The default `reference` image is [Sam Stukel’s USFWS photograph](../phase3/SOURCES.md) of a virile crayfish. Preserve the reference label. It cannot establish stock, grade, origin or harvest. The native signal crayfish appears only in educational contexts.
 
 ## Wholesale inquiries
 
-In [data/inquiries.json](../../data/inquiries.json), edit the two audiences’ label, topic, text and prompt. The related product links follow each product’s market. The contact page uses the topic query parameter to select an audience. Only configured options are recognized.
+Edit the seafood label, topic, text and prompt in [data/inquiries.json](../../data/inquiries.json). The wholesale page links to a local draft with this topic preselected.
 
 Set email to a verified public role address to enable a link that opens the visitor’s email app. Otherwise leave it null to inherit the public address from data/business.json. When both are empty, visitors can copy drafts only. No draft is submitted, logged or saved by the website. Never use this mechanism to collect orders, deposits, reservations or transport arrangements.
