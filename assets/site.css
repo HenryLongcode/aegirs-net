@@ -615,11 +615,11 @@ footer img {
   width: 100%;
   height: auto;
   aspect-ratio: 3/2;
-  object-fit: contain;
+  object-fit: cover;
   background: #e9e6da;
   margin: 18px 0 12px;
 }
-.claw-view .specimen img {
+.profile .specimen img {
   aspect-ratio: auto;
 }
 .guide .profile {

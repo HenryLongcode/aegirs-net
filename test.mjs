@@ -19,7 +19,7 @@ const errors = [];
 validate(products, markets);
 assert.deepEqual(routes, ["products/live-crayfish/"]);
 assert.deepEqual(Object.keys(markets), ["seafood"]);
-for (const asset of ["signal-claws", "signal-dorsal"])
+for (const asset of ["signal-claws", "signal-dorsal", "virile-dorsal"])
   cleanImage(readFileSync("assets/" + asset + ".webp"));
 
 for (const change of [
@@ -122,11 +122,31 @@ try {
           );
         }
       }
-      if (route.startsWith("identification/")) {
+      if (
+        ["identification/", "identification/virile/", "science/"].includes(
+          route,
+        )
+      ) {
+        const dorsal = page.locator(".specimen img").first();
         assert.equal(
-          await page.locator(".specimen img").count(),
-          route === "identification/virile/" ? 1 : 2,
+          await dorsal.getAttribute("src"),
+          "/aegirs-net/assets/virile-dorsal.webp",
         );
+        await dorsal.evaluate((img) => img.decode());
+        assert.match(await dorsal.getAttribute("alt"), /from above/);
+        assert.match(
+          await page.locator(".specimen figcaption").first().textContent(),
+          /Katrina Smith.*CC BY 4\.0/,
+        );
+        if (route === "identification/virile/") {
+          assert.equal(
+            await page.locator(".claw-view img").getAttribute("src"),
+            "/aegirs-net/assets/virile.webp",
+          );
+        }
+      }
+      if (route.startsWith("identification/")) {
+        assert.equal(await page.locator(".specimen img").count(), 2);
         assert.equal(await page.locator(".trait").count(), 10);
         assert.equal(
           await page.locator(".guide-tabs [aria-current]").count(),
